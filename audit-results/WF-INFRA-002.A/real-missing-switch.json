@@ -1,0 +1,489 @@
+{
+    "Mode":  "Plan",
+    "Status":  "Blocked",
+    "Configuration":  {
+                          "IsoPath":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                          "SecureBootEnabled":  true,
+                          "AutomaticStartAction":  "Nothing",
+                          "ProcessorCount":  4,
+                          "SchemaVersion":  1,
+                          "SwitchName":  "WF-TEST-NONEXISTENT-SWITCH",
+                          "VhdSizeBytes":  85899345920,
+                          "VhdType":  "Dynamic",
+                          "InfrastructureRoot":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines",
+                          "IsoExpectedSha256":  "",
+                          "DynamicMemoryEnabled":  false,
+                          "Generation":  2,
+                          "MemoryStartupBytes":  8589934592,
+                          "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
+                          "Name":  "WF-SERVER-01",
+                          "AutomaticCheckpointsEnabled":  false
+                      },
+    "Preflight":  [
+                      {
+                          "Property":  "Windows",
+                          "Expected":  "Win32NT",
+                          "Observed":  "Win32NT",
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "PowerShell",
+                          "Expected":  "\u003e=5.1",
+                          "Observed":  "5.1.19041.6456",
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "Administrator",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "WindowsVersion",
+                          "Expected":  "\u003e=10.0",
+                          "Observed":  "10.0.19045",
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "HypervisorPresent",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "TargetVolume",
+                          "Expected":  "Local fixed disk",
+                          "Observed":  3,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "InfrastructureRootExists",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  "No parent directories are created implicitly."
+                      },
+                      {
+                          "Property":  "NoReparsePoints",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "IsoReadable",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "Command.Add-VMDvdDrive",
+                          "Expected":  "VMName,Path,ControllerNumber,ControllerLocation,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Add-VMHardDiskDrive",
+                          "Expected":  "VMName,Path,ControllerType,ControllerNumber,ControllerLocation,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VHD",
+                          "Expected":  "Path,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VM",
+                          "Expected":  "Name,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMDvdDrive",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMFirmware",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMHardDiskDrive",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMMemory",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMNetworkAdapter",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMProcessor",
+                          "Expected":  "VM,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Get-VMSwitch",
+                          "Expected":  "Name,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.New-VHD",
+                          "Expected":  "Path,SizeBytes,Dynamic,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.New-VM",
+                          "Expected":  "Name,Generation,MemoryStartupBytes,Path,NoVHD,SwitchName,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Set-VM",
+                          "Expected":  "Name,AutomaticCheckpointsEnabled,AutomaticStartAction,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Set-VMFirmware",
+                          "Expected":  "VMName,EnableSecureBoot,SecureBootTemplate,BootOrder,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Set-VMMemory",
+                          "Expected":  "VMName,DynamicMemoryEnabled,StartupBytes,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Command.Set-VMProcessor",
+                          "Expected":  "VMName,Count,ErrorAction",
+                          "Observed":  "Hyper-V",
+                          "Status":  "PASS",
+                          "Description":  "All used parameters must coexist in one parameter set."
+                      },
+                      {
+                          "Property":  "Switch",
+                          "Expected":  "Exactly one named switch",
+                          "Observed":  0,
+                          "Status":  "BLOCKED",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "InventoryComplete",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "TargetFree",
+                          "Expected":  false,
+                          "Observed":  false,
+                          "Status":  "PASS",
+                          "Description":  "Residual directories are not adopted or removed."
+                      },
+                      {
+                          "Property":  "VhdFree",
+                          "Expected":  false,
+                          "Observed":  false,
+                          "Status":  "PASS",
+                          "Description":  "Existing disks are never overwritten."
+                      },
+                      {
+                          "Property":  "CpuCapacity",
+                          "Expected":  4,
+                          "Observed":  16,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "PhysicalMemory",
+                          "Expected":  8589934592,
+                          "Observed":  33413619712,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "HostMemoryReserve",
+                          "Expected":  "\u003e=4 GiB after new allocation",
+                          "Observed":  4473278464,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      },
+                      {
+                          "Property":  "HostStorageReserve",
+                          "Expected":  "\u003e=40 GiB after maximum VHDX size",
+                          "Observed":  208503390208,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      }
+                  ],
+    "Verification":  [
+
+                     ],
+    "PlannedOperations":  [
+                              "CreateDirectory",
+                              "CreateVM",
+                              "CreateVHD",
+                              "AttachVHD",
+                              "SetCPU",
+                              "SetMemory",
+                              "SetSecureBoot",
+                              "AddDVD",
+                              "SetBootOrder",
+                              "SetVMPolicy"
+                          ],
+    "ExecutedOperations":  [
+
+                           ],
+    "CreatedResources":  [
+
+                         ],
+    "FailedOperation":  null,
+    "Error":  null,
+    "Host":  {
+                 "FreeMemoryBytes":  13063213056,
+                 "IsoSha256":  "97F3D7FFB032C3EB3B23D2C8BE9CC76E60C2C1F2C0146BA5BA9FE01CAFAE0FD8",
+                 "CpuCount":  16,
+                 "TargetExists":  false,
+                 "Observed":  null,
+                 "FreeDiskBytes":  294402736128,
+                 "Checks":  [
+                                {
+                                    "Property":  "Windows",
+                                    "Expected":  "Win32NT",
+                                    "Observed":  "Win32NT",
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "PowerShell",
+                                    "Expected":  "\u003e=5.1",
+                                    "Observed":  "5.1.19041.6456",
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "Administrator",
+                                    "Expected":  true,
+                                    "Observed":  true,
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "WindowsVersion",
+                                    "Expected":  "\u003e=10.0",
+                                    "Observed":  "10.0.19045",
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "HypervisorPresent",
+                                    "Expected":  true,
+                                    "Observed":  true,
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "TargetVolume",
+                                    "Expected":  "Local fixed disk",
+                                    "Observed":  3,
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "InfrastructureRootExists",
+                                    "Expected":  true,
+                                    "Observed":  true,
+                                    "Status":  "PASS",
+                                    "Description":  "No parent directories are created implicitly."
+                                },
+                                {
+                                    "Property":  "NoReparsePoints",
+                                    "Expected":  true,
+                                    "Observed":  true,
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "IsoReadable",
+                                    "Expected":  true,
+                                    "Observed":  true,
+                                    "Status":  "PASS",
+                                    "Description":  ""
+                                },
+                                {
+                                    "Property":  "Command.Add-VMDvdDrive",
+                                    "Expected":  "VMName,Path,ControllerNumber,ControllerLocation,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Add-VMHardDiskDrive",
+                                    "Expected":  "VMName,Path,ControllerType,ControllerNumber,ControllerLocation,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VHD",
+                                    "Expected":  "Path,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VM",
+                                    "Expected":  "Name,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMDvdDrive",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMFirmware",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMHardDiskDrive",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMMemory",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMNetworkAdapter",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMProcessor",
+                                    "Expected":  "VM,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Get-VMSwitch",
+                                    "Expected":  "Name,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.New-VHD",
+                                    "Expected":  "Path,SizeBytes,Dynamic,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.New-VM",
+                                    "Expected":  "Name,Generation,MemoryStartupBytes,Path,NoVHD,SwitchName,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Set-VM",
+                                    "Expected":  "Name,AutomaticCheckpointsEnabled,AutomaticStartAction,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Set-VMFirmware",
+                                    "Expected":  "VMName,EnableSecureBoot,SecureBootTemplate,BootOrder,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Set-VMMemory",
+                                    "Expected":  "VMName,DynamicMemoryEnabled,StartupBytes,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Command.Set-VMProcessor",
+                                    "Expected":  "VMName,Count,ErrorAction",
+                                    "Observed":  "Hyper-V",
+                                    "Status":  "PASS",
+                                    "Description":  "All used parameters must coexist in one parameter set."
+                                },
+                                {
+                                    "Property":  "Switch",
+                                    "Expected":  "Exactly one named switch",
+                                    "Observed":  0,
+                                    "Status":  "BLOCKED",
+                                    "Description":  ""
+                                }
+                            ],
+                 "VhdExists":  false,
+                 "VmExists":  false,
+                 "InventoryComplete":  true,
+                 "TotalMemoryBytes":  33413619712,
+                 "IsoProvenance":  "Local SHA256 only; authenticity and official checksum NOT verified."
+             }
+}

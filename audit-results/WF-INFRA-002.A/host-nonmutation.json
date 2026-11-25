@@ -1,0 +1,27 @@
+[
+    {
+        "Property":  "VMs",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "Switches",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "TargetExists",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "VhdExists",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "Files",
+        "Status":  "PASS",
+        "Equal":  true
+    }
+]

@@ -1,0 +1,11 @@
+Final packaging validation: 2026-11-25T02:38:43.8035097-03:00
+HEAD/main/origin/upstream/ls-remote match authorized baseline; native commands exit=0. No mutations to Git refs.
+git diff --cached --quiet exit=0; staging empty; no commits/branches/pushes.
+Final Hyper-V read-only snapshot matches original VM/switch/filesystem values: zero VMs; target/VHDX absent; parent filesystem empty.
+Parser 4/4 in Windows PowerShell 5.1; simulations 86/86; native CLI harness=0, default Plan=0, WhatIf=0, Verify Missing=1.
+Evidence texts generated during A normalized UTF8/LF with no trailing spaces before delivery; no historical files normalized.
+Patch context is unified=0 to avoid treating context markers as trailing whitespace in new patch artifacts. Generated patches/manifests/status omit self-diffs to avoid recursion.
+PASS git diff --check baseline exit=0; no exception.
+PASS 38 tracked baseline files outside authorized 3 documents preserved byte-for-byte; protected originals and historical evidence untouched.
+PASS every new primary artifact whitespace check exit=1 with no diagnostics (new content); new diffs checked separately.
+Transport artifacts excluded from self-diffs: tracked/untracked patches, Git status, manifests, packaging validation and package integrity. Every final artifact is delivered directly and hashed; primary untracked-file patches match their final contents.

@@ -1,0 +1,6 @@
+Invoke-WFProvisioning : Los tipos de argumentos no coinciden
+En C:\Dev\WebsiteFactory\website-factory\infrastructure\provisioning\provision-hyperv-vm.ps1: 17 Carácter: 11
++ $result = Invoke-WFProvisioning @invokeArguments
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [Invoke-WFProvisioning], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Invoke-WFProvisioning

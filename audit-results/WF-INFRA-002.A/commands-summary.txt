@@ -1,0 +1,10 @@
+All native executables resolved explicitly as Application; no function Git/GH and no Invoke-Expression.
+Baseline: git rev-parse --show-toplevel; branch --show-current; rev-parse HEAD; remote get-url origin; rev-parse --abbrev-ref main@{upstream}; ls-remote --exit-code origin refs/heads/main. All expected exit=0.
+git diff --cached --quiet expected=0; staging empty.
+PowerShell parser ParseFile: 4 files, zero errors; no native exit code for API.
+Import-PowerShellDataFile + simulated providers: 86 cases final PASS; native powershell.exe -NoProfile -NonInteractive -File harness exit=0.
+powershell.exe -NoProfile -NonInteractive -File provisioner: Plan=0; -Mode Apply -WhatIf=0; -Mode Verify=1 expected WF.Missing.
+Real negative Plan function tests: missing switch and missing ISO return Blocked, zero writes; parent commands exit=0.
+Get-VM/Get-VMSwitch/Get-ChildItem: readonly inventory before/after; terminating errors enabled; comparison equal. No native exit codes for cmdlets.
+git -c core.autocrlf=false diff --check baseline: expected=0. New files checked individually via git diff --no-index --check /dev/null path: expected=1 for nonempty new content with zero diagnostics; any whitespace diagnostic fails.
+ZIP APIs: CreateNew archive, full entry SHA256 verification; success or exception. No tools/dependencies installed or global/local persistent policies changed.

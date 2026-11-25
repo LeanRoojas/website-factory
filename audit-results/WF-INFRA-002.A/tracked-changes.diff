@@ -1,0 +1,40 @@
+diff --git a/BACKLOG.md b/BACKLOG.md
+index d0f7341..c8867cd 100644
+--- a/BACKLOG.md
++++ b/BACKLOG.md
+@@ -41 +41 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
+-- Estado: PENDIENTE.
++- Estado: EN CURSO únicamente en su etapa documental y de código WF-INFRA-002.A; el padre no está cerrado y no se autoriza crear infraestructura.
+@@ -43,0 +44,10 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
++### WF-INFRA-002.A — Hyper-V Provisioning Script
++- Objetivo: Implementar configuración declarativa, aprovisionador PowerShell 5.1 y harness nativo verificable sin crear infraestructura.
++- Alcance: Plan predeterminado, Apply explícito protegido por ShouldProcess/WhatIf, Verify de propiedades efectivas, política preventiva, idempotencia y detección de conflictos; runbook y evidencias.
++- Dependencias y baseline: WF-CORE-002 CERRADO Y PUBLICADO; f51053575b6aa8d795bf0b10c0a60cc41fa21dbc en main y origin/main.
++- Estado: LISTO PARA AUDITORÍA; sin staging, commit ni push. Creación efectiva y validación integral de Apply NOT RUN, reservadas para WF-INFRA-002.B.
++- Criterios de aceptación: AC-01..AC-14 del ticket: código/configuración completos, sintaxis 5.1, arquitectura, Plan/Verify sin cambios, Apply protegido, idempotencia simulada, conflictos, preflight real o límites justificados, runbook, Hyper-V/WSL/Docker intactos, sin whitespace nuevo y evidencias auditables.
++- Evidencias: audit-results/WF-INFRA-002.A/ y paquete focalizado externo WF-INFRA-002.A-audit.zip. No se aplica la excepción histórica de whitespace.
++- Exclusiones y parada: Sin Apply real, VM/VHDX/switch nuevos, arranque, instalaciones, modificaciones a proyectos externos o Git/remoto. Ante divergencia de baseline o necesidad de ampliar alcance: STOP. No se ejecuta rollback destructivo.
++- Etapa posterior WF-INFRA-002.B: PENDIENTE de auditoría independiente y autorización expresa del PO; no iniciada. No cambia dependencias ni criterios de otros tickets.
++
+diff --git a/ROADMAP.md b/ROADMAP.md
+index e48f3e4..7dda3ac 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -7 +7 @@ Metodología rectora: [docs/WORKFLOW.md](docs/WORKFLOW.md). Las fases no concede
+-2. Laboratorio: WF-INFRA-002 → WF-INFRA-003 → WF-INFRA-004 → WF-INFRA-005. Todos pendientes.
++2. Laboratorio: WF-INFRA-002 → WF-INFRA-003 → WF-INFRA-004 → WF-INFRA-005. WF-INFRA-002 EN CURSO solo en A (script, simulaciones y lecturas, LISTO PARA AUDITORÍA); no cerrado. WF-INFRA-002.B PENDIENTE de auditoría y autorización, sin creación efectiva. Los demás trabajos permanecen pendientes.
+diff --git a/SETUP_STATUS.md b/SETUP_STATUS.md
+index 2be432e..268ad1d 100644
+--- a/SETUP_STATUS.md
++++ b/SETUP_STATUS.md
+@@ -30,0 +31,10 @@ Estado: CERRADO Y PUBLICADO por autorización expresa del PO; el cierre se hace
++## WF-INFRA-002.A — Código de aprovisionamiento
++
++Estado: LISTO PARA AUDITORÍA; ticket padre WF-INFRA-002 EN CURSO, no cerrado. Baseline autorizado f51053575b6aa8d795bf0b10c0a60cc41fa21dbc, main, origin/main y SHA remoto coincidentes antes de editar. Sin ramas nuevas, staging, commit o push.
++
++- Configuración .psd1, interfaz PowerShell y módulo de núcleo separados, harness nativo y runbook implementados. Plan es predeterminado; Apply exige modo explícito y ShouldProcess; Verify solo consulta. Las escrituras se prueban con proveedores simulados, sin ocultar cmdlets.
++- El ejecutor inicialmente carecía de permisos administrativos. Después de abrir el PO una sesión administradora se confirmó Administrator=True. Inventario real inicial: cero VM; destino y VHDX inexistentes. El Plan real, WhatIf y Verify se ejecutaron exclusivamente en lectura; sus resultados y los inventarios comparados se conservan en audit-results/WF-INFRA-002.A/.
++- La ISO existente no se copió. Se calculó SHA256 local; no se validó contra un checksum oficial confiable y no se afirma autenticidad de origen. Los recursos actuales se miden de nuevo en cada ejecución; no se garantizan valores históricos.
++- Los resultados definitivos de pruebas, parser 5.1, metadatos de compatibilidad y chequeos de ausencia de mutaciones se registran en validation-report.md y acceptance-checklist.md. Apply real y firmware/dispositivos de una VM creada siguen NOT RUN.
++- Sin instalaciones, cambios a Hyper-V, WSL2, Docker Desktop, bases o proyectos piloto. WF-INFRA-002.B no iniciado y pendiente de autorización expresa. Las referencias anteriores al padre PENDIENTE describen el estado previo a esta etapa A.
++

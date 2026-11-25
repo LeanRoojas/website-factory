@@ -1,0 +1,94 @@
+Whatif: Se está realizando la operación "Create powered-off VM and resources: CreateDirectory, CreateVM, CreateVHD, AttachVHD, SetCPU, SetMemory, SetSecureBoot, AddDVD, SetBootOrder, SetVMPolicy" en el destino "C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01".
+
+Test                                                                       Status
+----                                                                       ------
+PowerShell parser: entry, module, configuration and harness                PASS
+Valid configuration imported with Import-PowerShellDataFile                PASS
+Script-relative defaults resolved after parameter binding for PS 5.1 -File PASS
+Reject configuration: UnknownProperty                                      PASS
+Reject configuration: MissingName                                          PASS
+Reject configuration: StringCPU                                            PASS
+Reject configuration: BooleanString                                        PASS
+Reject configuration: Generation1                                          PASS
+Reject configuration: ZeroCPU                                              PASS
+Reject configuration: LargeCPU                                             PASS
+Reject configuration: LowMemory                                            PASS
+Reject configuration: SmallDisk                                            PASS
+Reject configuration: FixedDisk                                            PASS
+Reject configuration: DynamicMemory                                        PASS
+Reject configuration: AutoStart                                            PASS
+Reject configuration: AutoCheckpoints                                      PASS
+Reject configuration: BadHash                                              PASS
+Reject configuration: RelativeRoot                                         PASS
+Reject configuration: RootDrive                                            PASS
+Reject configuration: Traversal                                            PASS
+Reject configuration: UncPath                                              PASS
+Reject configuration: RepositoryPath                                       PASS
+Reject configuration: BadIsoExtension                                      PASS
+Reject configuration: NameTraversal                                        PASS
+Reject configuration: TrailingDot                                          PASS
+Reject configuration: ReservedDevice                                       PASS
+Reject configuration: InvalidPathCharacter                                 PASS
+Default Plan, VM missing, free target: no mutations                        PASS
+Windows PowerShell 5.1 generic preflight collection is safely enumerated   PASS
+Apply WhatIf intercepts every write including directory                    PASS
+Verify missing VM is read-only                                             PASS
+Insufficient resource blocks Apply: CpuCount                               PASS
+Insufficient resource blocks Apply: TotalMemoryBytes                       PASS
+Insufficient resource blocks Apply: FreeMemoryBytes                        PASS
+Insufficient resource blocks Apply: FreeDiskBytes                          PASS
+Resource reserves accept exact 4 GiB / 40 GiB boundary                     PASS
+Reserve rejects one byte below boundary: FreeMemoryBytes                   PASS
+Reserve rejects one byte below boundary: FreeDiskBytes                     PASS
+Failed precondition blocks Apply: Switch                                   PASS
+Failed precondition blocks Apply: IsoReadable                              PASS
+Failed precondition blocks Apply: Administrator                            PASS
+Failed precondition blocks Apply: Command.Set-VMFirmware                   PASS
+Failed precondition blocks Apply: NoReparsePoints                          PASS
+Failed precondition blocks Apply: InfrastructureRootExists                 PASS
+Failed precondition blocks Apply: IsoExpectedSha256                        PASS
+Unreadable inventory blocks creation instead of treating VM as absent      PASS
+Residual resource is neither overwritten nor adopted: TargetExists         PASS
+Residual resource is neither overwritten nor adopted: VhdExists            PASS
+Existing conformant VM idempotent with low free resources: Plan            PASS
+Existing conformant VM idempotent with low free resources: Verify          PASS
+Existing conformant VM idempotent with low free resources: Apply           PASS
+Drift blocks Apply without reconciliation: Name                            PASS
+Drift blocks Apply without reconciliation: Generation                      PASS
+Drift blocks Apply without reconciliation: State                           PASS
+Drift blocks Apply without reconciliation: VmPath                          PASS
+Drift blocks Apply without reconciliation: ProcessorCount                  PASS
+Drift blocks Apply without reconciliation: DynamicMemoryEnabled            PASS
+Drift blocks Apply without reconciliation: MemoryStartupBytes              PASS
+Drift blocks Apply without reconciliation: DiskCount                       PASS
+Drift blocks Apply without reconciliation: DiskPath                        PASS
+Drift blocks Apply without reconciliation: DiskType                        PASS
+Drift blocks Apply without reconciliation: DiskFormat                      PASS
+Drift blocks Apply without reconciliation: DiskSizeBytes                   PASS
+Drift blocks Apply without reconciliation: NetworkAdapterCount             PASS
+Drift blocks Apply without reconciliation: SwitchName                      PASS
+Drift blocks Apply without reconciliation: SecureBootEnabled               PASS
+Drift blocks Apply without reconciliation: SecureBootTemplate              PASS
+Drift blocks Apply without reconciliation: DvdCount                        PASS
+Drift blocks Apply without reconciliation: IsoPath                         PASS
+Drift blocks Apply without reconciliation: BootOrder                       PASS
+Drift blocks Apply without reconciliation: AutomaticCheckpointsEnabled     PASS
+Drift blocks Apply without reconciliation: AutomaticStartAction            PASS
+Simulated successful Apply orders operations and verifies effective state  PASS
+All production infrastructure writes belong to the guarded write provider  PASS
+Partial error stops without destructive rollback: CreateDirectory          PASS
+Partial error stops without destructive rollback: CreateVM                 PASS
+Partial error stops without destructive rollback: CreateVHD                PASS
+Partial error stops without destructive rollback: AttachVHD                PASS
+Partial error stops without destructive rollback: SetCPU                   PASS
+Partial error stops without destructive rollback: SetMemory                PASS
+Partial error stops without destructive rollback: SetSecureBoot            PASS
+Partial error stops without destructive rollback: AddDVD                   PASS
+Partial error stops without destructive rollback: SetBootOrder             PASS
+Partial error stops without destructive rollback: SetVMPolicy              PASS
+TOCTOU recheck blocks if destination appears before first write            PASS
+Post-Apply verification uses observations rather than requested values     PASS
+
+
+
+SIMULATION TOTAL=86; PASS=86; FAIL=0

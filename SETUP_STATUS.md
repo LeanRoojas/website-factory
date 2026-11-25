@@ -28,3 +28,13 @@ Estado: CERRADO Y PUBLICADO por autorización expresa del PO; el cierre se hace 
 - Publicación autorizada: push inicial del baseline y un commit documental limitado a README.md, BACKLOG.md, ROADMAP.md y SETUP_STATUS.md; su delta debe superar git diff --cached --check sin excepción. SHA final local/remoto, historial y estado Git se registran fuera del repositorio para evitar autorreferencia.
 - Informe definitivo: C:\Dev\WebsiteFactory\lab\exports\WF-CORE-002-final-closeout.md. No se crearon Actions, secrets, deploy keys ni otros repositorios. Sin instalaciones ni cambios de infraestructura o pilotos. WF-INFRA-002 sigue PENDIENTE y sin ejecutar.
 
+## WF-INFRA-002.A — Código de aprovisionamiento
+
+Estado: CERRADO E INTEGRADO por aprobación expresa del PO, efectivo tras verificar commit y push de A. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes, 30/30 archivos reconstruidos y 86/86 simulaciones PASS, sin hallazgos bloqueantes. Padre WF-INFRA-002 EN CURSO, no cerrado. Baseline de origen f51053575b6aa8d795bf0b10c0a60cc41fa21dbc; main y origin/main. El nuevo SHA integrado se registrará en las evidencias de B como su baseline.
+
+- Configuración .psd1, interfaz PowerShell y módulo de núcleo separados, harness nativo y runbook implementados. Plan es predeterminado; Apply exige modo explícito y ShouldProcess; Verify solo consulta. Las escrituras se prueban con proveedores simulados, sin ocultar cmdlets.
+- El ejecutor inicialmente carecía de permisos administrativos. Después de abrir el PO una sesión administradora se confirmó Administrator=True. Inventario real inicial: cero VM; destino y VHDX inexistentes. El Plan real, WhatIf y Verify se ejecutaron exclusivamente en lectura; sus resultados y los inventarios comparados se conservan en audit-results/WF-INFRA-002.A/.
+- La ISO existente no se copió. Se calculó SHA256 local; no se validó contra un checksum oficial confiable y no se afirma autenticidad de origen. Los recursos actuales se miden de nuevo en cada ejecución; no se garantizan valores históricos.
+- Los resultados definitivos de pruebas, parser 5.1, metadatos de compatibilidad y chequeos de ausencia de mutaciones se registran en validation-report.md y acceptance-checklist.md. Apply real y firmware/dispositivos de una VM creada siguen NOT RUN.
+- A no realizó instalaciones ni cambios a Hyper-V, WSL2, Docker Desktop, bases o pilotos. B fue autorizada expresamente por el PO, limitada a creación apagada y solo después de verificar la integración/publicación de A; sus evidencias no se publican antes de auditoría. Registro favorable y observaciones F01/F02/F03: docs/audits/WF-INFRA-002.A-final-audit.md. Las referencias anteriores al padre PENDIENTE describen el estado histórico; no se inicia WF-INFRA-003.
+

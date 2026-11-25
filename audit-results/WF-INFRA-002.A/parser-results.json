@@ -1,0 +1,26 @@
+[
+    {
+        "File":  "infrastructure/lab/wf-server-01.psd1",
+        "PowerShell":  "5.1.19041.6456",
+        "Errors":  0,
+        "Status":  "PASS"
+    },
+    {
+        "File":  "infrastructure/provisioning/provision-hyperv-vm.ps1",
+        "PowerShell":  "5.1.19041.6456",
+        "Errors":  0,
+        "Status":  "PASS"
+    },
+    {
+        "File":  "infrastructure/provisioning/WF.HyperV.psm1",
+        "PowerShell":  "5.1.19041.6456",
+        "Errors":  0,
+        "Status":  "PASS"
+    },
+    {
+        "File":  "tests/infrastructure/Test-ProvisionHyperV.ps1",
+        "PowerShell":  "5.1.19041.6456",
+        "Errors":  0,
+        "Status":  "PASS"
+    }
+]

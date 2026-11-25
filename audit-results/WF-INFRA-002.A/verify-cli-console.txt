@@ -1,0 +1,22 @@
+
+
+Mode               : Verify
+Status             : Missing
+Configuration      : {AutomaticStartAction, SchemaVersion, Name, ProcessorCount...}
+Preflight          : {@{Property=Windows; Expected=Win32NT; Observed=Win32NT; Status=PASS; Description=},
+                     @{Property=PowerShell; Expected=>=5.1; Observed=5.1.19041.6456; Status=PASS; Description=},
+                     @{Property=Administrator; Expected=True; Observed=True; Status=PASS; Description=},
+                     @{Property=WindowsVersion; Expected=>=10.0; Observed=10.0.19045; Status=PASS; Description=}...}
+Verification       : {}
+PlannedOperations  : {}
+ExecutedOperations : {}
+CreatedResources   : {}
+FailedOperation    :
+Error              :
+Host               : {FreeMemoryBytes, IsoSha256, CpuCount, TargetExists...}
+
+C:\Dev\WebsiteFactory\website-factory\infrastructure\provisioning\provision-hyperv-vm.ps1 : Provisioning stopped:
+Missing. Inspect the structured result.
+    + CategoryInfo          : InvalidOperation: (@{Mode=Verify; ...ions.Hashtable}:PSObject) [provision-hyperv-vm.ps1]
+   , InvalidOperationException
+    + FullyQualifiedErrorId : WF.Missing,provision-hyperv-vm.ps1

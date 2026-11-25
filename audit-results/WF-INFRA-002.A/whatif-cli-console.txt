@@ -1,0 +1,40 @@
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: gcim Valor: Get-CimInstance".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: scim Valor: Set-CimInstance".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: ncim Valor: New-CimInstance".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: rcim Valor: Remove-cimInstance".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: icim Valor: Invoke-CimMethod".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: gcai Valor: Get-CimAssociatedInstance".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: rcie Valor: Register-CimIndicationEvent".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: ncms Valor: New-CimSession".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: rcms Valor: Remove-cimSession".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: gcms Valor: Get-CimSession".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: ncso Valor: New-CimSessionOption".
+Whatif: Se está realizando la operación "Establecer alias" en el destino "Nombre: gcls Valor: Get-CimClass".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: gvm Valor: Get-VM".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: savm Valor: Start-VM".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: spvm Valor: Stop-VM".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: gvmr Valor: Get-VMReplication".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: mvmr Valor: Measure-VMReplication".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: gvmrs Valor: Get-VMReplicationServer".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: Export-VMCheckpoint Valor: Export-VMSnapshot".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: Get-VMCheckpoint Valor: Get-VMSnapshot".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: Remove-VMCheckpoint Valor: Remove-VMSnapshot".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: Rename-VMCheckpoint Valor: Rename-VMSnapshot".
+Whatif: Se está realizando la operación "Nuevo alias" en el destino "Nombre: Restore-VMCheckpoint Valor: Restore-VMSnapshot".
+Whatif: Se está realizando la operación "Create powered-off VM and resources: CreateDirectory, CreateVM, CreateVHD, AttachVHD, SetCPU, SetMemory, SetSecureBoot, AddDVD, SetBootOrder, SetVMPolicy" en el destino "C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01".
+
+
+Mode               : Apply
+Status             : NotApplied
+Configuration      : {AutomaticStartAction, SchemaVersion, Name, ProcessorCount...}
+Preflight          : {@{Property=Windows; Expected=Win32NT; Observed=Win32NT; Status=PASS; Description=},
+                     @{Property=PowerShell; Expected=>=5.1; Observed=5.1.19041.6456; Status=PASS; Description=},
+                     @{Property=Administrator; Expected=True; Observed=True; Status=PASS; Description=},
+                     @{Property=WindowsVersion; Expected=>=10.0; Observed=10.0.19045; Status=PASS; Description=}...}
+Verification       : {}
+PlannedOperations  : {CreateDirectory, CreateVM, CreateVHD, AttachVHD...}
+ExecutedOperations : {}
+CreatedResources   : {}
+FailedOperation    :
+Error              :
+Host               : {FreeMemoryBytes, IsoSha256, CpuCount, TargetExists...}

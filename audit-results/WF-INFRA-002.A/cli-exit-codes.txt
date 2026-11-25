@@ -1,0 +1,4 @@
+Harness -File: expected=0 actual=0
+Plan -File default: expected=0 actual=0
+Apply -File -WhatIf: expected=0 actual=0
+Verify -File missing VM: expected=1 actual=1

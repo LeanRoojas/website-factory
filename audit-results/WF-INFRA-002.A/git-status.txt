@@ -1,0 +1,43 @@
+HEAD=f51053575b6aa8d795bf0b10c0a60cc41fa21dbc; main; origin/main unchanged.
+git status --short --untracked-files=all exit=0; includes all final generated evidence paths.
+Staging empty; no branches, commits, pushes or remote changes.
+ M BACKLOG.md
+ M ROADMAP.md
+ M SETUP_STATUS.md
+?? audit-results/WF-INFRA-002.A/SHA256SUMS.txt
+?? audit-results/WF-INFRA-002.A/acceptance-checklist.md
+?? audit-results/WF-INFRA-002.A/apply-whatif-output.json
+?? audit-results/WF-INFRA-002.A/cli-exit-codes.txt
+?? audit-results/WF-INFRA-002.A/cmdlet-compatibility.json
+?? audit-results/WF-INFRA-002.A/commands-summary.txt
+?? audit-results/WF-INFRA-002.A/executor-policy-readonly.json
+?? audit-results/WF-INFRA-002.A/files-manifest.txt
+?? audit-results/WF-INFRA-002.A/filesystem-final.json
+?? audit-results/WF-INFRA-002.A/git-status.txt
+?? audit-results/WF-INFRA-002.A/host-nonmutation.json
+?? audit-results/WF-INFRA-002.A/hyperv-after.json
+?? audit-results/WF-INFRA-002.A/hyperv-before.json
+?? audit-results/WF-INFRA-002.A/implementation-report.md
+?? audit-results/WF-INFRA-002.A/package-integrity.txt
+?? audit-results/WF-INFRA-002.A/packaging-validation.txt
+?? audit-results/WF-INFRA-002.A/parser-results.json
+?? audit-results/WF-INFRA-002.A/plan-cli-console.txt
+?? audit-results/WF-INFRA-002.A/plan-output.txt
+?? audit-results/WF-INFRA-002.A/preflight-report.md
+?? audit-results/WF-INFRA-002.A/real-missing-iso.json
+?? audit-results/WF-INFRA-002.A/real-missing-switch.json
+?? audit-results/WF-INFRA-002.A/real-plan-error.txt
+?? audit-results/WF-INFRA-002.A/simulation-console.txt
+?? audit-results/WF-INFRA-002.A/simulation-results.json
+?? audit-results/WF-INFRA-002.A/tracked-changes.diff
+?? audit-results/WF-INFRA-002.A/untracked-changes.diff
+?? audit-results/WF-INFRA-002.A/user-validation.md
+?? audit-results/WF-INFRA-002.A/validation-report.md
+?? audit-results/WF-INFRA-002.A/verify-cli-console.txt
+?? audit-results/WF-INFRA-002.A/verify-output.json
+?? audit-results/WF-INFRA-002.A/whatif-cli-console.txt
+?? docs/runbooks/hyperv-vm-provisioning.md
+?? infrastructure/lab/wf-server-01.psd1
+?? infrastructure/provisioning/WF.HyperV.psm1
+?? infrastructure/provisioning/provision-hyperv-vm.ps1
+?? tests/infrastructure/Test-ProvisionHyperV.ps1

@@ -1,0 +1,518 @@
+[
+    {
+        "Test":  "PowerShell parser: entry, module, configuration and harness",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Valid configuration imported with Import-PowerShellDataFile",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Script-relative defaults resolved after parameter binding for PS 5.1 -File",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: UnknownProperty",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: MissingName",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: StringCPU",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: BooleanString",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: Generation1",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: ZeroCPU",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: LargeCPU",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: LowMemory",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: SmallDisk",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: FixedDisk",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: DynamicMemory",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: AutoStart",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: AutoCheckpoints",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: BadHash",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: RelativeRoot",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: RootDrive",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: Traversal",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: UncPath",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: RepositoryPath",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: BadIsoExtension",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: NameTraversal",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: TrailingDot",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: ReservedDevice",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reject configuration: InvalidPathCharacter",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Default Plan, VM missing, free target: no mutations",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Windows PowerShell 5.1 generic preflight collection is safely enumerated",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Apply WhatIf intercepts every write including directory",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Verify missing VM is read-only",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Insufficient resource blocks Apply: CpuCount",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Insufficient resource blocks Apply: TotalMemoryBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Insufficient resource blocks Apply: FreeMemoryBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Insufficient resource blocks Apply: FreeDiskBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Resource reserves accept exact 4 GiB / 40 GiB boundary",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reserve rejects one byte below boundary: FreeMemoryBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Reserve rejects one byte below boundary: FreeDiskBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: Switch",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: IsoReadable",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: Administrator",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: Command.Set-VMFirmware",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: NoReparsePoints",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: InfrastructureRootExists",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Failed precondition blocks Apply: IsoExpectedSha256",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Unreadable inventory blocks creation instead of treating VM as absent",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Residual resource is neither overwritten nor adopted: TargetExists",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Residual resource is neither overwritten nor adopted: VhdExists",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Existing conformant VM idempotent with low free resources: Plan",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Existing conformant VM idempotent with low free resources: Verify",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Existing conformant VM idempotent with low free resources: Apply",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: Name",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: Generation",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: State",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: VmPath",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: ProcessorCount",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DynamicMemoryEnabled",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: MemoryStartupBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DiskCount",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DiskPath",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DiskType",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DiskFormat",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DiskSizeBytes",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: NetworkAdapterCount",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: SwitchName",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: SecureBootEnabled",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: SecureBootTemplate",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: DvdCount",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: IsoPath",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: BootOrder",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: AutomaticCheckpointsEnabled",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Drift blocks Apply without reconciliation: AutomaticStartAction",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Simulated successful Apply orders operations and verifies effective state",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "All production infrastructure writes belong to the guarded write provider",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: CreateDirectory",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: CreateVM",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: CreateVHD",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: AttachVHD",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: SetCPU",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: SetMemory",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: SetSecureBoot",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: AddDVD",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: SetBootOrder",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Partial error stops without destructive rollback: SetVMPolicy",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "TOCTOU recheck blocks if destination appears before first write",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    },
+    {
+        "Test":  "Post-Apply verification uses observations rather than requested values",
+        "Kind":  "SIMULATED",
+        "Status":  "PASS",
+        "Error":  null
+    }
+]

@@ -38,8 +38,18 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Objetivo: Definir VM reproducible.
 - Alcance: Script revisable para parámetros objetivo; ejecución solo autorizada.
 - Dependencias: WF-CORE-001, WF-INFRA-001.
-- Estado: PENDIENTE.
+- Estado: EN CURSO únicamente en su etapa documental y de código WF-INFRA-002.A; el padre no está cerrado y no se autoriza crear infraestructura.
 - Criterios de aceptación: Script idempotente, validación previa de recursos, VM conforme a arquitectura y evidencia sin afectar WSL/Docker.
+
+### WF-INFRA-002.A — Hyper-V Provisioning Script
+- Objetivo: Implementar configuración declarativa, aprovisionador PowerShell 5.1 y harness nativo verificable sin crear infraestructura.
+- Alcance: Plan predeterminado, Apply explícito protegido por ShouldProcess/WhatIf, Verify de propiedades efectivas, política preventiva, idempotencia y detección de conflictos; runbook y evidencias.
+- Dependencias y baseline: WF-CORE-002 CERRADO Y PUBLICADO; f51053575b6aa8d795bf0b10c0a60cc41fa21dbc en main y origin/main.
+- Estado: CERRADO E INTEGRADO por aprobación expresa del PO; registro efectivo al verificar commit y publicación de A. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes y 30/30 archivos reconstruidos, 86/86 simulaciones PASS, sin hallazgos bloqueantes. Apply real continúa NOT RUN en A; observaciones F01/F02/F03 en docs/audits/WF-INFRA-002.A-final-audit.md.
+- Criterios de aceptación: AC-01..AC-14 del ticket: código/configuración completos, sintaxis 5.1, arquitectura, Plan/Verify sin cambios, Apply protegido, idempotencia simulada, conflictos, preflight real o límites justificados, runbook, Hyper-V/WSL/Docker intactos, sin whitespace nuevo y evidencias auditables.
+- Evidencias: audit-results/WF-INFRA-002.A/ y paquete focalizado externo WF-INFRA-002.A-audit.zip. No se aplica la excepción histórica de whitespace.
+- Exclusiones y parada: Sin Apply real, VM/VHDX/switch nuevos, arranque, instalaciones, modificaciones a proyectos externos o Git/remoto. Ante divergencia de baseline o necesidad de ampliar alcance: STOP. No se ejecuta rollback destructivo.
+- Etapa posterior WF-INFRA-002.B: autorizada por el PO únicamente después de integrar, publicar y verificar A; aún no iniciada al registrar esta integración. Sus evidencias nuevas no se publicarán antes de auditoría. No cambia dependencias ni criterios de otros tickets; padre WF-INFRA-002 sin cerrar y WF-INFRA-003 no autorizado.
 
 ## WF-INFRA-003 — Ubuntu Server y SSH
 - Objetivo: Administrar servidor privado.

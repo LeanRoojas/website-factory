@@ -1,0 +1,23 @@
+{
+    "Timestamp":  "2026-11-25T02:09:27.0632407-03:00",
+    "VMs":  [
+
+            ],
+    "Switches":  [
+                     {
+                         "Name":  "WSL",
+                         "Id":  "baf3428f-0467-45b2-9bcd-b9bcd8e2bf6d",
+                         "SwitchType":  1
+                     },
+                     {
+                         "Name":  "Default Switch",
+                         "Id":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                         "SwitchType":  1
+                     }
+                 ],
+    "TargetExists":  false,
+    "VhdExists":  false,
+    "Files":  [
+
+              ]
+}

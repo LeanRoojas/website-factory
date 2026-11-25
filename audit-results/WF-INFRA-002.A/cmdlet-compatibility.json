@@ -1,0 +1,245 @@
+[
+    {
+        "Name":  "Add-VMDvdDrive",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VMName",
+                                   "Path",
+                                   "ControllerNumber",
+                                   "ControllerLocation",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMName"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Add-VMHardDiskDrive",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VMName",
+                                   "Path",
+                                   "ControllerType",
+                                   "ControllerNumber",
+                                   "ControllerLocation",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMName"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VHD",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Path",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "Path"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VM",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Name",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "Name"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMDvdDrive",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMFirmware",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMHardDiskDrive",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMMemory",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMNetworkAdapter",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMProcessor",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VM",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMObject"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Get-VMSwitch",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Name",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "Name"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "New-VHD",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Path",
+                                   "SizeBytes",
+                                   "Dynamic",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "DynamicWithoutSource"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "New-VM",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Name",
+                                   "Generation",
+                                   "MemoryStartupBytes",
+                                   "Path",
+                                   "NoVHD",
+                                   "SwitchName",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "No VHD"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Set-VM",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "Name",
+                                   "AutomaticCheckpointsEnabled",
+                                   "AutomaticStartAction",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "Name"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Set-VMFirmware",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VMName",
+                                   "EnableSecureBoot",
+                                   "SecureBootTemplate",
+                                   "BootOrder",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMName"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Set-VMMemory",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VMName",
+                                   "DynamicMemoryEnabled",
+                                   "StartupBytes",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMName"
+                         ],
+        "Status":  "PASS"
+    },
+    {
+        "Name":  "Set-VMProcessor",
+        "Module":  "Hyper-V",
+        "ModuleVersion":  "2.0.0.0",
+        "RequiredParameters":  [
+                                   "VMName",
+                                   "Count",
+                                   "ErrorAction"
+                               ],
+        "MatchingSets":  [
+                             "VMName"
+                         ],
+        "Status":  "PASS"
+    }
+]

@@ -1,0 +1,2 @@
+ZIP protocol: create only focal delivery files; reopen all entries; reject duplicate or unexpected names; decompress every entry and compare SHA256 with source. Failures abort delivery.
+Final ZIP size/SHA256 and integrity result are returned externally to avoid self-reference. SHA256SUMS excludes itself only.
