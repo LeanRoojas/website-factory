@@ -1,0 +1,1192 @@
+﻿===== .gitignore =====
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*
+secrets/
+.aws/
+.ssh/
+# Discos e imágenes
+*.vhd
+*.vhdx
+*.avhd
+*.avhdx
+*.vmdk
+*.qcow2
+*.iso
+*.img
+*.ova
+*.ovf
+# Artefactos pesados, dependencias y datos operativos
+node_modules/
+dist/
+build/
+.next/
+.astro/
+coverage/
+*.log
+*.zip
+*.7z
+*.tar
+*.gz
+*.bak
+*.dump
+*.sql
+*.db
+*.sqlite*
+*.tfstate*
+.terraform/
+backups/
+!infrastructure/backups/
+!infrastructure/backups/.gitkeep
+# Entorno local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+===== AGENTS.md =====
+# Reglas obligatorias
+Documento rector del proceso: [docs/WORKFLOW.md](docs/WORKFLOW.md), leído junto con el ticket autorizado. Estas instrucciones operativas lo complementan; roles, estados y ciclo se definen allí, sin un flujo alternativo.
+
+- Trabajar mediante tickets: revisar alcance, ADR, dependencias y criterios antes de editar. Una tarea por ticket. Confirmar directorio, repositorio, rama, base y estado Git; preservar cambios previos y detenerse si no se puede aislar el trabajo.
+- No crear ni cambiar ramas, hacer staging, commit, push, merge o reescribir historial sin la autorización correspondiente. No usar git add . indiscriminadamente; revisar también archivos nuevos.
+- Respetar estrictamente el alcance autorizado. No avanzar al siguiente ticket sin aprobación expresa.
+- No introducir tecnologías, dependencias ni cambios de contratos públicos sin justificación documentada y autorización cuando alteren el alcance.
+- No realizar cambios destructivos sin aprobación.
+- No modificar proyectos externos ni infraestructura fuera del ticket.
+- No exponer secretos ni datos comerciales privados; credenciales fuera de Git.
+- Documentar decisiones arquitectónicas en ADR, con estado y consecuencias.
+- Proporcionar evidencias verificables: archivos, comandos, resultados y limitaciones.
+- No declarar pruebas exitosas sin ejecutarlas.
+- Detenerse ante contradicciones de requerimientos y solicitar resolución; las propuestas estratégicas del prospecto no sustituyen el alcance explícito del ticket.
+- No realizar commits ni pushes sin aprobación expresa.
+- Priorizar simplicidad, reproducibilidad y mantenibilidad.
+- Revisar cambios, ejecutar validaciones pertinentes y documentar riesgos y recuperación. Publicación y contacto comercial requieren aprobación explícita.
+- El arquitecto externo audita antes de la aprobación; listo para auditoría no equivale a aprobado.
+- Entregar evidencias según WORKFLOW, sección 8: comandos, códigos de salida, manifiesto, rama/base/estado, diff que cubra archivos nuevos y checklist PASS/FAIL/BLOCKED/N/A justificado. La revisión propia no sustituye auditoría independiente.
+- Aplicar implementación → validación → auditoría independiente → aprobación explícita del Product Owner → integración autorizada → verificación y cierre. Si se altera el contenido revisado, auditar el delta. Registrar commit solo si fue autorizado y ejecutado; cierre documental explícito cuando corresponda.
+- Ante contradicción, permiso faltante, riesgo imprevisto o ampliación necesaria: STOP, registrar y solicitar decisión humana. No modificar WORKFLOW sin el ticket documental, changelog y aprobación que establece su sección 17.
+
+
+===== agent-workflows/.gitkeep =====
+
+
+===== ARCHITECTURE.md =====
+# Arquitectura
+## Estado y fuentes
+El ticket WF-CORE-001 define la arquitectura objetivo; el prospecto es contexto estratégico. Ningún componente operativo se implementa en este ticket.
+
+Existencia informada por el Product Owner, sin nueva auditoría de hardware: Windows 10 Pro, Ryzen 7 8700G (8 núcleos/16 hilos), RAM 32 GB, NVMe 1 TB y último espacio disponible 274,46 GB. Hyper-V operativo, sin VM tradicionales registradas; Ubuntu WSL2 y Docker Desktop existentes, con dos PostgreSQL activos de Karmica. La limpieza previa se informa completada. No se inspeccionan ni alteran esos servicios aquí.
+
+## Laboratorio objetivo, todavía no implementado
+WF-SERVER-01: Hyper-V generación 2; Ubuntu Server 24.04.5 LTS; 4 vCPU; RAM fija 8 GB; VHDX dinámico 80 GB. Default Switch con NAT privada; Secure Boot compatible con Linux; checkpoints automáticos deshabilitados e inicio automático deshabilitado.
+Ubicación prevista: C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01.
+ISO informada: C:\Dev\ISO\ubuntu-24.04.5-live-server-amd64.iso; existencia e integridad no verificadas por este ticket.
+
+Administración futura mediante SSH, Docker Engine dentro de Ubuntu, Coolify propuesto y Traefik como reverse proxy objetivo. Sin exposición pública inicial. No se definen IP, dominio ni credenciales ficticias. Default Switch requiere descubrir la dirección y validar acceso; no se asume IP estable. No se modifica Docker Desktop para instalar el Docker de la VM.
+
+## Estático y dinámico
+Portfolio y carpintería: Astro y Tailwind propuestos, generación estática y entrega de archivos a un servidor estático administrado mediante Coolify, detrás de Traefik en red privada. Servidor concreto y configuración pendientes; no se ejecuta un monolito por demo.
+Karmica: mantener Next.js, React, TypeScript, PostgreSQL, Prisma y pnpm, monolito modular. Contenerización futura después de auditar requisitos, migraciones y persistencia. Redes y secretos por proyecto; base de datos sin exposición pública.
+La separación es de carga, artefactos y persistencia; no exige dos servidores físicos en el laboratorio. Un host compartido es un punto único de fallo y no ofrece alta disponibilidad.
+
+## Límites y responsabilidades
+El repositorio central contiene estándares, ADR, registro, componentes reutilizables y futura automatización. No contiene código, bases, secretos ni despliegues activos de clientes.
+Los pilotos mantienen repositorios independientes y su propio ciclo de vida. Solo Karmica tiene repositorio informado. C:\Dev\WebsiteFactory\client-projects es el área externa prevista; no se crean proyectos allí en este ticket.
+C:\Dev\WebsiteFactory\docs conserva los documentos originales; la copia comercial se preserva literalmente.
+La fábrica propondrá configuraciones y artefactos reproducibles con revisión humana. Generador, CI/CD, monitoreo, backup externo y hosting productivo no están implementados ni aprobados por este bootstrap.
+La estructura e identificadores específicos del ticket sustituyen las sugerencias de árbol y numeración del prospecto para esta etapa. No se adopta Nuxt para Karmica ni se contrata VPS. El primer hito técnico se adapta a laboratorio privado; publicación pública y HTTPS productivo requieren tickets y autorización posteriores.
+
+## Operación futura
+Backups y restore se validarán antes de depender del laboratorio. RPO 24 h y RTO 4 h son objetivos exploratorios del prospecto, no SLA. Capacidad, rendimiento, límites de recursos y compatibilidad de versiones se medirán en tickets posteriores. Las referencias del prospecto no se revalidaron en este bootstrap.
+
+
+===== audit-results/WF-CORE-001/validate.ps1 =====
+ $ErrorActionPreference = 'Stop'
+ $root = 'C:\Dev\WebsiteFactory\website-factory'
+ Set-Location -LiteralPath $root
+ $source = 'C:\Dev\WebsiteFactory\docs\Prospecto_Website_Factory_v0.1.md'
+ $destination = Join-Path $root 'docs/business/Prospecto_Website_Factory_v0.1.md'
+ if (-not (Test-Path -LiteralPath $destination)) { Copy-Item -LiteralPath $source -Destination $destination }
+ $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+ $copyHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+ if ($sourceHash -ne $copyHash) { throw 'Prospecto distinto' }
+ $ErrorActionPreference = 'Continue'
+ git rev-parse --show-toplevel 2>$null
+ $probeExit = $LASTEXITCODE
+ $ErrorActionPreference = 'Stop'
+ if ($probeExit -ne 0) {
+   git init
+   if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+ }
+ $gitRoot = git rev-parse --show-toplevel
+ if ($LASTEXITCODE -ne 0 -or $gitRoot.Trim().Replace('/','\') -ne $root) { throw 'Raíz Git incorrecta' }
+ $registry = Get-Content -Raw -Encoding UTF8 registry/projects.json | ConvertFrom-Json
+ if ($registry.projects.Count -ne 3 -or @($registry.projects.id | Sort-Object -Unique).Count -ne 3) { throw 'Registro inválido' }
+ $tickets = [regex]::Matches((Get-Content -Raw -Encoding UTF8 BACKLOG.md), '(?m)^## (WF-[A-Z0-9]+-\d{3})\s') | ForEach-Object { $_.Groups[1].Value }
+ if ($tickets.Count -ne 16 -or @($tickets | Sort-Object -Unique).Count -ne 16) { throw 'Tickets inválidos' }
+ $dirs = @('docs/business','docs/architecture','docs/audits','docs/adr','docs/runbooks','infrastructure/lab','infrastructure/provisioning','infrastructure/monitoring','infrastructure/backups','factory/components','factory/templates','factory/generator','registry','agent-workflows','audit-results/WF-CORE-001')
+ foreach ($dir in $dirs) { if (-not (Test-Path -LiteralPath $dir -PathType Container)) { throw "Falta directorio $dir" } }
+ if (@(Get-ChildItem docs/adr -Filter ADR-*.md).Count -ne 6) { throw 'ADR faltantes' }
+ $ignored = @('.env','.env.production','secrets/token.txt','disk.vhdx','disk.avhdx','installer.iso','node_modules/pkg/index.js','backup.dump','infrastructure/backups/data.dump')
+ foreach ($sample in $ignored) { git check-ignore --no-index --quiet -- $sample; if ($LASTEXITCODE -ne 0) { throw "No excluido: $sample" } }
+ git check-ignore --no-index --quiet -- infrastructure/backups/.gitkeep
+ if ($LASTEXITCODE -ne 1) { throw 'gitkeep de backups excluido' }
+ git diff --check
+ if ($LASTEXITCODE -ne 0) { throw 'diff check falló' }
+ $out = 'audit-results/WF-CORE-001'
+ @('# Validación WF-CORE-001', '', 'Fecha de ejecución: ' + (Get-Date -Format o), '', 'PASS: prospecto copiado sin cambios; SHA256 origen y copia: ' + $sourceHash, 'PASS: Git inexistente en carpeta y ancestros antes de git init; raíz local verificada: ' + $gitRoot, 'PASS: JSON parseado con ConvertFrom-Json; tres proyectos e identificadores únicos.', 'PASS: 16 tickets con identificadores únicos; seis ADR y directorios requeridos.', 'PASS: git check-ignore --no-index aplicado a nueve muestras de secretos/discos/ISO/dependencias/dumps; .gitkeep de backups conservado.', 'PASS: git diff --check (sin archivos rastreados todavía; alcance limitado).', '', 'Inspección editorial: alcance, estados y dependencias documentados. No se ejecutaron builds ni pruebas de aplicaciones o infraestructura.', 'Límites: check-ignore verifica muestras; no sustituye un escáner integral de secretos. Hardware, ISO, enlaces históricos, Docker y pilotos no se verificaron. No commits, staging ni pushes.', 'El manifiesto enumera rutas de archivos; omite .git. El estado Git se captura después de generar las evidencias.') | Set-Content -Encoding UTF8 "$out/validation-report.md"
+ $all = Get-ChildItem -LiteralPath $root -Recurse -File -Force | Where-Object { -not $_.FullName.StartsWith((Join-Path $root '.git') + '\') }
+ $all | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\','/') } | Sort-Object | Set-Content -Encoding UTF8 "$out/files-manifest.txt"
+ git status --short --untracked-files=all | Set-Content -Encoding UTF8 "$out/git-status.txt"
+ Write-Output "VALIDACION COMPLETA SHA256=$sourceHash; tickets=$($tickets.Count); proyectos=$($registry.projects.Count)"
+
+===== audit-results/WF-CORE-001/validate-workflow.ps1 =====
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath 'C:\Dev\WebsiteFactory\website-factory'
+$utf8 = New-Object System.Text.UTF8Encoding($true)
+function Write-Text($path, $value) { [System.IO.File]::WriteAllText((Join-Path (Get-Location) $path), $value, $utf8) }
+$source = 'C:\Dev\WebsiteFactory\docs\WORKFLOW_Website_Factory_v0.1.md'
+$target = 'docs/WORKFLOW.md'
+if (Test-Path -LiteralPath $target) { throw 'Destination already exists; inspect before copying' }
+Copy-Item -LiteralPath $source -Destination $target
+$hash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+if ($hash -ne (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) { throw 'Workflow hash mismatch' }
+$backlog = [System.IO.File]::ReadAllText((Join-Path (Get-Location) 'BACKLOG.md'))
+$backlog = $backlog.Replace('- Estado: Pendiente.', '- Estado: PENDIENTE.')
+Write-Text 'BACKLOG.md' $backlog
+$states = [regex]::Matches($backlog, '(?m)^- Estado: ([A-ZÁÉÍÓÚ ]+?)(?:\.| \()')
+if ($states.Count -ne 16) { throw 'Expected 16 ticket states' }
+foreach ($state in $states) { if ($state.Groups[1].Value -notin @('LISTO PARA AUDITORÍA','CERRADO','PENDIENTE')) { throw 'Unexpected state' } }
+$ids = [regex]::Matches($backlog, '(?m)^## (WF-[A-Z0-9]+-\d{3})\s') | ForEach-Object { $_.Groups[1].Value }
+if ($ids.Count -ne 16 -or @($ids | Sort-Object -Unique).Count -ne 16) { throw 'Invalid ticket IDs' }
+foreach ($doc in @('AGENTS.md','BACKLOG.md','ROADMAP.md','SETUP_STATUS.md')) {
+ $body = Get-Content -Raw -Encoding UTF8 $doc
+ if (-not $body.Contains('docs/WORKFLOW.md')) { throw "Missing workflow reference: $doc" }
+}
+$prospectusHash = (Get-FileHash -LiteralPath 'C:\Dev\WebsiteFactory\docs\Prospecto_Website_Factory_v0.1.md' -Algorithm SHA256).Hash
+if ($prospectusHash -ne (Get-FileHash -LiteralPath 'docs/business/Prospecto_Website_Factory_v0.1.md' -Algorithm SHA256).Hash) { throw 'Prospectus mismatch' }
+$registry = Get-Content -Raw -Encoding UTF8 registry/projects.json | ConvertFrom-Json
+if ($registry.projects.Count -ne 3) { throw 'Project count mismatch' }
+$branch = git branch --show-current
+if ($LASTEXITCODE -ne 0) { throw 'Branch query failed' }
+$head = git rev-parse --verify --quiet HEAD
+$headExit = $LASTEXITCODE
+if ($headExit -eq 1) { $base = 'HEAD inexistente: repositorio sin commit inicial' } elseif ($headExit -eq 0) { $base = $head } else { throw 'HEAD query failed' }
+$out = 'audit-results/WF-CORE-001'
+$report = @"
+
+## Ampliación documental de metodología — 2026-11-25
+- Lectura íntegra del original externo y de AGENTS/BACKLOG/ROADMAP/SETUP_STATUS realizada antes de editar.
+- Se copió literalmente WORKFLOW y se alinearon referencias, estados y separación de roles. La sección 16 de la copia se conserva como snapshot histórico; BACKLOG y SETUP_STATUS registran el avance.
+- Changelog de esta ampliación: incorporación de metodología v0.1 sin editarla; reglas operativas subordinadas al proceso; estados canónicos; flujo de auditoría/aprobación/integración; cuatro criterios adicionales y evidencias revisables de archivos nuevos. No se crea una nueva versión de la metodología ni se declara su aprobación final.
+- WF-INFRA-001 y sus subtickets .1/.2: CERRADO histórico informado según WORKFLOW; incorporación de evidencia previa pendiente, sin nueva certificación local.
+- No se efectuaron operaciones de infraestructura, cambios externos, staging, ramas nuevas, commits, pushes ni integración. Auditoría independiente y aprobación siguen pendientes.
+- Evidencia revisable completa: delivery-contents.txt contiene rutas y contenido de todos los archivos de producto y scripts; excluye informes generados para evitar recursión. Es el manifiesto con contenidos previsto en WORKFLOW sección 8 para archivos sin commit inicial.
+"@
+Add-Content -Encoding UTF8 "$out/implementation-report.md" $report
+$checklist = @"
+# Criterios de aceptación — WF-CORE-001
+
+Autoevaluación de implementación; no sustituye auditoría independiente ni aprobación humana.
+
+| Criterio | Resultado | Evidencia y límites |
+|---|---|---|
+| 1. Estructura completa | PASS | Validación original y files-manifest.txt; vacíos con .gitkeep |
+| 2. Documentación consistente | PASS | Revisión editorial y delivery-contents.txt; snapshot histórico de WORKFLOW explicado |
+| 3. Prospecto literal | PASS | SHA256 origen/copia verificado nuevamente |
+| 4. Tres pilotos | PASS | JSON parseado, tres proyectos; validación original de ID únicos |
+| 5. Tickets únicos | PASS | 16 tickets principales, ID únicos; subtickets históricos preservados como referencias |
+| 6. Seis ADR | PASS | Evidencia original y manifiesto con contenido |
+| 7. Git local | PASS | Validación inicial, rama/base/estado final; sin commit |
+| 8. Exclusiones | PASS | .gitignore y pruebas originales de nueve muestras; no equivalen a escaneo exhaustivo |
+| 9. Alcance | PASS | Solo documentación, evidencias y Git local inicial; sin infraestructura ni proyectos externos |
+| 10. Evidencias de auditoría | PASS | Cinco archivos requeridos, scripts y entrega completa con contenidos |
+| 11. Metodología incorporada | PASS | docs/WORKFLOW.md idéntico al original por SHA256 |
+| 12. Consistencia WORKFLOW/AGENTS | PASS | Referencia rectora explícita, permisos y roles alineados; revisión editorial |
+| 13. Estados alineados | PASS | 16 estados canónicos; cierre histórico informado diferenciado de verificación local |
+| 14. Flujo establecido | PASS | Implementación, validación, auditoría independiente, aprobación del PO, integración autorizada y cierre documentados |
+
+PASS evalúa la entrega local, no la DoD final. Auditoría independiente, aprobación e integración no han sucedido y siguen pendientes. No se certifica la evidencia histórica de infraestructura.
+"@
+Write-Text "$out/acceptance-checklist.md" $checklist
+$validation = @"
+
+## Validación de ampliación documental
+Fecha: $(Get-Date -Format o)
+Comando: powershell.exe -NoProfile -File audit-results/WF-CORE-001/validate-workflow.ps1 (preparado en UTF-8 con BOM).
+Resultados: todas las comprobaciones internas completadas; el código de salida del comando se registra en la entrega.
+- Copy-Item y Get-FileHash SHA256: WORKFLOW origen/copia idénticos: $hash.
+- Get-FileHash: prospecto original/copia sigue idéntico: $prospectusHash.
+- Regex: 16 tickets únicos y 16 estados canónicos (LISTO PARA AUDITORÍA, CERRADO, PENDIENTE).
+- Lectura de cuatro documentos: todos referencian docs/WORKFLOW.md.
+- ConvertFrom-Json: registro válido y tres proyectos.
+- git branch --show-current: salida 0; rama $branch. git rev-parse --verify --quiet HEAD: salida $headExit; $base.
+- Revisión editorial: reglas de permisos, STOP, auditoría independiente, aprobación, integración y cierre alineados. Es una autoevaluación, sin atribuir auditoría externa.
+No se repitieron pruebas de infraestructura ni aplicaciones: el cambio es exclusivamente documental. Las pruebas de exclusiones originales siguen vigentes; no se modificó .gitignore. El script de bootstrap original queda como evidencia histórica y no regenera esta checklist ampliada.
+"@
+Add-Content -Encoding UTF8 "$out/validation-report.md" $validation
+$delivery = New-Object System.Text.StringBuilder
+$files = Get-ChildItem -Recurse -File -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } | Sort-Object FullName
+foreach ($file in $files) {
+ $relative = $file.FullName.Substring((Get-Location).Path.Length + 1).Replace('\','/')
+ if ($relative.StartsWith('audit-results/') -and $file.Extension -ne '.ps1') { continue }
+ [void]$delivery.AppendLine("===== $relative =====")
+ [void]$delivery.AppendLine([System.IO.File]::ReadAllText($file.FullName))
+}
+Write-Text "$out/delivery-contents.txt" $delivery.ToString()
+$files = Get-ChildItem -Recurse -File -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } | Sort-Object FullName
+$manifest = @('Inventario completo al entregar; todos los archivos son nuevos respecto de HEAD inexistente. Ninguna eliminación. Los cuatro documentos rectores y evidencias se revisaron sobre la entrega previa sin commit.', '')
+$manifest += $files | ForEach-Object { $_.FullName.Substring((Get-Location).Path.Length + 1).Replace('\','/') }
+Write-Text "$out/files-manifest.txt" ($manifest -join "`r`n")
+$status = git status --short --untracked-files=all
+if ($LASTEXITCODE -ne 0) { throw 'Status failed' }
+Write-Text "$out/git-status.txt" ((@("Rama: $branch", "Base: $base", 'Sin staging, commits, pushes o integracion.', '') + $status) -join "`r`n")
+Write-Output "PASS workflow SHA256=$hash; tickets=$($ids.Count); states=$($states.Count); projects=$($registry.projects.Count)"
+
+===== BACKLOG.md =====
+# Backlog
+
+Cada ejecución requiere alcance autorizado y revisión; las dependencias no autorizan ejecución automática. Estados al 2026-11-25. Criterios futuros son condiciones de cierre, no pruebas ya ejecutadas.
+
+Proceso y vocabulario de estados: [docs/WORKFLOW.md](docs/WORKFLOW.md), secciones 5 y 6. Este backlog registra el estado actual, no autoriza ejecución futura. Los tickets futuros son planificación: antes de LISTO PARA EJECUTAR se completará la plantilla de la sección 12 con exclusiones, recursos, validaciones, evidencias, reversión y condición de parada, y se obtendrá autorización del Product Owner.
+
+WF-INFRA-001 y sus subtickets históricos WF-INFRA-001.1 (inventario) y WF-INFRA-001.2 (limpieza) se registran como CERRADO por la declaración de finalización previa del PO recogida en WORKFLOW, sección 16. Es cierre histórico informado, no certificación local ni integración Git verificada; evidencias pendientes de incorporar. No se reutilizan esos identificadores ni se ejecutan esos trabajos aquí.
+
+## WF-CORE-001 — Project Bootstrap
+- Objetivo: Crear base central auditable.
+- Alcance: Documentos, registro, ADR y evidencias; sin infraestructura.
+- Dependencias: Ninguna.
+- Estado: LISTO PARA AUDITORÍA. Incluye la ampliación documental de metodología; auditoría independiente, aprobación e integración pendientes.
+- Criterios de aceptación: Árbol completo, prospecto idéntico, JSON válido, Git local y evidencia verificable.
+- Criterios adicionales: metodología incorporada literalmente en docs/WORKFLOW.md; consistencia entre WORKFLOW y AGENTS; estados alineados con la metodología; flujo de implementación, auditoría independiente, aprobación humana e integración autorizada establecido.
+
+## WF-INFRA-001 — Auditoría de hardware
+- Objetivo: Determinar recursos disponibles.
+- Alcance: Inventario y limpieza previa según PO; no repetir cambios.
+- Dependencias: Ninguna.
+- Estado: CERRADO (histórico informado por PO; evidencia externa no incorporada ni verificada localmente).
+- Criterios de aceptación: Recursos y estado Hyper-V documentados con evidencia del PO.
+
+## WF-INFRA-002 — Aprovisionamiento de VM mediante PowerShell
+- Objetivo: Definir VM reproducible.
+- Alcance: Script revisable para parámetros objetivo; ejecución solo autorizada.
+- Dependencias: WF-CORE-001, WF-INFRA-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Script idempotente, validación previa de recursos, VM conforme a arquitectura y evidencia sin afectar WSL/Docker.
+
+## WF-INFRA-003 — Ubuntu Server y SSH
+- Objetivo: Administrar servidor privado.
+- Alcance: Instalar Ubuntu, usuario de gestión y SSH por clave.
+- Dependencias: WF-INFRA-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Versión e ISO verificadas, SSH desde host probado, credenciales fuera de Git y acceso privado documentado.
+
+## WF-INFRA-004 — Docker Engine y Coolify
+- Objetivo: Preparar plataforma de despliegue.
+- Alcance: Docker dentro de VM, Coolify y proxy Traefik.
+- Dependencias: WF-INFRA-003.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Versiones registradas, servicios saludables, acceso privado y persistencia documentados sin alterar Docker Desktop.
+
+## WF-INFRA-005 — Redes y dominios locales
+- Objetivo: Resolver y enrutar pilotos privadamente.
+- Alcance: Nombres locales, NAT, gestión y redes de contenedores.
+- Dependencias: WF-INFRA-004.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Tres nombres locales resuelven y enrutan, panel restringido, DB sin puertos públicos y sin exposición a Internet.
+
+## WF-P002-001 — Desarrollo del portfolio
+- Objetivo: Construir landing profesional.
+- Alcance: Astro y Tailwind propuestos, contenido aprobado y SEO.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Repositorio independiente autorizado, build estático, responsive, SEO y rendimiento medidos con umbrales acordados.
+
+## WF-P002-002 — Primer despliegue estático
+- Objetivo: Validar primer hosting.
+- Alcance: Artefacto versionado del portfolio y health check privado.
+- Dependencias: WF-P002-001, WF-INFRA-005.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Sitio accesible por nombre local, artefacto trazable, SEO/rendimiento registrados y procedimiento de reversión.
+
+## WF-P003-001 — Desarrollo de sitio de carpintería
+- Objetivo: Crear muestra comercial.
+- Alcance: Astro y Tailwind propuestos; galería, catálogo y contacto.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Contenido e imágenes autorizados, responsive, build estático y optimización de imágenes verificados.
+
+## WF-P003-002 — Segundo despliegue estático
+- Objetivo: Validar reutilización y aislamiento.
+- Alcance: Publicar carpintería en laboratorio.
+- Dependencias: WF-P003-001, WF-P002-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Segundo nombre local funcional, assets optimizados y evidencia de aislamiento y reutilización.
+
+## WF-P001-001 — Auditoría de Karmica
+- Objetivo: Determinar condiciones de despliegue.
+- Alcance: Lectura autorizada de stack, configuración, datos y persistencia.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Informe de build, runtime, migraciones, secretos, riesgos y plan sin cambios al proyecto.
+
+## WF-P001-002 — Contenerización y despliegue de Karmica
+- Objetivo: Desplegar monolito conservando stack.
+- Alcance: Contenedores, migraciones controladas y datos de prueba aislados.
+- Dependencias: WF-P001-001, WF-INFRA-005, WF-INFRA-006.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Build y health check, persistencia, restore y rollback probados sin afectar bases existentes.
+
+## WF-INFRA-006 — Backups, restauración y rollback
+- Objetivo: Probar recuperación.
+- Alcance: Datos, configuración y artefactos; destino y retención por aprobar.
+- Dependencias: WF-P003-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Restore aislado y rollback ejecutados, integridad validada, RPO/RTO medidos; objetivos 24 h/4 h evaluados sin prometer SLA.
+
+## WF-INFRA-007 — Benchmark de capacidad
+- Objetivo: Medir límites reales.
+- Alcance: Carga representativa de tres pilotos; CPU/RAM/disco/latencia.
+- Dependencias: WF-P001-002, WF-INFRA-006.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Procedimiento reproducible, métricas y errores registrados, capacidad recomendada respaldada por medición.
+
+## WF-FACTORY-001 — Librería de componentes reutilizables
+- Objetivo: Extraer patrones validados.
+- Alcance: Tokens, componentes y variantes de pilotos estáticos.
+- Dependencias: WF-P002-002, WF-P003-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Componentes documentados y usados en ambos pilotos, accesibilidad y responsive comprobados sin modificar externos sin autorización.
+
+## WF-FACTORY-002 — Motor de generación de sitios
+- Objetivo: Generar artefactos repetibles.
+- Alcance: Contrato de perfil versionado, plantillas y QA determinista.
+- Dependencias: WF-FACTORY-001, WF-INFRA-007.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Perfil válido genera build trazable, inválido falla claramente, reproducibilidad y QA probados con revisión humana.
+
+
+===== docs/adr/ADR-001.md =====
+# ADR-001: Hyper-V como hipervisor del laboratorio
+
+Fecha: 2026-11-25
+
+Estado: Adoptada para planificación; implementación pendiente. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+El host informado dispone de Hyper-V operativo. Se adopta Hyper-V generación 2 para el laboratorio privado con recursos definidos por el ticket.
+
+## Consecuencias y alternativas
+Evita agregar hipervisor. Consume RAM/disco del host; requiere validación previa y no habilita crear VM en este ticket. WSL2 y Docker Desktop se preservan.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/adr/ADR-002.md =====
+# ADR-002: Coolify como plataforma de administración propuesta
+
+Fecha: 2026-11-25
+
+Estado: Propuesta; pendiente de validación técnica. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+Evaluar Coolify dentro de la VM para administrar despliegues mediante SSH y Traefik.
+
+## Consecuencias y alternativas
+Reduce desarrollo de plataforma propia; agrega mantenimiento y requisitos de seguridad. No implica alta disponibilidad. Alternativa: Compose y proxy administrados manualmente, a evaluar si Coolify no cumple.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/adr/ADR-003.md =====
+# ADR-003: Separación de hosting estático y dinámico
+
+Fecha: 2026-11-25
+
+Estado: Adoptada para planificación. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+Compilar portfolio y carpintería a archivos estáticos; contenerizar aplicaciones con servidor y persistencia según necesidad.
+
+## Consecuencias y alternativas
+Reduce recursos para sitios informativos; requiere pipelines distintos. No obliga a servidores físicos separados ni elige proveedor público.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/adr/ADR-004.md =====
+# ADR-004: Repositorios independientes por proyecto
+
+Fecha: 2026-11-25
+
+Estado: Adoptada. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+Mantener ingeniería compartida aquí y cada piloto en su repositorio independiente.
+
+## Consecuencias y alternativas
+Facilita transferencia y aislamiento de ciclos; requiere versionar componentes compartidos. Solo Karmica tiene URL conocida; no crear remotos sin autorización.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/adr/ADR-005.md =====
+# ADR-005: Infrastructure as Code
+
+Fecha: 2026-11-25
+
+Estado: Adoptada como enfoque; código pendiente. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+Versionar scripts y configuraciones reproducibles: PowerShell para VM y configuración declarativa donde corresponda.
+
+## Consecuencias y alternativas
+Permite revisión y reproducción; exige idempotencia, prechecks y manejo externo de secretos. No selecciona Terraform ni autoriza ejecutar aprovisionamiento.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/adr/ADR-006.md =====
+# ADR-006: Conservar el stack existente de Karmica
+
+Fecha: 2026-11-25
+
+Estado: Adoptada. Sujeto a auditoría externa de WF-CORE-001.
+
+## Contexto
+Bootstrap central según ticket; prospecto estratégico preservado. No se implementa infraestructura.
+
+## Decisión
+Conservar Next.js, React, TypeScript, PostgreSQL, Prisma y pnpm en monolito modular.
+
+## Consecuencias y alternativas
+Evita reescritura y riesgo innecesario; auditoría determinará requisitos de runtime, datos y contenedores. La propuesta genérica Nuxt del prospecto no aplica a este piloto.
+
+## Verificación posterior
+Validar mediante los tickets del backlog antes de declarar operativo. Cambios de decisión requieren nuevo ADR o revisión explícita trazable.
+
+
+===== docs/architecture/.gitkeep =====
+
+
+===== docs/audits/.gitkeep =====
+
+
+===== docs/business/hypotheses.md =====
+# Hipótesis pendientes de validación
+Fuente: Prospecto_Website_Factory_v0.1.md, copiado sin edición. El original externo es inmutable para este ticket.
+- Demostración personalizada mejora el interés y la conversión: medir respuesta y ventas con contacto autorizado.
+- Precios, abonos y disposición a pagar en Tucumán: validar con entrevistas y ventas reales.
+- Costos mensuales de USD 65, alta USD 200 y abono USD 25: supuestos ilustrativos, sin cotización actual.
+- Embudo de 100 prospectos y 2 ventas, CAC y escenarios económicos: simulaciones; no resultados observados.
+- Tiempo por demo, alta y soporte, margen y equilibrio: registrar horas y costos reales, impuestos, bajas e impagos antes de concluir rentabilidad.
+- Capacidad del hosting compartido, RPO/RTO y rendimiento: pendientes de ensayos técnicos.
+No se inicia campaña ni asesoramiento jurídico/contable. Precios, cumplimiento, marca, proveedor y nivel de soporte siguen abiertos. Las referencias históricas del prospecto no se verifican en este ticket.
+
+
+===== docs/business/Prospecto_Website_Factory_v0.1.md =====
+# Website Factory — Prospecto fundacional
+
+**Versión:** 0.1 · 24 de noviembre de 2026  
+**Estado:** Hipótesis de negocio y arquitectura inicial; pendiente de validación comercial y técnica.  
+**Mercado inicial:** San Miguel de Tucumán, Argentina.  
+**Nombre de trabajo:** Website Factory (no constituye una marca definitiva).
+
+## 01 · Visión y modelo de negocio
+
+### Propuesta de valor
+Construir una agencia de desarrollo web asistida por agentes de IA que produzca sitios personalizados de forma repetible, rápida y rentable. El diferencial es presentar al prospecto una demostración funcional de su futura web, en lugar de una propuesta genérica, y convertir la venta en una relación de mantenimiento recurrente.
+
+- **Cliente objetivo:** comercios y profesionales independientes con presencia digital inexistente, desactualizada o dependiente de redes sociales.
+- **Problema:** falta de tiempo, conocimiento técnico y presupuesto para construir y mantener una presencia propia.
+- **Solución:** diseño adaptado al rubro, sitio responsive, contacto directo, SEO técnico básico, publicación y soporte centralizados.
+- **Ingresos:** cargo inicial por implementación + abono mensual por alojamiento y mantenimiento + extras cotizados por separado.
+- **Ventaja:** biblioteca de componentes, perfiles de negocio estructurados, generación con agentes, QA automatizado y despliegue reproducible.
+
+### Oferta inicial (precios de prueba, USD)
+| Producto | Implementación | Abono/mes | Alcance |
+|---|---:|---:|---|
+| Esencial | 150–250 | 15–25 | Landing, servicios, contacto, mapa y WhatsApp |
+| Profesional | 300–500 | 30–50 | 3–6 páginas, SEO básico, formulario y cambios acotados |
+| Dinámico (fase 2) | 600–1.200 | 60–120 | Catálogo editable, panel, autenticación o integración |
+
+El MVP comercial se concentra en Esencial y Profesional. No se promete posicionamiento en Google, ventas ni disponibilidad absoluta. El dominio, correo corporativo, redacción especializada, fotografía, nuevas funciones e integraciones se presupuestan aparte. Definir por contrato cantidad de revisiones, horas de soporte, plazo, propiedad del dominio, alcance, cancelación y exportación del sitio. Cobro sugerido: 50% al aceptar, 50% al aprobar antes de publicación; abono por adelantado.
+
+**Hipótesis a probar:** un prospecto que ve una propuesta personalizada está más dispuesto a conversar que uno que recibe una presentación genérica. La disposición a pagar en Tucumán todavía no fue medida. Precios en USD como referencia interna; facturación, moneda, conversión e impuestos a definir con asesoría contable local.
+
+## 02 · Adquisición de leads y ventas
+
+### Segmentación inicial
+| Rubro | Necesidad visible | Demo propuesta |
+|---|---|---|
+| Gastronomía | Menú difícil de encontrar | Menú, horarios, ubicación |
+| Servicios del hogar | Contacto disperso | Servicios, cobertura, presupuesto |
+| Profesionales | Escasa presencia propia | Perfil, especialidades, consulta |
+| Estética y gimnasios | Dependencia de redes | Servicios, planes y contacto |
+| Comercios minoristas | Catálogo informal | Vitrina y consulta por producto |
+
+Comenzar con dos rubros (por ejemplo, gastronomía y servicios del hogar), evitando inicialmente comercio electrónico completo, turnos con datos sensibles y sistemas críticos. Comparar los segmentos con la misma metodología.
+
+### Embudo operativo
+1. Identificar negocios mediante fuentes públicas permitidas: directorios, búsqueda manual, cámaras, referencias y perfiles comerciales. Guardar fuente y fecha; respetar condiciones de uso, licencias y cuotas de API.
+2. Calificar y deduplicar. Puntaje de 0 a 10: necesidad digital (0–3), encaje con producto (0–3), canal comercial legítimo (0–2), calidad de información (0–2). Generar demo para puntaje ≥ 7, siempre con datos suficientes.
+3. El agente propone perfil, contenido y diseño. Un humano valida identidad, hechos, derechos sobre imágenes y utilidad. No inventar reseñas, horarios, precios ni credenciales.
+4. Publicar una demo privada o con acceso controlado, rotulada «Propuesta no oficial», sin formularios activos ni captación de datos de consumidores. Aplicar noindex adicional y vencimiento de 30 días.
+5. Preparar un contacto individual y pertinente: explicar quién ofrece el servicio, qué mejora concreta propone y cómo ver la demo. Revisión humana previa; contacto solo por canales y bases jurídicas permitidos. Registrar rechazo y baja.
+6. Si hay interés, reunión breve, presupuesto, aprobación de contenido, anticipo, contrato y migración a producción. Si no hay interés, archivar y eliminar demo según política de retención.
+
+### CRM mínimo y cumplimiento
+Estados: descubierto → calificado → demo lista → aprobado para contacto → contactado → interesado → propuesta → ganado/perdido; supresión independiente. Datos: lead_id, rubro, fuente, URL, contacto comercial, permiso/base aplicable, puntaje, costo, estado, próxima acción y motivo de pérdida.
+
+Respetar Ley 25.326 art. 27, Decreto 1558/01, Disposición 4/2009 y Registro No Llame (Ley 26.951). Revisar obligaciones de registro, avisos de publicidad directa, derechos de retiro/bloqueo y transferencias de datos. No automatizar WhatsApp frío: utilizarlo con consentimiento y conforme a sus políticas; verificar No Llame cuando corresponda. Mantener lista de supresión y política de minimización/borrado. Validar cumplimiento antes de cualquier campaña; no hacer scraping prohibido ni envíos masivos indiscriminados. [7–11]
+
+## 03 · Economía unitaria y piloto comercial
+
+### Presupuesto mensual inicial (USD, supuestos)
+| Concepto | Rango/mes | Base piloto |
+|---|---:|---:|
+| VPS compartido (4–8 GB) | 10–50 | 24 |
+| Backups y almacenamiento | 3–10 | 5 |
+| Dominio propio prorrateado | 1–3 | 2 |
+| IA y generación de demos | 10–60 | 20 |
+| Herramientas comerciales / correo | 0–15 | 5 |
+| Monitoreo y contingencia | 5–15 | 9 |
+| **Total efectivo estimado** | **29–153** | **65** |
+
+Dominio propio estimado USD 12–36/año. Dominios de clientes y licencias específicas aparte. Coolify autohospedado y herramientas OSS pueden reducir licencias, pero no eliminan mantenimiento. Los importes son presupuestos de planificación, no cotizaciones. Referencias de VPS: DigitalOcean publica planes Basic de 4 y 8 GiB; Hetzner publica planes económicos y tarifas por región. Comparar latencia desde Tucumán, IPv4, impuestos, backups y renovación antes de comprar. [1–3]
+
+### Piloto de 100 prospectos descubiertos (no datos observados)
+| Etapa | Cantidad | Conversión etapa anterior |
+|---|---:|---:|
+| Descubiertos | 100 | — |
+| Calificados | 50 | 50% |
+| Demos producidas | 30 | 60% |
+| Contactos permitidos realizados | 25 | 83% |
+| Respuestas con interés | 8 | 32% |
+| Propuestas enviadas | 5 | 63% |
+| Ventas | 2 | 40% |
+
+Supuesto por demo: USD 0,50 de IA y 10 min de revisión; 30 demos = USD 15 (incluidos en la partida de IA) y 5 h. CAC de piloto imputando los USD 65 del presupuesto completo a adquisición: USD 32,50 por venta, sin horas. Con 12 h comerciales/generación/QA a USD 10/h, CAC económico ilustrativo = USD 92,50. No es un CAC observado ni debe sumarse otra vez al presupuesto mensual.
+
+### Escenarios de un mes (USD)
+| Escenario | Activos facturados | Altas | MRR | Implementación | Costos efectivos* | Horas valoradas** | Resultado*** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Piloto | 2 | 2 | 50 | 400 | 65 | 210 | 175 |
+| Base | 20 | 4 | 500 | 800 | 110 | 460 | 730 |
+| Escala | 50 | 8 | 1.250 | 1.600 | 220 | 920 | 1.710 |
+
+Supuestos: USD 200 de alta y USD 25/mes por sitio; activos incluyen las altas, todos facturados el mes completo. *Efectivos incluyen infraestructura, IA y herramientas; escalan por hipótesis. **Valor hora USD 10; horas = 12/20/35 comerciales y administración + 4 h por alta + 0,5 h por activo (21/46/92 h). ***Resultado = MRR + altas − efectivo − horas; antes de impuestos, comisiones, impagos, bajas y amortizaciones. No es utilidad neta.
+
+Con costos fijos piloto de USD 65 y abono de USD 25, equilibrio efectivo recurrente: 3 clientes. Incluyendo USD 5 de soporte por cliente, 4 clientes (sin horas comerciales fijas). Medir MRR, churn, CAC, conversión, tiempo por demo, tiempo por alta, tickets y margen por cliente; revisar precio y alcance tras primeras ventas.
+
+## 04 · Arquitectura de ingeniería
+
+### Decisión principal: hosting híbrido
+No ejecutar un monolito por cada demo. Los sitios de información se compilan a HTML/CSS/JS y se sirven como archivos; los sistemas con lógica de servidor pueden usar monolitos modulares en Docker. Mantener clientes y dominios independientes, con servicios operativos compartidos.
+
+```text
+Agentes → Perfil JSON → Website Factory → QA → Artefacto versionado
+                                             │
+                 ┌───────────────────────────┴────────────────────┐
+                 ▼                                                ▼
+          DEMOS / ESTÁTICOS                                 PRODUCCIÓN DINÁMICA
+          Nginx o Pages                                     Cloudflare DNS / TLS
+          acceso controlado                                 Traefik (80/443)
+          TTL + borrado                                     VPS + Docker
+                                                             ├─ Cliente A
+                                                             ├─ Cliente B
+                                                             └─ Cliente C + DB
+                            Coolify: control y despliegues
+```
+
+| Capa | Propuesta inicial |
+|---|---|
+| Generación estática | Astro, TypeScript, Tailwind CSS |
+| Interactividad | Vue; JS mínimo en sitios estáticos |
+| Aplicación dinámica (fase 2) | Nuxt / Node.js, PostgreSQL, Docker Compose |
+| Sistema de diseño | Componentes, tokens, variantes, Storybook opcional |
+| Configuración | JSON + Zod; esquema versionado |
+| Hosting estático | Nginx en VPS; Cloudflare Pages como alternativa |
+| Plataforma / proxy | Coolify + Traefik, DNS/CDN Cloudflare |
+| CI/CD | GitHub Actions, imágenes OCI y registro si aplica |
+| QA | Playwright, lint, build, accesibilidad y Lighthouse |
+| Operación | Uptime Kuma, métricas y backup remoto compatible S3 |
+
+Coolify administra aplicaciones y servidores conectados por SSH; no convierte automáticamente Docker en un clúster de alta disponibilidad. Su modalidad de múltiples réplicas tiene limitaciones para Compose y almacenamiento persistente. [4–5] Cloudflare Pages tiene cuotas de proyectos y builds; no asumir proyectos ilimitados. [6]
+
+### Fábrica de sitios: contrato de entrada y salida
+Entrada: perfil validado, identidad, rubro, servicios, datos autorizados, tema, secciones, idioma, SEO, funcionalidades, estado legal y versión de esquema. Salida: artefacto estático o imagen OCI, manifiesto con commit y versión de plantilla, resultados QA y registro de despliegue. La IA propone configuración y cambios controlados; el pipeline determinista compila y valida. Mantener rutas base y assets compatibles con demos bajo subrutas.
+
+## 05 · Infraestructura, seguridad y escala
+
+### Topología por etapa
+| Etapa | Topología | Condición para avanzar |
+|---|---|---|
+| Lab / piloto | 1 VPS 2–4 vCPU / 4–8 GB, Coolify, proxy y servidor estático | 3 sitios con HTTPS, rollback y restauración probados |
+| Consolidación | 2 VPS: administración/operaciones y producción | Saturación, builds que afectan latencia o necesidad de separar riesgo |
+| Escala | Varios VPS de ejecución, builds fuera de producción, almacenamiento externo | Métricas y SLA justifican separación, réplicas y redundancia |
+
+Un único VPS puede servir múltiples dominios por la misma IP. Traefik enruta según hostname; solo el proxy publica 80/443; el panel administrativo se restringe a red de gestión. Para sitios dinámicos, redes y credenciales por cliente, bases aisladas lógicamente o por instancia según riesgo; no publicar puertos de DB. No elegir un VPS por cliente salvo aislamiento contractual, recursos o riesgo. Para la fase 1 es válido publicar las demos en un único servicio de archivos con rutas independientes; para producción estática, servir por virtual host o artefacto individual.
+
+### Automatización de despliegue
+Git push / solicitud de generación → validación de esquema → build → pruebas → artefacto inmutable → aprobación → despliegue → health check → registro y rollback al artefacto previo ante fallo. Usar credenciales de mínimo privilegio, secrets fuera de Git y un identificador idempotente por despliegue. Mantener inventario cliente/dominio/servidor/versión y separar demo de producción.
+
+### Controles operativos iniciales
+- SSH por clave, firewall, actualizaciones, permisos mínimos, MFA y panel no público; evitar acceso directo al socket Docker por los agentes.
+- Contenedores no privilegiados, límites de recursos, redes separadas, dependencias auditadas y secretos aislados.
+- Backup externo diario de datos y configuración; restauración ensayada. Objetivos iniciales internos: RPO 24 h y RTO 4 h, sujetos a prueba; no SLA contractual hasta validarlos.
+- Alertas de disponibilidad, vencimiento TLS, disco, CPU y RAM; umbrales orientativos: RAM/disco > 75% sostenido o CPU > 70% en picos repetidos. Carga de prueba con tráfico representativo; no asumir cantidad fija de sitios por VPS.
+- Demos con acceso controlado y noindex, caducidad, sin datos de terceros no autorizados. Producción con consentimiento de cliente, TLS, protección de formularios, backups y proceso de baja/exportación.
+
+Riesgo principal: VPS único = punto único de fallo. La separación por servidores reduce impacto, pero requiere backups y procedimientos; alta disponibilidad real exige diseño adicional y no se promete en el piloto.
+
+## 06 · Proyecto local y trabajo con agentes
+
+### Repositorio inicial sugerido
+```text
+website-factory/
+├── README.md                 # visión, arranque y enlaces
+├── AGENTS.md                 # reglas operativas
+├── docs/
+│   ├── prospecto.md          # este documento
+│   ├── architecture/         # diagramas y ADRs
+│   ├── business/             # pricing, funnel, métricas
+│   └── runbooks/             # despliegue, backup, rollback
+├── apps/
+│   ├── factory/              # generador Astro
+│   ├── demo-host/            # publicación y expiración
+│   └── agency-console/       # futuro, no MVP
+├── packages/
+│   ├── ui/                   # componentes y tokens
+│   ├── schemas/              # Zod + fixtures
+│   └── templates/            # presets de rubros
+├── infra/                    # Compose, proxy, scripts
+├── workflows/                # prompts y contratos agentes
+├── tests/                    # E2E y smoke tests
+└── .github/workflows/        # CI/CD
+```
+
+Monorepo pnpm para la fábrica y herramientas compartidas; clientes pagos en repositorios privados independientes cuando necesiten personalización o transferencia. Las demos se identifican por ID y artefacto, no por repositorios nuevos. Los datos comerciales y secretos no se versionan en Git; usar almacenamiento privado y acceso limitado.
+
+### Responsabilidades de agentes
+| Agente | Entrega | Restricción |
+|---|---|---|
+| Research | Perfil y evidencias | Fuentes permitidas; sin inventar datos |
+| Design | Tema y composición | Tokens y componentes aprobados |
+| Builder | Configuración o código | Stack fijo; cambios acotados |
+| QA | Informe y pruebas | Independiente del constructor |
+| Deploy | Artefacto y registro | Producción solo con aprobación |
+| Sales | Borrador y seguimiento | Sin envío autónomo en piloto |
+
+Reglas para AGENTS.md: una tarea por ticket; rama de trabajo; revisar ADR y alcance; no cambiar dependencias, infraestructura ni contratos públicos sin autorización; no exponer secretos; pruebas focalizadas y generales; informar archivos modificados, comandos, resultados, riesgos y rollback. Todo agente opera con permisos limitados; publicación y contacto comercial necesitan aprobación explícita. No declarar PASS sin evidencia.
+
+## 07 · Roadmap y criterios de aceptación
+
+| Ticket / fase | Entregable y criterio de salida |
+|---|---|
+| WF-001 · Infra Lab | VPS + DNS + TLS; 3 sitios separados, rollback y restore documentados |
+| WF-002 · Design System | 2 rubros, 3 composiciones distintas, responsive y tokens reutilizables |
+| WF-003 · Generator | JSON validado → build reproducible; error claro ante configuración inválida |
+| WF-004 · QA | CI con build, lint, Playwright (320/768/1440 px), links y accesibilidad básica |
+| WF-005 · Demo Hosting | Publicación por ID, acceso controlado, noindex, caducidad y borrado verificable |
+| WF-006 · Lead CRM | CSV o DB privada con dedupe, scoring, estado, supresión y registro de costos |
+| WF-007 · Piloto | 100 prospectos, hasta 30 demos, contactos autorizados y métricas reales |
+| WF-008 · Producción | Alta, dominio, contenido aprobado, respaldo, monitoreo y baja/exportación |
+| WF-009 · Escala | Solo tras validación: panel propio, agentes orquestados y segundo VPS |
+
+**Primer hito:** publicar tres sitios ficticios en un único VPS, cada uno con dominio o subdominio independiente, usando Git como fuente de despliegue. Probar una caída y recuperación, medir latencia y consumo base, y documentar comandos. No adquirir infraestructura adicional ni construir CRM completo antes de este hito.
+
+### Puertas de decisión
+- Técnica: 3 demos funcionales, compilación reproducible, HTTPS, restauración, sin credenciales en repo.
+- Comercial: objetivo exploratorio de 2 ventas de 100 descubiertos; revisar si hay cero ventas, demo lenta o precio rechazado. No escalar envíos por volumen sin aprender.
+- Económica: medir horas reales; buscar margen de contribución positivo por alta y por abono. Si soporte excede 30 min por cliente/mes de forma sostenida, ajustar oferta.
+- Operativa: incorporar más VPS según métricas y criticidad, no por cantidad arbitraria de clientes.
+
+### Fuera de alcance inicial
+Kubernetes, microservicios, ecommerce propio, multi-tenant complejo, CRM completo, facturación automatizada, IA sin supervisión, campañas masivas, alta disponibilidad y proveedor de VPS definitivo. Revisar mediante ADR después de validar demanda y operación.
+
+## 08 · Continuidad del proyecto y referencias
+
+### Prompt para abrir un proyecto dedicado en ChatGPT
+> Actuá como socio técnico y asesor de negocio de Website Factory, una agencia web asistida por agentes de IA en San Miguel de Tucumán. Usá el prospecto v0.1 adjunto como baseline, no como decisión irreversible. Priorizá rentabilidad, velocidad, seguridad, simplicidad y validación comercial. Mantené separados negocio, adquisición, fábrica, infraestructura y operaciones. Registrá decisiones en ADR, supuestos, riesgos, tickets y criterios de aceptación. No escales infraestructura ni automatices contacto comercial sin aprobación. Trabajá iterativamente: propuesta, implementación acotada, pruebas, revisión y cierre. Primera tarea: preparar WF-001 (Infrastructure Lab), sin contratar servicios ni modificar repositorios sin mi autorización.
+
+### Arranque local (PowerShell)
+```powershell
+mkdir website-factory
+cd website-factory
+git init
+mkdir docs
+# Copiar este archivo a docs/prospecto.md
+# Crear README.md y AGENTS.md con las reglas de la sección 06
+# Primer ticket: WF-001; mantener .env y datos privados fuera de Git
+```
+
+Usar el MD como documento vivo y el PDF como fotografía de la versión. Para el proyecto web de ChatGPT, crear un proyecto dedicado, adjuntar ambos archivos y pegar el prompt anterior en sus instrucciones. Para el proyecto local, mantener Git como fuente de verdad técnica y actualizar el prospecto con cambios de alcance y resultados medidos. No se creó ni publicó un proyecto, repo o VPS desde esta conversación.
+
+### Referencias y verificación (24/11/2026)
+1. DigitalOcean, tarifas de Droplets: https://www.digitalocean.com/pricing/droplets
+2. Hetzner, cloud económico: https://www.hetzner.com/cloud/cost-optimized/
+3. Hetzner, ajuste de tarifas 2026: https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/
+4. Coolify, plataforma y servidores: https://coolify.io/docs/core/what-is-coolify
+5. Coolify, escalado y restricciones: https://coolify.io/docs/core/infrastructure/scaling/overview
+6. Cloudflare Pages, límites: https://developers.cloudflare.com/pages/platform/limits/
+7. Ley 25.326: https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion
+8. Decreto 1558/01: https://www.argentina.gob.ar/normativa/nacional/70368/actualizacion
+9. Disposición 4/2009: https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-4-2009-151221/texto
+10. AAIP, Registro No Llame: https://nollame.aaip.gob.ar/faqs.html
+11. WhatsApp Business, políticas: https://business.whatsapp.com/policy
+
+**Decisiones abiertas:** nombre comercial, rubros piloto finales, proveedor y región del VPS, precios en ARS, impuestos, obligaciones de protección de datos, canales comerciales y nivel de soporte. No hay relevamiento de competencia local, medición de rendimiento ni ventas reales todavía.
+
+===== docs/runbooks/.gitkeep =====
+
+
+===== docs/WORKFLOW.md =====
+# Website Factory — Metodología de trabajo
+
+| Campo | Valor |
+|---|---|
+| Versión | 0.1 |
+| Fecha | 2026-11-25 |
+| Estado | Baseline inicial propuesta para adopción |
+| Responsable de aprobación | Product Owner |
+| Ubicación prevista | `docs/WORKFLOW.md` en el repositorio central |
+| Ámbito | Negocio, ingeniería, infraestructura y proyectos piloto de Website Factory |
+
+## 1. Propósito
+
+Construir Website Factory como una plataforma de ingeniería para producir, desplegar y mantener sitios web personalizados de manera escalable, con agentes de IA y supervisión humana. La velocidad de ejecución no debe comprometer la calidad, la seguridad, la trazabilidad ni la capacidad de reproducir la infraestructura.
+
+El método separa planificación, implementación, auditoría y aprobación. El objetivo no es maximizar la documentación, sino obtener resultados verificables con el mínimo proceso necesario.
+
+## 2. Roles y responsabilidades
+
+| Rol | Responsabilidad | Límite |
+|---|---|---|
+| Product Owner (usuario) | Define prioridades, alcance, presupuesto y decisiones de negocio. Aprueba cambios y riesgos. | Es la autoridad final para aceptar trabajo, cambios destructivos y publicaciones. |
+| Arquitecto / auditor (proyecto ChatGPT) | Diseña tickets, propone arquitectura, revisa evidencias, identifica riesgos y recomienda aceptación o corrección. | No afirma haber ejecutado pruebas locales ni sustituye la aprobación humana. |
+| Agente de implementación (local) | Inspecciona el entorno, implementa el alcance autorizado, ejecuta pruebas y entrega evidencias. | No amplía el alcance, modifica otros proyectos, publica ni realiza commits sin autorización. |
+| Git y documentación | Registran versiones, decisiones, estados y cambios aprobados. | No sustituyen evidencias de ejecución ni contienen secretos. |
+
+El mismo agente puede intervenir en varios tickets, pero una revisión del propio agente no sustituye la auditoría independiente. El auditor puede pedir una comprobación adicional y el Product Owner puede exigir revisión manual.
+
+## 3. Espacios de trabajo
+
+```text
+C:\Dev\WebsiteFactory\
+├── docs\                    # Prospecto fundacional original (PDF y MD)
+├── website-factory\         # Repositorio central de ingeniería
+│   ├── AGENTS.md
+│   ├── README.md
+│   ├── ARCHITECTURE.md
+│   ├── ROADMAP.md
+│   ├── BACKLOG.md
+│   ├── SETUP_STATUS.md
+│   ├── docs\
+│   │   ├── WORKFLOW.md
+│   │   ├── business\
+│   │   ├── adr\
+│   │   └── runbooks\
+│   ├── infrastructure\
+│   ├── factory\
+│   ├── registry\
+│   ├── agent-workflows\
+│   └── audit-results\
+├── client-projects\         # Repositorios independientes, cuando se creen
+└── lab\                     # VMs, backups y exports fuera de Git
+```
+
+ISO compartida: `C:\Dev\ISO\ubuntu-24.04.5-live-server-amd64.iso`.
+
+Karmica conserva su repositorio y ubicación de trabajo actuales. El repositorio central registra sus referencias y contratos de integración, pero no absorbe ni modifica su código sin un ticket autorizado para ese proyecto.
+
+El proyecto de ChatGPT es el espacio estratégico y de auditoría; el repositorio local es la fuente de verdad técnica una vez aprobados y versionados los cambios. Las conversaciones no reemplazan el historial Git ni las decisiones documentadas.
+
+## 4. Fuentes de verdad y resolución de conflictos
+
+- El prospecto fundacional conserva las hipótesis y objetivos originales de negocio. Las modificaciones posteriores se registran sin alterar silenciosamente el original.
+- `ARCHITECTURE.md` y los ADR aceptados gobiernan las decisiones de arquitectura vigentes; `WORKFLOW.md` gobierna el proceso; `AGENTS.md` traduce esas reglas en instrucciones operativas.
+- `ROADMAP.md` define prioridades y fases; `BACKLOG.md` contiene los tickets y sus estados; `SETUP_STATUS.md` distingue lo existente, lo verificado y lo pendiente.
+- El ticket autorizado delimita el cambio concreto. No puede contradecir decisiones aceptadas sin una revisión explícita.
+- Si existe una contradicción, falta un permiso, aparece un riesgo no previsto o se necesita ampliar el alcance: **STOP**, registrar el hallazgo y solicitar decisión humana. No resolver la contradicción por cuenta propia.
+
+## 5. Ciclo de ejecución
+
+```mermaid
+flowchart TD
+    A[Planificación y diseño del ticket] --> B[Autorización del alcance]
+    B --> C[Implementación local]
+    C --> D[Validación y entrega de evidencias]
+    D --> E[Auditoría independiente]
+    E --> F{Resultado}
+    F -->|Cambios requeridos| C
+    F -->|Bloqueado| G[Resolución humana]
+    G --> B
+    F -->|Recomendado para aprobación| H[Aprobación del Product Owner]
+    H --> I[Commit autorizado]
+    I --> J[Verificación y cierre]
+```
+
+### 5.1. Planificación
+
+El arquitecto prepara un ticket a partir del backlog y del estado real del proyecto. El Product Owner autoriza su ejecución. Cada ticket debe incluir:
+
+- Identificador único, objetivo, contexto y dependencias.
+- Alcance permitido y exclusiones explícitas.
+- Archivos o recursos afectados, cuando se conozcan.
+- Criterios de aceptación verificables.
+- Validaciones requeridas y evidencias proporcionales al riesgo.
+- Estrategia de reversión cuando existan cambios operativos o persistentes.
+
+### 5.2. Preflight e implementación
+
+El agente lee `AGENTS.md`, el ticket y los documentos relevantes, confirma directorio y repositorio, rama, estado Git y dependencias. No debe sobreescribir cambios previos ajenos al ticket. Si detecta un árbol de trabajo con modificaciones no relacionadas, debe identificarlas y preservar su contenido; detenerse si no puede aislar el trabajo.
+
+Implementa el cambio más pequeño que satisfaga los criterios. Los scripts de infraestructura deben ser reproducibles, parametrizados cuando sea necesario, con precondiciones claras, manejo de errores y comportamiento seguro ante ejecuciones repetidas. Si una operación no puede ser idempotente, debe declararlo y documentar su recuperación.
+
+### 5.3. Validación y entrega
+
+El agente ejecuta las verificaciones requeridas y registra comandos, códigos de salida, resultados y limitaciones. Debe distinguir pruebas ejecutadas de pruebas no ejecutadas. Entrega los cambios y evidencias con estado **LISTO PARA AUDITORÍA**; eso no significa que el ticket esté aprobado.
+
+### 5.4. Auditoría independiente
+
+El auditor compara el alcance, los criterios y las evidencias con el cambio real. Revisa el diff, incluyendo archivos nuevos, y solicita únicamente las pruebas o correcciones necesarias. Un informe narrativo del agente no basta para certificar un resultado técnico.
+
+Resultados posibles:
+
+| Resultado | Consecuencia |
+|---|---|
+| RECOMENDADO PARA APROBACIÓN | El Product Owner puede autorizar integración. |
+| CAMBIOS REQUERIDOS | Se devuelve el ticket con hallazgos concretos y pruebas de regresión. |
+| BLOQUEADO | Falta evidencia, permiso, dependencia o resolución de un riesgo. |
+
+La revisión de una corrección se concentra en el delta y sus regresiones; no se repite una auditoría completa sin motivo.
+
+### 5.5. Aprobación, integración y cierre
+
+El Product Owner aprueba explícitamente el alcance revisado. Solo entonces se autoriza el commit correspondiente; un push, merge o despliegue requiere autorización cuando corresponda. El agente registra hash del commit, estado Git final y actualiza el estado del ticket según el alcance autorizado. Si la integración altera el contenido revisado, debe volver a auditarse el delta.
+
+Un ticket se cierra cuando se cumplieron sus criterios, se resolvieron los hallazgos, existe aprobación y se registró el resultado final. No iniciar el siguiente ticket sin autorización.
+
+## 6. Estados de trabajo
+
+| Estado | Significado |
+|---|---|
+| PENDIENTE | Identificado en el backlog; no autorizado para ejecución. |
+| LISTO PARA EJECUTAR | Alcance y dependencias definidos; autorizado por el Product Owner. |
+| EN CURSO | Implementación o validación activa. |
+| LISTO PARA AUDITORÍA | Entrega y evidencias disponibles. |
+| CAMBIOS REQUERIDOS | Auditoría solicita correcciones. |
+| BLOQUEADO | No puede continuar de manera segura o verificable. |
+| RECOMENDADO PARA APROBACIÓN | Auditoría favorable; falta aprobación humana. |
+| APROBADO | Product Owner acepta el trabajo; integración pendiente si aplica. |
+| CERRADO | Integración y registro final verificados, o cierre documental explícito. |
+| DIFERIDO / CANCELADO | Decisión explícita de posponer o abandonar el ticket. |
+
+## 7. Convenciones de tickets y Git
+
+Familias iniciales: `WF-CORE-NNN`, `WF-INFRA-NNN`, `WF-P001-NNN` (Karmica), `WF-P002-NNN` (Portfolio), `WF-P003-NNN` (Carpintería), `WF-FACTORY-NNN`. Mantener los identificadores históricos y no reutilizar números. Se permiten subtickets para ajustes aislados, sin renumerar tickets aprobados.
+
+Como convención inicial propuesta, utilizar ramas `work/wf-infra-002-descripcion` y commits `WF-INFRA-002: descripcion breve`. Adaptarse a las reglas ya vigentes de cada repositorio piloto. No crear ramas, cambiar de rama con trabajo ajeno pendiente, hacer staging, commit, push, merge, reset destructivo ni reescribir historial sin la autorización correspondiente. No usar `git add .` indiscriminadamente. Revisar el diff completo antes de integrar.
+
+## 8. Evidencias y criterios de auditoría
+
+Ubicación por defecto: `audit-results/<TICKET>/`.
+
+| Evidencia | Contenido |
+|---|---|
+| `implementation-report.md` | Cambios, decisiones, alcance, riesgos y pendientes. |
+| `validation-report.md` | Comandos ejecutados, resultados y pruebas omitidas con motivo. |
+| `files-manifest.txt` | Archivos agregados, modificados y eliminados. |
+| `git-status.txt` | Rama, base y estado Git al entregar. |
+| `acceptance-checklist.md` | Cada criterio con PASS, FAIL, BLOCKED o N/A justificado. |
+| Diff o parche de entrega | Cambios revisables, incluidos archivos nuevos. |
+
+Adjuntar logs focalizados, resultados de pruebas, capturas o métricas cuando aporten evidencia. Para un ticket documental sencillo, combinar informes si el ticket lo autoriza. En WF-CORE-001 se mantienen los cinco informes explícitamente requeridos. El diff debe cubrir archivos nuevos incluso si Git aún no tiene commit inicial; se puede usar un manifiesto con contenidos o `git diff --no-index` de archivos nuevos contra un archivo vacío, sin hacer staging no autorizado. Los archivos de evidencia no deben crecer recursivamente ni duplicar secretos o artefactos masivos.
+
+Revisión por criterio: PASS solo cuando existe evidencia suficiente; FAIL cuando la verificación contradice el criterio; BLOCKED cuando falta una precondición; N/A solo si el criterio realmente no aplica y se justifica. Un criterio obligatorio fallido o bloqueado impide recomendar aprobación.
+
+Severidades propuestas: crítico (riesgo inmediato de pérdida, exposición o daño), alto (incumplimiento funcional, de seguridad o integridad), medio (riesgo relevante o mantenibilidad) y bajo (mejora no bloqueante). Los hallazgos críticos, altos o que incumplan criterios obligatorios bloquean la aceptación hasta resolverse. Las mejoras menores pueden diferirse con registro y aprobación humana.
+
+## 9. Protección del entorno e infraestructura
+
+- No modificar recursos fuera del ticket; no detener contenedores, eliminar VMs, volúmenes o datos, ni alterar redes globales sin autorización específica.
+- Preservar Docker Desktop, Ubuntu WSL2 y las dos bases PostgreSQL locales de Karmica. No utilizar limpieza global de Docker como parte del aprovisionamiento del laboratorio.
+- No almacenar tokens, claves SSH privadas, contraseñas, `.env` reales, datos de clientes ni logs sensibles en Git o en entregas de auditoría. Usar ejemplos sin secretos y referencias al almacén de credenciales.
+- Mantener VHDX, ISO, backups, checkpoints y exportaciones de VMs fuera del repositorio. Definir `.gitignore` y verificar el estado Git.
+- No exponer la VM ni servicios al público durante el laboratorio. Las credenciales y accesos de agentes deben aplicar mínimo privilegio.
+- Antes de operaciones sobre datos o infraestructura persistente: identificar destino, evaluar impacto, comprobar backups y plan de restauración cuando aplique. No aplicar operaciones destructivas automáticamente.
+- Documentar parámetros, comandos y verificaciones de infraestructura. Una futura reconstrucción limpia debe depender de código, configuración, backups y credenciales autorizadas, no de pasos recordados informalmente.
+
+## 10. Baseline actual del laboratorio
+
+Estado informado por el Product Owner: auditoría de hardware y virtualización completada; Hyper-V sin VMs tradicionales después de eliminar el laboratorio obsoleto; 274,46 GB libres en la última medición. WSL2 y Docker Desktop se conservan. Estos valores son una captura histórica, no una garantía de disponibilidad actual.
+
+| Recurso | Objetivo acordado para el laboratorio (pendiente de implementar) |
+|---|---|
+| VM | `WF-SERVER-01`, Hyper-V generación 2 |
+| Sistema | Ubuntu Server 24.04.5 LTS, ISO local existente |
+| CPU / RAM | 4 vCPU / 8 GB fija |
+| Disco | VHDX dinámico, capacidad máxima 80 GB |
+| Ubicación | `C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01` |
+| Red | Default Switch, NAT privada; sin exposición pública |
+| Arranque | Secure Boot compatible con Linux; sin inicio ni checkpoints automáticos |
+| Servicios futuros | SSH, Docker Engine, Coolify y Traefik |
+
+No se ha creado la VM ni instalado servicios como parte de esta metodología. Verificar memoria disponible, ISO, rutas, permisos y red en el ticket de aprovisionamiento. Los 8 GB son un objetivo de prueba sujeto a mediciones, no capacidad certificada.
+
+## 11. Proyectos piloto y decisiones de producto
+
+| ID | Proyecto | Estrategia inicial |
+|---|---|---|
+| WF-P001 | Karmica E-commerce | Conservar Next.js, React, TypeScript, PostgreSQL, Prisma y pnpm. Auditar y contenerizar en un ticket propio. |
+| WF-P002 | Portfolio personal | Landing estática, Astro + Tailwind como propuesta inicial. |
+| WF-P003 | Carpintería | Showroom estático, Astro + Tailwind como propuesta inicial. |
+
+Primero construir y desplegar sitios reales, medir el proceso y después extraer componentes y automatizar la generación. No imponer Astro a aplicaciones existentes ni introducir infraestructura distribuida sin necesidad demostrada.
+
+Las hipótesis de precios, leads, conversión y costos del prospecto son hipótesis hasta validación. Los cambios de estrategia comercial se documentan con evidencia, impacto y aprobación. Las demos comerciales no deben confundirse con sitios oficiales ni exponerse sin controles y autorización apropiados.
+
+## 12. Plantilla de ticket
+
+```markdown
+# WF-AREA-NNN — Título
+
+## Contexto y objetivo
+## Dependencias y precondiciones
+## Alcance autorizado
+## Fuera de alcance
+## Entregables
+## Criterios de aceptación verificables
+## Validaciones y evidencias requeridas
+## Riesgos, impacto y rollback (si aplica)
+## Condición de parada
+## Estado inicial y autorización
+```
+
+## 13. Plantilla de entrega del agente
+
+```markdown
+# WF-AREA-NNN — LISTO PARA AUDITORÍA
+
+- Repositorio / rama / base:
+- Alcance implementado:
+- Archivos modificados, nuevos o eliminados:
+- Validaciones ejecutadas y resultados:
+- Criterios de aceptación (PASS / FAIL / BLOCKED / N/A):
+- Evidencias y ubicación del diff:
+- Riesgos, desviaciones y pendientes:
+- Operaciones externas o destructivas realizadas (o ninguna):
+- Commit / push / despliegue: no ejecutados, salvo autorización explícita.
+```
+
+## 14. Plantilla de auditoría
+
+```markdown
+# Auditoría — WF-AREA-NNN
+
+## Resultado
+RECOMENDADO PARA APROBACIÓN / CAMBIOS REQUERIDOS / BLOQUEADO
+
+## Alcance y evidencias revisadas
+## Criterios verificados y limitaciones de la revisión
+## Hallazgos (severidad, archivo/recurso, evidencia e impacto)
+## Correcciones y regresiones requeridas
+## Riesgo residual y recomendación
+## Próximo paso autorizado por el Product Owner (si existe)
+```
+
+## 15. Definición de terminado (DoD)
+
+- [ ] Alcance implementado sin cambios ajenos.
+- [ ] Criterios de aceptación obligatorios satisfechos con evidencia.
+- [ ] Pruebas pertinentes ejecutadas y limitaciones declaradas.
+- [ ] Documentación y decisiones actualizadas cuando corresponde.
+- [ ] Sin secretos ni artefactos indebidos en el cambio.
+- [ ] Auditoría independiente favorable y hallazgos bloqueantes resueltos.
+- [ ] Aprobación humana explícita.
+- [ ] Integración autorizada y estado final registrado (o cierre documental explícito).
+
+## 16. Aplicación inmediata
+
+WF-INFRA-001 (auditoría), WF-INFRA-001.1 (inventario) y WF-INFRA-001.2 (limpieza) se consideran completados según las evidencias aportadas en la conversación; quedan por incorporar al repositorio central. WF-CORE-001 (Project Bootstrap) es el próximo ticket; su ejecución aún no ha sido verificada. WF-INFRA-002 (aprovisionamiento Hyper-V) permanece pendiente hasta la aprobación de WF-CORE-001.
+
+Incorporar este archivo como `docs/WORKFLOW.md` durante WF-CORE-001 mediante autorización expresa de esa ampliación documental; `AGENTS.md` debe referenciarlo y no duplicar reglas contradictorias. El original puede conservarse en el directorio externo de documentos del workspace. No implica ejecutar el aprovisionamiento ni modificar otros repositorios.
+
+## 17. Evolución de la metodología
+
+Modificar esta metodología mediante un ticket documental o de gobernanza, con changelog, justificación y aprobación. Aplicar cambios proporcionalmente al riesgo: un ajuste menor no requiere informes extensos, mientras que un despliegue, migración de datos o cambio de infraestructura exige controles más fuertes. El proceso debe reducir retrabajo y no convertirse en un producto burocrático.
+
+| Versión | Cambio |
+|---|---|
+| 0.1 | Baseline inicial: roles, tickets, evidencias, auditoría, integración y límites del laboratorio. |
+
+===== factory/components/.gitkeep =====
+
+
+===== factory/generator/.gitkeep =====
+
+
+===== factory/templates/.gitkeep =====
+
+
+===== infrastructure/backups/.gitkeep =====
+
+
+===== infrastructure/lab/.gitkeep =====
+
+
+===== infrastructure/monitoring/.gitkeep =====
+
+
+===== infrastructure/provisioning/.gitkeep =====
+
+
+===== README.md =====
+# Website Factory
+Repositorio central de ingeniería para una agencia de desarrollo web asistida por IA. Bootstrap documental WF-CORE-001; sin aplicaciones ni infraestructura desplegada.
+
+Leer [reglas](AGENTS.md), [arquitectura](ARCHITECTURE.md), [estado](SETUP_STATUS.md), [roadmap](ROADMAP.md) y [backlog](BACKLOG.md). Decisiones en docs/adr; prospecto original preservado en docs/business; pilotos en registry/projects.json; evidencias en audit-results/WF-CORE-001.
+
+## Organización
+- docs/: negocio, arquitectura, auditorías, decisiones y procedimientos.
+- infrastructure/: futuros scripts del laboratorio, aprovisionamiento, monitoreo y backups.
+- factory/: futuros componentes, plantillas y generador.
+- registry/: inventario de pilotos, sin secretos.
+- agent-workflows/: futuros contratos y procedimientos de agentes.
+- audit-results/: evidencia de tickets.
+
+No hay dependencias que instalar ni servicios que iniciar. No ejecutar instrucciones del prospecto como autorización operativa. Este ticket no crea VM, repositorios remotos ni sitios. Los proyectos cliente permanecen independientes.
+
+La validación documental y Git queda registrada en el informe de validación. No se ejecutan pruebas de aplicaciones inexistentes.
+
+
+===== registry/projects.json =====
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "WF-P001",
+      "name": "Karmica E-commerce",
+      "status": "existing_in_development",
+      "repository": "https://github.com/LeanRoojas/ecommerce-monolitico",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "pnpm"
+      ],
+      "stackStatus": "existing_reported_by_PO",
+      "category": "dynamic_modular_monolith",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Docker containers managed by proposed Coolify behind Traefik; persistent PostgreSQL; pending audit",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "id": "WF-P002",
+      "name": "Personal Portfolio",
+      "status": "planned",
+      "repository": null,
+      "stack": [
+        "Astro",
+        "Tailwind CSS"
+      ],
+      "stackStatus": "proposed",
+      "category": "static_professional_landing",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Static build served behind Traefik, managed by proposed Coolify; static server selection pending",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "id": "WF-P003",
+      "name": "Carpentry Showcase",
+      "status": "planned",
+      "repository": null,
+      "stack": [
+        "Astro",
+        "Tailwind CSS"
+      ],
+      "stackStatus": "proposed",
+      "category": "static_business_showcase",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Static build with optimized gallery assets behind Traefik, managed by proposed Coolify; static server selection pending",
+        "status": "not_implemented"
+      }
+    }
+  ]
+}
+
+
+===== ROADMAP.md =====
+# Roadmap
+El detalle autoritativo de objetivo, alcance, dependencias, estado y criterios de cada ticket está en [BACKLOG.md](BACKLOG.md). No hay fechas comprometidas.
+
+Metodología rectora: [docs/WORKFLOW.md](docs/WORKFLOW.md). Las fases no conceden permisos: cada ticket pasa por implementación y validación, auditoría independiente, aprobación del PO, integración autorizada y verificación de cierre. LISTO PARA AUDITORÍA no equivale a APROBADO ni CERRADO. Los estados actuales se mantienen en BACKLOG, sin redefinirlos aquí.
+
+1. Base: WF-INFRA-001 y subtickets históricos .1/.2 CERRADO según PO, con evidencias pendientes de incorporar; WF-CORE-001 LISTO PARA AUDITORÍA, incluyendo metodología, sin aprobación ni integración.
+2. Laboratorio: WF-INFRA-002 → WF-INFRA-003 → WF-INFRA-004 → WF-INFRA-005. Todos pendientes.
+3. Pilotos estáticos: WF-P002-001 → WF-P002-002; WF-P003-001 → WF-P003-002. Desarrollo después del bootstrap aprobado; despliegues después de redes. Todos pendientes.
+4. Recuperación y dinámico: WF-P001-001 puede planificarse después del bootstrap; WF-INFRA-006 después del segundo despliegue; WF-P001-002 después de auditoría, redes y recuperación. Todos pendientes.
+5. Medición: WF-INFRA-007 después de tres pilotos y recuperación. Pendiente.
+6. Fábrica: WF-FACTORY-001 después de pilotos estáticos; WF-FACTORY-002 después de biblioteca y benchmark. Pendientes.
+
+Cada fase requiere evidencia y auditoría antes de aprobación. La dependencia de backups antes de desplegar Karmica protege su persistencia; no se migra una base existente para probar el laboratorio. No se continúa con WF-INFRA-002 sin aprobación expresa.
+
+
+===== SETUP_STATUS.md =====
+# Estado de preparación
+Fecha: 2026-11-25. WF-CORE-001: LISTO PARA AUDITORÍA, incluida la ampliación documental de metodología. Auditoría independiente, aprobación del Product Owner e integración pendientes; no está APROBADO ni CERRADO.
+
+Proceso rector: [docs/WORKFLOW.md](docs/WORKFLOW.md), copia literal autorizada del original externo. Su sección 16 describe la situación histórica anterior al bootstrap; este estado y BACKLOG registran el avance posterior sin alterar la copia original. Incorporación y uso autorizados en este ticket; no se declara aprobada una nueva versión ni cumplida la DoD final.
+
+- Hardware y limpieza: completados según Product Owner; evidencias previas no adjuntadas al repositorio ni verificadas aquí.
+- WF-INFRA-001, WF-INFRA-001.1 y WF-INFRA-001.2: CERRADO histórico informado conforme a WORKFLOW, sección 16; no implica nueva validación local. Los demás tickets futuros: PENDIENTE, sin autorización de ejecución.
+- Repositorio: Git local inicializado después de comprobar ancestros; sin commit inicial, base HEAD inexistente. Rama y estado concretos en audit-results/WF-CORE-001/git-status.txt. Todos los archivos siguen sin staging.
+- Laboratorio, VM, SSH, Docker Engine en VM, Coolify y Traefik: no implementados.
+- Portfolio y carpintería: planificados, sin repositorios informados.
+- Karmica: existente y en desarrollo según Product Owner; sin inspección ni cambios.
+- Fábrica, pipelines y operaciones: directorios reservados, sin código ejecutable.
+- No hubo instalación, contratación, commit, push ni creación de remoto.
+
+La fuente autoritativa de resultados ejecutados es audit-results/WF-CORE-001/validation-report.md. Pendientes: auditoría externa y aprobación; luego autorización específica del siguiente ticket. No avanzar automáticamente.
+
+Flujo pendiente: auditoría independiente → recomendación o correcciones → aprobación explícita del PO → commit autorizado (push/merge/despliegue solo con autorización correspondiente) → registro del resultado y cierre. Un cambio sobre el contenido revisado requiere auditar el delta. No se ejecuta ninguna integración en esta ampliación.
+
+

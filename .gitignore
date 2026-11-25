@@ -1,0 +1,54 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*
+secrets/
+.aws/
+.ssh/
+# Discos e imágenes
+*.vhd
+*.vhdx
+*.avhd
+*.avhdx
+*.vmdk
+*.qcow2
+*.iso
+*.img
+*.ova
+*.ovf
+# Artefactos pesados, dependencias y datos operativos
+node_modules/
+dist/
+build/
+.next/
+.astro/
+coverage/
+*.log
+*.zip
+*.7z
+*.tar
+*.gz
+*.bak
+*.dump
+*.sql
+*.db
+*.sqlite*
+*.tfstate*
+.terraform/
+backups/
+!infrastructure/backups/
+infrastructure/backups/*
+!infrastructure/backups/.gitkeep
+# Entorno local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

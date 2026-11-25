@@ -1,0 +1,14 @@
+# Roadmap
+El detalle autoritativo de objetivo, alcance, dependencias, estado y criterios de cada ticket está en [BACKLOG.md](BACKLOG.md). No hay fechas comprometidas.
+
+Metodología rectora: [docs/WORKFLOW.md](docs/WORKFLOW.md). Las fases no conceden permisos: cada ticket pasa por implementación y validación, auditoría independiente, aprobación del PO, integración autorizada y verificación de cierre. LISTO PARA AUDITORÍA no equivale a APROBADO ni CERRADO. Los estados actuales se mantienen en BACKLOG, sin redefinirlos aquí.
+
+1. Base: WF-INFRA-001 y subtickets históricos .1/.2 CERRADO según PO, con evidencias pendientes de incorporar; WF-CORE-001 y su remediación histórica WF-CORE-001.1 APROBADOS por el PO, con integración local autorizada y cierre pendiente de verificación. Auditoría: 14/14 criterios y 18/18 regresiones PASS; F01 resuelto, F02/F03 no bloqueantes DIFERIDOS. Registro en docs/audits/WF-CORE-001-final-audit.md.
+2. Laboratorio: WF-INFRA-002 → WF-INFRA-003 → WF-INFRA-004 → WF-INFRA-005. Todos pendientes.
+3. Pilotos estáticos: WF-P002-001 → WF-P002-002; WF-P003-001 → WF-P003-002. Desarrollo después del bootstrap aprobado; despliegues después de redes. Todos pendientes.
+4. Recuperación y dinámico: WF-P001-001 puede planificarse después del bootstrap; WF-INFRA-006 después del segundo despliegue; WF-P001-002 después de auditoría, redes y recuperación. Todos pendientes.
+5. Medición: WF-INFRA-007 después de tres pilotos y recuperación. Pendiente.
+6. Fábrica: WF-FACTORY-001 después de pilotos estáticos; WF-FACTORY-002 después de biblioteca y benchmark. Pendientes.
+
+Cada fase requiere evidencia y auditoría antes de aprobación. La dependencia de backups antes de desplegar Karmica protege su persistencia; no se migra una base existente para probar el laboratorio. No se continúa con WF-INFRA-002 sin aprobación expresa.
+

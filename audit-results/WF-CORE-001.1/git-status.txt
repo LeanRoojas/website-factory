@@ -1,0 +1,46 @@
+Rama: master
+Base: HEAD inexistente; rev-parse --verify --quiet HEAD salida 1.
+Staging: vacio; diff --cached --quiet salida 0; ls-files --stage vacio.
+Remotos: ninguno; remote -v salida 0 sin salida.
+Comando: git status --short --untracked-files=all; salida 0.
+
+?? .gitignore
+?? AGENTS.md
+?? ARCHITECTURE.md
+?? BACKLOG.md
+?? README.md
+?? ROADMAP.md
+?? SETUP_STATUS.md
+?? agent-workflows/.gitkeep
+?? audit-results/WF-CORE-001.1/correction.diff
+?? audit-results/WF-CORE-001.1/git-status.txt
+?? audit-results/WF-CORE-001.1/implementation-report.md
+?? audit-results/WF-CORE-001.1/validation-report.md
+?? audit-results/WF-CORE-001/acceptance-checklist.md
+?? audit-results/WF-CORE-001/delivery-contents.txt
+?? audit-results/WF-CORE-001/files-manifest.txt
+?? audit-results/WF-CORE-001/git-status.txt
+?? audit-results/WF-CORE-001/implementation-report.md
+?? audit-results/WF-CORE-001/validate-workflow.ps1
+?? audit-results/WF-CORE-001/validate.ps1
+?? audit-results/WF-CORE-001/validation-report.md
+?? docs/WORKFLOW.md
+?? docs/adr/ADR-001.md
+?? docs/adr/ADR-002.md
+?? docs/adr/ADR-003.md
+?? docs/adr/ADR-004.md
+?? docs/adr/ADR-005.md
+?? docs/adr/ADR-006.md
+?? docs/architecture/.gitkeep
+?? docs/audits/.gitkeep
+?? docs/business/Prospecto_Website_Factory_v0.1.md
+?? docs/business/hypotheses.md
+?? docs/runbooks/.gitkeep
+?? factory/components/.gitkeep
+?? factory/generator/.gitkeep
+?? factory/templates/.gitkeep
+?? infrastructure/backups/.gitkeep
+?? infrastructure/lab/.gitkeep
+?? infrastructure/monitoring/.gitkeep
+?? infrastructure/provisioning/.gitkeep
+?? registry/projects.json

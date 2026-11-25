@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "WF-P001",
+      "name": "Karmica E-commerce",
+      "status": "existing_in_development",
+      "repository": "https://github.com/LeanRoojas/ecommerce-monolitico",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "pnpm"
+      ],
+      "stackStatus": "existing_reported_by_PO",
+      "category": "dynamic_modular_monolith",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Docker containers managed by proposed Coolify behind Traefik; persistent PostgreSQL; pending audit",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "id": "WF-P002",
+      "name": "Personal Portfolio",
+      "status": "planned",
+      "repository": null,
+      "stack": [
+        "Astro",
+        "Tailwind CSS"
+      ],
+      "stackStatus": "proposed",
+      "category": "static_professional_landing",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Static build served behind Traefik, managed by proposed Coolify; static server selection pending",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "id": "WF-P003",
+      "name": "Carpentry Showcase",
+      "status": "planned",
+      "repository": null,
+      "stack": [
+        "Astro",
+        "Tailwind CSS"
+      ],
+      "stackStatus": "proposed",
+      "category": "static_business_showcase",
+      "plannedDeployment": {
+        "environment": "private_lab",
+        "strategy": "Static build with optimized gallery assets behind Traefik, managed by proposed Coolify; static server selection pending",
+        "status": "not_implemented"
+      }
+    }
+  ]
+}
+

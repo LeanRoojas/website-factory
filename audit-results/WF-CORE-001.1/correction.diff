@@ -1,0 +1,12 @@
+diff --git before/.gitignore after/.gitignore
+index 9f449f0..16ca3c0 100644
+--- before/.gitignore
++++ after/.gitignore
+@@ -44,6 +44,7 @@ coverage/
+ .terraform/
+ backups/
+ !infrastructure/backups/
++infrastructure/backups/*
+ !infrastructure/backups/.gitkeep
+ # Entorno local
+ .vscode/

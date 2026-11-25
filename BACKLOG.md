@@ -1,0 +1,123 @@
+﻿# Backlog
+
+Cada ejecución requiere alcance autorizado y revisión; las dependencias no autorizan ejecución automática. Estados al 2026-11-25. Criterios futuros son condiciones de cierre, no pruebas ya ejecutadas.
+
+Proceso y vocabulario de estados: [docs/WORKFLOW.md](docs/WORKFLOW.md), secciones 5 y 6. Este backlog registra el estado actual, no autoriza ejecución futura. Los tickets futuros son planificación: antes de LISTO PARA EJECUTAR se completará la plantilla de la sección 12 con exclusiones, recursos, validaciones, evidencias, reversión y condición de parada, y se obtendrá autorización del Product Owner.
+
+WF-INFRA-001 y sus subtickets históricos WF-INFRA-001.1 (inventario) y WF-INFRA-001.2 (limpieza) se registran como CERRADO por la declaración de finalización previa del PO recogida en WORKFLOW, sección 16. Es cierre histórico informado, no certificación local ni integración Git verificada; evidencias pendientes de incorporar. No se reutilizan esos identificadores ni se ejecutan esos trabajos aquí.
+
+## WF-CORE-001 — Project Bootstrap
+- Objetivo: Crear base central auditable.
+- Alcance: Documentos, registro, ADR y evidencias; sin infraestructura.
+- Dependencias: Ninguna.
+- Estado: APROBADO por el Product Owner mediante el prompt WF-CORE-001 — APPROVED INTEGRATION & CLOSEOUT; integración local autorizada, cierre pendiente de verificación. Auditoría independiente: 14/14 criterios conformes y 18/18 regresiones PASS; registro en docs/audits/WF-CORE-001-final-audit.md.
+- Criterios de aceptación: Árbol completo, prospecto idéntico, JSON válido, Git local y evidencia verificable.
+- Criterios adicionales: metodología incorporada literalmente en docs/WORKFLOW.md; consistencia entre WORKFLOW y AGENTS; estados alineados con la metodología; flujo de implementación, auditoría independiente, aprobación humana e integración autorizada establecido.
+
+Subticket histórico WF-CORE-001.1 — Audit Remediation: APROBADO; integración y cierre junto con WF-CORE-001 pendientes de verificación. Alcance limitado a F01: exclusión de todo contenido en infrastructure/backups/ salvo .gitkeep. Auditoría favorable, 18/18 pruebas independientes PASS y delta contra baseline verificado. Evidencias inmutables en audit-results/WF-CORE-001.1/. F01 resuelto. F02 y F03: observaciones no bloqueantes DIFERIDAS según auditoría comunicada por el PO; no se implementan en este cierre ni se inventa su detalle, no aportado.
+
+## WF-INFRA-001 — Auditoría de hardware
+- Objetivo: Determinar recursos disponibles.
+- Alcance: Inventario y limpieza previa según PO; no repetir cambios.
+- Dependencias: Ninguna.
+- Estado: CERRADO (histórico informado por PO; evidencia externa no incorporada ni verificada localmente).
+- Criterios de aceptación: Recursos y estado Hyper-V documentados con evidencia del PO.
+
+## WF-INFRA-002 — Aprovisionamiento de VM mediante PowerShell
+- Objetivo: Definir VM reproducible.
+- Alcance: Script revisable para parámetros objetivo; ejecución solo autorizada.
+- Dependencias: WF-CORE-001, WF-INFRA-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Script idempotente, validación previa de recursos, VM conforme a arquitectura y evidencia sin afectar WSL/Docker.
+
+## WF-INFRA-003 — Ubuntu Server y SSH
+- Objetivo: Administrar servidor privado.
+- Alcance: Instalar Ubuntu, usuario de gestión y SSH por clave.
+- Dependencias: WF-INFRA-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Versión e ISO verificadas, SSH desde host probado, credenciales fuera de Git y acceso privado documentado.
+
+## WF-INFRA-004 — Docker Engine y Coolify
+- Objetivo: Preparar plataforma de despliegue.
+- Alcance: Docker dentro de VM, Coolify y proxy Traefik.
+- Dependencias: WF-INFRA-003.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Versiones registradas, servicios saludables, acceso privado y persistencia documentados sin alterar Docker Desktop.
+
+## WF-INFRA-005 — Redes y dominios locales
+- Objetivo: Resolver y enrutar pilotos privadamente.
+- Alcance: Nombres locales, NAT, gestión y redes de contenedores.
+- Dependencias: WF-INFRA-004.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Tres nombres locales resuelven y enrutan, panel restringido, DB sin puertos públicos y sin exposición a Internet.
+
+## WF-P002-001 — Desarrollo del portfolio
+- Objetivo: Construir landing profesional.
+- Alcance: Astro y Tailwind propuestos, contenido aprobado y SEO.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Repositorio independiente autorizado, build estático, responsive, SEO y rendimiento medidos con umbrales acordados.
+
+## WF-P002-002 — Primer despliegue estático
+- Objetivo: Validar primer hosting.
+- Alcance: Artefacto versionado del portfolio y health check privado.
+- Dependencias: WF-P002-001, WF-INFRA-005.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Sitio accesible por nombre local, artefacto trazable, SEO/rendimiento registrados y procedimiento de reversión.
+
+## WF-P003-001 — Desarrollo de sitio de carpintería
+- Objetivo: Crear muestra comercial.
+- Alcance: Astro y Tailwind propuestos; galería, catálogo y contacto.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Contenido e imágenes autorizados, responsive, build estático y optimización de imágenes verificados.
+
+## WF-P003-002 — Segundo despliegue estático
+- Objetivo: Validar reutilización y aislamiento.
+- Alcance: Publicar carpintería en laboratorio.
+- Dependencias: WF-P003-001, WF-P002-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Segundo nombre local funcional, assets optimizados y evidencia de aislamiento y reutilización.
+
+## WF-P001-001 — Auditoría de Karmica
+- Objetivo: Determinar condiciones de despliegue.
+- Alcance: Lectura autorizada de stack, configuración, datos y persistencia.
+- Dependencias: WF-CORE-001.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Informe de build, runtime, migraciones, secretos, riesgos y plan sin cambios al proyecto.
+
+## WF-P001-002 — Contenerización y despliegue de Karmica
+- Objetivo: Desplegar monolito conservando stack.
+- Alcance: Contenedores, migraciones controladas y datos de prueba aislados.
+- Dependencias: WF-P001-001, WF-INFRA-005, WF-INFRA-006.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Build y health check, persistencia, restore y rollback probados sin afectar bases existentes.
+
+## WF-INFRA-006 — Backups, restauración y rollback
+- Objetivo: Probar recuperación.
+- Alcance: Datos, configuración y artefactos; destino y retención por aprobar.
+- Dependencias: WF-P003-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Restore aislado y rollback ejecutados, integridad validada, RPO/RTO medidos; objetivos 24 h/4 h evaluados sin prometer SLA.
+
+## WF-INFRA-007 — Benchmark de capacidad
+- Objetivo: Medir límites reales.
+- Alcance: Carga representativa de tres pilotos; CPU/RAM/disco/latencia.
+- Dependencias: WF-P001-002, WF-INFRA-006.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Procedimiento reproducible, métricas y errores registrados, capacidad recomendada respaldada por medición.
+
+## WF-FACTORY-001 — Librería de componentes reutilizables
+- Objetivo: Extraer patrones validados.
+- Alcance: Tokens, componentes y variantes de pilotos estáticos.
+- Dependencias: WF-P002-002, WF-P003-002.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Componentes documentados y usados en ambos pilotos, accesibilidad y responsive comprobados sin modificar externos sin autorización.
+
+## WF-FACTORY-002 — Motor de generación de sitios
+- Objetivo: Generar artefactos repetibles.
+- Alcance: Contrato de perfil versionado, plantillas y QA determinista.
+- Dependencias: WF-FACTORY-001, WF-INFRA-007.
+- Estado: PENDIENTE.
+- Criterios de aceptación: Perfil válido genera build trazable, inválido falla claramente, reproducibilidad y QA probados con revisión humana.
+
