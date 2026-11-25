@@ -16,3 +16,15 @@ Evidencias históricas: audit-results/WF-CORE-001/ y audit-results/WF-CORE-001.1
 
 Auditoría y aprobación comunicadas por el PO; primer commit integrado y verificado. El segundo commit solo registra este cierre y debe pasar su propio chequeo sin excepción. WF-INFRA-002 permanece PENDIENTE y sin autorización de ejecución. Sin acciones sobre infraestructura o pilotos.
 
+## WF-CORE-002 — Repositorio remoto
+
+Estado: CERRADO Y PUBLICADO por autorización expresa del PO; el cierre se hace efectivo después de publicar y verificar el commit documental de registro. Esta sección actualiza el estado operativo del remoto; las referencias anteriores a ausencia de remotos describen el cierre histórico de WF-CORE-001.
+
+- URL: https://github.com/LeanRoojas/website-factory; origin: https://github.com/LeanRoojas/website-factory.git.
+- Propietario y cuenta autenticada: LeanRoojas. Visibilidad PRIVATE, rama predeterminada main, upstream origin/main.
+- Baseline publicado y comprobado mediante git ls-remote: 9646ffb59e92786243458a74d3aba2dcba6f4a26; root f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1 preservado. Sin amend ni force push. Ambos mantienen su autoría histórica; el nuevo commit usa LeanRoojas y su correo público configurado localmente.
+- Preflight: raíz y rama correctas, working tree/staging limpios, sin remotos antes de crear origin, git fsck --full --strict con salida 0. Un blob no alcanzable informado por fsck no constituye corrupción; se revisó junto con los 35 blobs almacenados, sin detectarse contenido sensible ni artefactos prohibidos. La revisión por patrones es heurística.
+- Incidente resuelto: colisión del wrapper PowerShell Git con el ejecutable; reanudación autorizada usando rutas explícitas de git.exe y gh.exe, sin funciones que oculten ejecutables ni cambios globales de PowerShell. Informe bloqueado preservado; no se agregan scripts permanentes.
+- Publicación autorizada: push inicial del baseline y un commit documental limitado a README.md, BACKLOG.md, ROADMAP.md y SETUP_STATUS.md; su delta debe superar git diff --cached --check sin excepción. SHA final local/remoto, historial y estado Git se registran fuera del repositorio para evitar autorreferencia.
+- Informe definitivo: C:\Dev\WebsiteFactory\lab\exports\WF-CORE-002-final-closeout.md. No se crearon Actions, secrets, deploy keys ni otros repositorios. Sin instalaciones ni cambios de infraestructura o pilotos. WF-INFRA-002 sigue PENDIENTE y sin ejecutar.
+

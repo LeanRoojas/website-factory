@@ -10,5 +10,7 @@ Metodología rectora: [docs/WORKFLOW.md](docs/WORKFLOW.md). Las fases no concede
 5. Medición: WF-INFRA-007 después de tres pilotos y recuperación. Pendiente.
 6. Fábrica: WF-FACTORY-001 después de pilotos estáticos; WF-FACTORY-002 después de biblioteca y benchmark. Pendientes.
 
+Hito de repositorio WF-CORE-002: CERRADO Y PUBLICADO con autorización expresa del PO, efectivo tras publicar y verificar el commit documental de registro. Repositorio privado LeanRoojas/website-factory, main y origin/main; baseline original publicado sin reescritura. El preflight, publicación y cierre se registran en BACKLOG.md y en el informe externo WF-CORE-002-final-closeout.md. Este hito no autoriza infraestructura, Actions ni despliegues.
+
 Cada fase requiere evidencia y auditoría antes de aprobación. La dependencia de backups antes de desplegar Karmica protege su persistencia; no se migra una base existente para probar el laboratorio. No se continúa con WF-INFRA-002 sin aprobación expresa.
 

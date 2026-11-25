@@ -16,6 +16,17 @@ WF-INFRA-001 y sus subtickets históricos WF-INFRA-001.1 (inventario) y WF-INFRA
 
 Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO junto con WF-CORE-001 en f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1, tras verificar árbol y blobs. Alcance limitado a F01: exclusión de todo contenido en infrastructure/backups/ salvo .gitkeep. Auditoría favorable, 18/18 pruebas independientes PASS y delta contra baseline verificado. Evidencias inmutables en audit-results/WF-CORE-001.1/. F01 resuelto. F02 y F03: observaciones no bloqueantes DIFERIDAS según auditoría comunicada por el PO; no se implementan en este cierre ni se inventa su detalle, no aportado.
 
+## WF-CORE-002 — Remote Repository Setup
+- Objetivo: Crear el repositorio remoto privado y publicar el baseline auditado de Website Factory.
+- Contexto: WF-CORE-001 y WF-CORE-001.1 cerrados; baseline 9646ffb59e92786243458a74d3aba2dcba6f4a26, root f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1, sin reescritura del historial.
+- Alcance autorizado: Crear LeanRoojas/website-factory PRIVATE vacío, configurar origin por HTTPS, publicar main, actualizar README/BACKLOG/ROADMAP/SETUP_STATUS y publicar un commit exclusivamente documental. Autorización expresa del PO mediante WF-CORE-002 y Resume After Preflight Failure.
+- Dependencias: WF-CORE-001 y WF-CORE-001.1 cerrados; GitHub CLI disponible y autenticado como LeanRoojas.
+- Estado: CERRADO Y PUBLICADO; registro de cierre efectivo al publicar y verificar el commit documental autorizado. Baseline publicado y verificado por git ls-remote; origin/main configurado, visibilidad privada y rama predeterminada main comprobadas.
+- Criterios de aceptación: Repositorio privado creado; origin correcto; baseline original publicado sin modificaciones; historial preservado; documentación actualizada; HEAD local y remoto coincidentes; working tree limpio; evidencias suficientes.
+- Validaciones y evidencias: Preflight de raíz/rama/HEAD/root/staging/remotos, git fsck, revisión de todo el historial y objetos, autenticación LeanRoojas, ausencia confirmada del remoto antes de crearlo, chequeo de delta documental y git ls-remote antes/después del commit. Informe externo definitivo: C:\Dev\WebsiteFactory\lab\exports\WF-CORE-002-final-closeout.md. Informe bloqueado preservado como evidencia histórica.
+- Límites y parada: Sin force push, cambios del historial aprobado, Actions, secrets, deploy keys, instalaciones, infraestructura ni pilotos. Ante fallo o resultado ambiguo, detenerse e informar el estado parcial. WF-INFRA-002 permanece PENDIENTE y sin autorización.
+- Recuperación: No eliminar ni sobrescribir el remoto automáticamente; cualquier reversión operativa requiere decisión del PO. No se aplica la excepción histórica de whitespace a este nuevo delta.
+
 ## WF-INFRA-001 — Auditoría de hardware
 - Objetivo: Determinar recursos disponibles.
 - Alcance: Inventario y limpieza previa según PO; no repetir cambios.
