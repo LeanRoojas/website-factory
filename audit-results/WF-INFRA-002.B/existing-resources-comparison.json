@@ -1,0 +1,17 @@
+[
+    {
+        "Property":  "Services",
+        "Equal":  true,
+        "Scope":  "Read-only identity/state comparison; no client data queried"
+    },
+    {
+        "Property":  "DockerContainers",
+        "Equal":  true,
+        "Scope":  "Read-only identity/state comparison; no client data queried"
+    },
+    {
+        "Property":  "WslDistributions",
+        "Equal":  true,
+        "Scope":  "Read-only identity/state comparison; no client data queried"
+    }
+]

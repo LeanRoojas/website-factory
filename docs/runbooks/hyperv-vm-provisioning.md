@@ -35,7 +35,7 @@ Ubicación: `infrastructure/lab/wf-server-01.psd1`. Se carga exclusivamente con 
 | AutomaticCheckpointsEnabled | Boolean false |
 | AutomaticStartAction | Nothing; nunca se inicia la VM |
 
-El destino se deriva como `InfrastructureRoot\Name` y el disco como `Name.vhdx` dentro del destino. Se rechazan rutas relativas/UNC, traversal, comodines, alternate data streams y rutas dentro del repo. La existencia y los ancestros se inspeccionan de nuevo antes de escribir. Los límites de este primer contrato son deliberados; otros perfiles pueden cambiar recursos y rutas dentro de estos límites mediante otro archivo .psd1 revisado.
+El directorio contenedor se deriva como `InfrastructureRoot\Name`. Con `New-VM -Path` apuntando a ese contenedor, Hyper-V genera la ruta efectiva de configuración `InfrastructureRoot\Name\Name`: Path y ConfigurationLocation deben coincidir exactamente con ella. El disco permanece en `InfrastructureRoot\Name\Name.vhdx`, fuera del subdirectorio de configuración. No se acepta indistintamente el contenedor u otro subdirectorio. Se rechazan rutas relativas/UNC, traversal, comodines, alternate data streams y rutas dentro del repo, incluyendo las rutas derivadas. Se inspeccionan reparse points en contenedor, configuración, VHDX, ISO y sus ancestros. Los límites de este primer contrato son deliberados; otros perfiles pueden cambiar recursos/rutas dentro del contrato mediante otro .psd1 revisado.
 
 El perfil aprobado es WF-SERVER-01, generación 2, 4 vCPU, 8 GiB fijos, VHDX dinámico 80 GiB, Secure Boot habilitado con MicrosoftUEFICertificateAuthority, DVD con Ubuntu Server 24.04.5 AMD64, arranque DVD seguido de VHDX, sin checkpoints automáticos, AutomaticStartAction Nothing y estado final Off. Destino fuera del repositorio: `C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01`.
 
@@ -55,6 +55,8 @@ Desde la raíz del repositorio en una consola PowerShell:
 # Verify solo consulta; una VM inexistente produce Missing y error terminante.
 & .\infrastructure\provisioning\provision-hyperv-vm.ps1 -Mode Verify
 ```
+
+Al repetir el harness después de A, usar siempre un destino nuevo, por ejemplo `-OutputPath .\audit-results\WF-INFRA-002.B.1\simulation-results.json`. No sobrescribir resultados históricos de A.
 
 Cada ejecución calcula SHA256 de la ISO; no se persiste un cache. Sin un checksum confiable comparado, solo se registra identidad local: no autenticidad ni integridad de origen. Un checksum configurado es una referencia aportada por el operador; verificar su fuente oficial y confianza fuera del aprovisionador. A no obtuvo ni validó un checksum oficial.
 
@@ -116,3 +118,20 @@ El Default Switch puede cambiar de subred/IP; no se fijan direcciones ni dominio
 El harness usa solo PowerShell nativo; no requiere Pester aunque esté instalado. Las simulaciones prueban las decisiones y la barrera de escritura con un proveedor en memoria; no prueban la creación real ni el comportamiento del firmware de una VM inexistente. La compatibilidad de cmdlets/parameter sets se comprobó contra el módulo instalado y los metadatos se guardan con las evidencias. No se modifican ExecutionPolicy ni configuraciones globales.
 
 Referencias oficiales consultadas: [New-VM](https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vm?view=windowsserver2022-ps), [New-VHD](https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vhd), [Set-VMFirmware](https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmfirmware?view=windowsserver2025-ps). La disponibilidad local de parámetros se valida en tiempo de ejecución; las referencias no sustituyen las pruebas de B.
+
+## Hallazgo B-F01 y remediación B.1
+
+El Apply original de B terminó históricamente en VerificationFailed: las diez operaciones se ejecutaron, pero la expectativa plana de VmPath no representaba el comportamiento real de New-VM. No se cambia retrospectivamente ese resultado. La fixture original repetía la misma suposición que el verificador y las simulaciones no detectaban la diferencia del proveedor nativo.
+
+Estructura observada y esperada tras la corrección:
+
+```text
+WF-SERVER-01/                    # contenedor autorizado, argumento -Path de New-VM
+├── WF-SERVER-01.vhdx            # disco original, no se mueve
+└── WF-SERVER-01/                # Path y ConfigurationLocation efectivos
+    └── Virtual Machines/       # archivos de configuración generados por Hyper-V
+```
+
+B.1 conserva el recurso existente y ajusta solo la expectativa derivada de configuración, sus comprobaciones de seguridad y las fixtures. No cambia la secuencia de creación ni el argumento -Path; mantiene la comparación estricta de las otras veinte propiedades. Las pruebas adicionales rechazan la ruta plana, subdirectorios ajenos, prefijos similares y discos mal ubicados; los reparse points se prueban exclusivamente en temporales aislados.
+
+Para reanudar B: auditar e integrar primero la corrección bajo autorización expresa, verificar VM ID, DiskIdentifier, hardware, rutas y estado Off. Solo después de una nueva autorización podrá repetirse Apply para demostrar idempotencia real. B.1 únicamente autoriza Verify de lectura, nunca Apply real. No mover archivos, recrear la VM ni ejecutar Move-VMStorage como parte de esta corrección. El ticket padre permanece abierto y WF-INFRA-003 no se inicia.

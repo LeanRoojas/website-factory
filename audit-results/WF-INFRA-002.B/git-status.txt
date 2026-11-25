@@ -1,0 +1,25 @@
+HEAD/main/origin/main=1d11a01efe913b5903ad15f8d4704fa240147a0d Tracked worktree unchanged; staging empty; only new B evidence untracked. No B commit/push.
+?? audit-results/WF-INFRA-002.B/SHA256SUMS.txt
+?? audit-results/WF-INFRA-002.B/acceptance-checklist.md
+?? audit-results/WF-INFRA-002.B/apply-attempted.txt
+?? audit-results/WF-INFRA-002.B/apply-failure.txt
+?? audit-results/WF-INFRA-002.B/apply-output.json
+?? audit-results/WF-INFRA-002.B/apply-whatif-output.json
+?? audit-results/WF-INFRA-002.B/existing-resources-after.json
+?? audit-results/WF-INFRA-002.B/existing-resources-before.json
+?? audit-results/WF-INFRA-002.B/existing-resources-comparison.json
+?? audit-results/WF-INFRA-002.B/failure-files-inventory.json
+?? audit-results/WF-INFRA-002.B/failure-vm-inventory.json
+?? audit-results/WF-INFRA-002.B/final-stop-record.txt
+?? audit-results/WF-INFRA-002.B/git-status.txt
+?? audit-results/WF-INFRA-002.B/hyperv-after.json
+?? audit-results/WF-INFRA-002.B/hyperv-before.json
+?? audit-results/WF-INFRA-002.B/idempotency-output.json
+?? audit-results/WF-INFRA-002.B/implementation-report.md
+?? audit-results/WF-INFRA-002.B/integration-A-report.md
+?? audit-results/WF-INFRA-002.B/native-verification.json
+?? audit-results/WF-INFRA-002.B/plan-output.json
+?? audit-results/WF-INFRA-002.B/preapply-nonmutation.json
+?? audit-results/WF-INFRA-002.B/preflight-report.md
+?? audit-results/WF-INFRA-002.B/validation-report.md
+?? audit-results/WF-INFRA-002.B/verify-output.json

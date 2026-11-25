@@ -1,0 +1,46 @@
+HEAD=1d11a01efe913b5903ad15f8d4704fa240147a0d main; origin/main; staging empty. Historical B remains untracked; only three authorized tracked files modified. No commits or pushes.
+ M docs/runbooks/hyperv-vm-provisioning.md
+ M infrastructure/provisioning/WF.HyperV.psm1
+ M tests/infrastructure/Test-ProvisionHyperV.ps1
+?? audit-results/WF-INFRA-002.B.1/SHA256SUMS.txt
+?? audit-results/WF-INFRA-002.B.1/acceptance-checklist.md
+?? audit-results/WF-INFRA-002.B.1/correction.diff
+?? audit-results/WF-INFRA-002.B.1/git-status.txt
+?? audit-results/WF-INFRA-002.B.1/historical-B-before-SHA256.txt
+?? audit-results/WF-INFRA-002.B.1/identity-comparison.json
+?? audit-results/WF-INFRA-002.B.1/implementation-report.md
+?? audit-results/WF-INFRA-002.B.1/isolated-test-directories.json
+?? audit-results/WF-INFRA-002.B.1/native-after.json
+?? audit-results/WF-INFRA-002.B.1/native-before.json
+?? audit-results/WF-INFRA-002.B.1/native-verification.json
+?? audit-results/WF-INFRA-002.B.1/old-defect-reproduction.json
+?? audit-results/WF-INFRA-002.B.1/packaging-validation.txt
+?? audit-results/WF-INFRA-002.B.1/simulation-console.txt
+?? audit-results/WF-INFRA-002.B.1/simulation-results.json
+?? audit-results/WF-INFRA-002.B.1/test-summary.txt
+?? audit-results/WF-INFRA-002.B.1/validation-report.md
+?? audit-results/WF-INFRA-002.B.1/verify-output.json
+?? audit-results/WF-INFRA-002.B/SHA256SUMS.txt
+?? audit-results/WF-INFRA-002.B/acceptance-checklist.md
+?? audit-results/WF-INFRA-002.B/apply-attempted.txt
+?? audit-results/WF-INFRA-002.B/apply-failure.txt
+?? audit-results/WF-INFRA-002.B/apply-output.json
+?? audit-results/WF-INFRA-002.B/apply-whatif-output.json
+?? audit-results/WF-INFRA-002.B/existing-resources-after.json
+?? audit-results/WF-INFRA-002.B/existing-resources-before.json
+?? audit-results/WF-INFRA-002.B/existing-resources-comparison.json
+?? audit-results/WF-INFRA-002.B/failure-files-inventory.json
+?? audit-results/WF-INFRA-002.B/failure-vm-inventory.json
+?? audit-results/WF-INFRA-002.B/final-stop-record.txt
+?? audit-results/WF-INFRA-002.B/git-status.txt
+?? audit-results/WF-INFRA-002.B/hyperv-after.json
+?? audit-results/WF-INFRA-002.B/hyperv-before.json
+?? audit-results/WF-INFRA-002.B/idempotency-output.json
+?? audit-results/WF-INFRA-002.B/implementation-report.md
+?? audit-results/WF-INFRA-002.B/integration-A-report.md
+?? audit-results/WF-INFRA-002.B/native-verification.json
+?? audit-results/WF-INFRA-002.B/plan-output.json
+?? audit-results/WF-INFRA-002.B/preapply-nonmutation.json
+?? audit-results/WF-INFRA-002.B/preflight-report.md
+?? audit-results/WF-INFRA-002.B/validation-report.md
+?? audit-results/WF-INFRA-002.B/verify-output.json

@@ -1,0 +1,57 @@
+[
+    {
+        "Property":  "VM",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "CPU",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "Memory",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "VHD",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "Drives",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "Network",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "DVD",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "Firmware",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "BootOrder",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "AllVMs",
+        "Status":  "PASS",
+        "Unchanged":  true
+    },
+    {
+        "Property":  "Switches",
+        "Status":  "PASS",
+        "Unchanged":  true
+    }
+]

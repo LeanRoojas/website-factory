@@ -36,7 +36,7 @@ function New-WFTestFixture {
     $disk = Join-Path $target ($c.Name + '.vhdx')
     # Expected fixture is explicit, independent of the implementation's desired-state builder.
     $observed = @{
-        Name = 'WF-SERVER-01'; Generation = 2; State = 'Off'; VmPath = $target
+        Name = 'WF-SERVER-01'; Generation = 2; State = 'Off'; VmPath = (Join-Path $target 'WF-SERVER-01')
         ProcessorCount = 4; DynamicMemoryEnabled = $false; MemoryStartupBytes = 8589934592L
         DiskCount = 1; DiskPath = $disk; DiskType = 'Dynamic'; DiskFormat = 'VHDX'; DiskSizeBytes = 85899345920L
         NetworkAdapterCount = 1; SwitchName = 'Default Switch'; SecureBootEnabled = $true
@@ -250,6 +250,65 @@ Invoke-WFTestCase 'Post-Apply verification uses observations rather than request
     $f.Context.Expected.ProcessorCount = 1
     $r = Invoke-WFSimulation $f Apply
     Assert-WFCondition ($r.Status -eq 'VerificationFailed') 'False success from requested values'
+}
+
+# B.1: append cases without removing or renaming the original 86 cases.
+Invoke-WFTestCase 'B.1 nested real configuration path passes' {
+    $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
+    $r = Invoke-WFSimulation $f Verify
+    Assert-WFCondition ($r.Status -eq 'Conformant' -and $r.Verification.Count -eq 21) 'Nested path not conformant'
+}
+foreach ($pathVariant in @('Flat', 'UnexpectedChild', 'Outside', 'SimilarPrefix', 'WrongVHD')) {
+    Invoke-WFTestCase ('B.1 reject storage path: ' + $pathVariant) {
+        $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
+        $container = Join-Path $f.Config.InfrastructureRoot $f.Config.Name
+        switch ($pathVariant) {
+            'Flat' { $f.Context.State.Observed.VmPath = $container }
+            'UnexpectedChild' { $f.Context.State.Observed.VmPath = Join-Path $container 'unexpected' }
+            'Outside' { $f.Context.State.Observed.VmPath = 'C:\AnotherRoot\WF-SERVER-01' }
+            'SimilarPrefix' { $f.Context.State.Observed.VmPath = Join-Path ($container + '-other') $f.Config.Name }
+            'WrongVHD' { $f.Context.State.Observed.DiskPath = Join-Path $f.Config.InfrastructureRoot 'wrong.vhdx' }
+        }
+        $r = Invoke-WFSimulation $f Apply
+        Assert-WFCondition ($r.Status -eq 'Drift' -and $f.Context.Writes.Count -eq 0) 'Incorrect storage path accepted'
+    }
+}
+foreach ($reparseCase in @('ConfigurationPath', 'VhdPath')) {
+    Invoke-WFTestCase ('B.1 reparse point blocks: ' + $reparseCase) {
+        # All test filesystem objects are isolated under TEMP, never in VM storage.
+        $f = New-WFTestFixture
+        $isolated = Join-Path ([IO.Path]::GetTempPath()) ('wf-path-test-' + [guid]::NewGuid().ToString('N'))
+        $container = Join-Path $isolated $f.Config.Name
+        $destination = Join-Path $isolated 'junction-destination'
+        New-Item -ItemType Directory -Path $container -Force | Out-Null
+        New-Item -ItemType Directory -Path $destination | Out-Null
+        $junction = if ($reparseCase -eq 'ConfigurationPath') { Join-Path $container $f.Config.Name } else { Join-Path $container ($f.Config.Name + '.vhdx') }
+        New-Item -ItemType Junction -Path $junction -Target $destination | Out-Null
+        $f.Config.InfrastructureRoot = $isolated
+        $checks = & (Get-Module WF.HyperV) { param($c) Get-WFPathSafetyChecks $c } $f.Config
+        $f.Context.State.Checks = @($checks)
+        $r = Invoke-WFSimulation $f Apply
+        Assert-WFCondition (@($checks | Where-Object { $_.Property -eq ($reparseCase + 'Safe') -and $_.Status -eq 'BLOCKED' }).Count -eq 1) 'Actual reparse point not detected'
+        Assert-WFCondition ($r.Status -eq 'Blocked' -and $f.Context.Writes.Count -eq 0) 'Unsafe path invoked writer'
+    }
+}
+Invoke-WFTestCase 'B.1 existing conformant Apply simulation performs no writes' {
+    $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
+    $r = Invoke-WFSimulation $f Apply
+    Assert-WFCondition ($r.Status -eq 'Conformant' -and $f.Context.Writes.Count -eq 0) 'Existing VM changed'
+}
+Invoke-WFTestCase 'B.1 new VM simulation verifies provider nested path' {
+    $f = New-WFTestFixture; $r = Invoke-WFSimulation $f Apply
+    Assert-WFCondition ($r.Status -eq 'AppliedAndVerified' -and $r.Verification.Count -eq 21) 'Simulated nested provider failed'
+}
+Invoke-WFTestCase 'B.1 residual container without VM remains blocked' {
+    $f = New-WFTestFixture; $f.Context.State.TargetExists = $true
+    $r = Invoke-WFSimulation $f Apply
+    Assert-WFCondition ($r.Status -eq 'Blocked' -and $f.Context.Writes.Count -eq 0) 'Residual container adopted'
+}
+Invoke-WFTestCase 'B.1 WhatIf invokes no write operations' {
+    $f = New-WFTestFixture; $r = Invoke-WFSimulation $f Apply $true
+    Assert-WFCondition ($r.Status -eq 'NotApplied' -and $r.ExecutedOperations.Count -eq 0 -and $r.CreatedResources.Count -eq 0 -and $f.Context.Writes.Count -eq 0) 'WhatIf performed writes'
 }
 
 $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $OutputPath -Encoding UTF8

@@ -1,0 +1,5 @@
+{
+  "Status": "BLOCKED",
+  "Invocations": 0,
+  "Reason": "Second Apply is authorized only after complete conformity. First Apply failed post-verification; no retry or reconciliation was performed."
+}

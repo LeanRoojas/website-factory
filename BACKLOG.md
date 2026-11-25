@@ -38,7 +38,7 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Objetivo: Definir VM reproducible.
 - Alcance: Script revisable para parámetros objetivo; ejecución solo autorizada.
 - Dependencias: WF-CORE-001, WF-INFRA-001.
-- Estado: EN CURSO únicamente en su etapa documental y de código WF-INFRA-002.A; el padre no está cerrado y no se autoriza crear infraestructura.
+- Estado: EN CURSO, no cerrado. A integrada y publicada; B creó la VM apagada y terminó históricamente en VerificationFailed por VmPath. Corrección B.1 auditada y autorizada para integración; idempotencia real y cierre pendientes de verificaciones consecutivas. No se autoriza crear otra VM ni iniciar la existente.
 - Criterios de aceptación: Script idempotente, validación previa de recursos, VM conforme a arquitectura y evidencia sin afectar WSL/Docker.
 
 ### WF-INFRA-002.A — Hyper-V Provisioning Script
@@ -49,7 +49,11 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Criterios de aceptación: AC-01..AC-14 del ticket: código/configuración completos, sintaxis 5.1, arquitectura, Plan/Verify sin cambios, Apply protegido, idempotencia simulada, conflictos, preflight real o límites justificados, runbook, Hyper-V/WSL/Docker intactos, sin whitespace nuevo y evidencias auditables.
 - Evidencias: audit-results/WF-INFRA-002.A/ y paquete focalizado externo WF-INFRA-002.A-audit.zip. No se aplica la excepción histórica de whitespace.
 - Exclusiones y parada: Sin Apply real, VM/VHDX/switch nuevos, arranque, instalaciones, modificaciones a proyectos externos o Git/remoto. Ante divergencia de baseline o necesidad de ampliar alcance: STOP. No se ejecuta rollback destructivo.
-- Etapa posterior WF-INFRA-002.B: autorizada por el PO únicamente después de integrar, publicar y verificar A; aún no iniciada al registrar esta integración. Sus evidencias nuevas no se publicarán antes de auditoría. No cambia dependencias ni criterios de otros tickets; padre WF-INFRA-002 sin cerrar y WF-INFRA-003 no autorizado.
+- Estado de WF-INFRA-002.B: intento original VerificationFailed, diez operaciones completadas; evidencia histórica preservada en audit-results/WF-INFRA-002.B/. La autorización actual permite integrar B.1 y solo después demostrar idempotencia sobre la VM identificada y conforme. Padre sin cerrar; WF-INFRA-003 pendiente y sin autorización.
+
+### WF-INFRA-002.B.1 — Remediación del modelo de rutas
+- Estado: CERRADO E INTEGRADO por aprobación expresa del PO; efectivo al verificar commit y push de B.1. Auditoría independiente favorable: 11/11 criterios, 20/20 hashes, tres archivos reconstruidos contra blobs de GitHub, 86/86 regresiones y 12/12 adicionales, Verify real 21/21 PASS e inventarios idénticos. Hallazgo B-F01 resuelto sin alterar la VM ni el resultado histórico del Apply original.
+- Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md. Idempotencia real todavía pendiente en esta fase; autenticidad oficial de la ISO pendiente. No se modifican dependencias ni criterios de otros trabajos.
 
 ## WF-INFRA-003 — Ubuntu Server y SSH
 - Objetivo: Administrar servidor privado.

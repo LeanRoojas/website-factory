@@ -1,0 +1,5 @@
+{
+  "Status": "NOT RUN",
+  "Reason": "Apply returned VerificationFailed; stop condition forbids continuing with the separate Verify step. Read-only native failure inventory was captured instead.",
+  "AutomaticPostApplyCheck": "See apply-output.json: VmPath mismatch"
+}

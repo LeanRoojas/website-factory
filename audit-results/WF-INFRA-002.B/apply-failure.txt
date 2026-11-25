@@ -1,0 +1,4 @@
+APPLY FAILED. STOP: no retry, no manual modification or rollback.
+Provisioning stopped: VerificationFailed. Inspect the structured result.
+en <ScriptBlock>, C:\Dev\WebsiteFactory\website-factory\infrastructure\provisioning\provision-hyperv-vm.ps1: línea 31
+en <ScriptBlock>, <sin archivo>: línea 8

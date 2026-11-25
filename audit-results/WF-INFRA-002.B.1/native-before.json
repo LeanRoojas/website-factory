@@ -1,0 +1,85 @@
+{
+    "VM":  {
+               "Name":  "WF-SERVER-01",
+               "Id":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+               "State":  3,
+               "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+               "ConfigurationLocation":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+               "Generation":  2,
+               "AutomaticCheckpointsEnabled":  false,
+               "AutomaticStartAction":  2
+           },
+    "CPU":  {
+                "Count":  4
+            },
+    "Memory":  {
+                   "Startup":  8589934592,
+                   "DynamicMemoryEnabled":  false
+               },
+    "VHD":  {
+                "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+                "VhdType":  3,
+                "VhdFormat":  3,
+                "Size":  85899345920,
+                "FileSize":  4194304
+            },
+    "Drives":  [
+                   {
+                       "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                       "ControllerType":  1,
+                       "ControllerNumber":  0,
+                       "ControllerLocation":  0
+                   }
+               ],
+    "Network":  [
+                    {
+                        "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\29643001-1E3A-41AC-8AC2-D31438DC9E9D",
+                        "Name":  "Adaptador de red",
+                        "SwitchName":  "Default Switch",
+                        "SwitchId":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                        "MacAddress":  "000000000000"
+                    }
+                ],
+    "DVD":  [
+                {
+                    "Path":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                    "ControllerNumber":  0,
+                    "ControllerLocation":  1
+                }
+            ],
+    "Firmware":  {
+                     "SecureBoot":  0,
+                     "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority"
+                 },
+    "BootOrder":  [
+                      {
+                          "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\1\\D",
+                          "Path":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso"
+                      },
+                      {
+                          "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\0\\D",
+                          "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                      }
+                  ],
+    "AllVMs":  [
+                   {
+                       "Name":  "WF-SERVER-01",
+                       "Id":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                       "State":  3,
+                       "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01"
+                   }
+               ],
+    "Switches":  [
+                     {
+                         "Name":  "WSL",
+                         "Id":  "baf3428f-0467-45b2-9bcd-b9bcd8e2bf6d",
+                         "SwitchType":  1
+                     },
+                     {
+                         "Name":  "Default Switch",
+                         "Id":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                         "SwitchType":  1
+                     }
+                 ]
+}

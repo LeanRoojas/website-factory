@@ -1,0 +1,37 @@
+[
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+        "Length":  null,
+        "Attributes":  16
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+        "Length":  4194304,
+        "Attributes":  32
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01\\Virtual Machines",
+        "Length":  null,
+        "Attributes":  16
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01\\Virtual Machines\\B5E212AB-C1A1-4A1A-8E16-E47E627FD619",
+        "Length":  null,
+        "Attributes":  16
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01\\Virtual Machines\\B5E212AB-C1A1-4A1A-8E16-E47E627FD619.vmcx",
+        "Length":  73728,
+        "Attributes":  32
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01\\Virtual Machines\\B5E212AB-C1A1-4A1A-8E16-E47E627FD619.vmgs",
+        "Length":  4194816,
+        "Attributes":  32
+    },
+    {
+        "FullName":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01\\Virtual Machines\\B5E212AB-C1A1-4A1A-8E16-E47E627FD619.VMRS",
+        "Length":  45092,
+        "Attributes":  32
+    }
+]

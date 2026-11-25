@@ -1,0 +1,13 @@
+# WF-INFRA-002.B.1 — Remediación del modelo de rutas
+
+Hallazgo tratado exclusivamente: WF-INFRA-002.B-F01. Baseline 1d11a01efe913b5903ad15f8d4704fa240147a0d, main. Tres archivos modificados: WF.HyperV.psm1, Test-ProvisionHyperV.ps1 y hyperv-vm-provisioning.md. No se modificaron CLI, .psd1, estados generales ni evidencia histórica.
+
+La expectativa se deriva solo de los datos declarativos: contenedor InfrastructureRoot\Name, configuración contenedor\Name y VHDX contenedor\Name.vhdx. VmPath exige exactamente la configuración anidada. No se obtiene el esperado del valor observado ni se aceptan rutas planas, prefijos similares o hijos arbitrarios. Las otras veinte propiedades y su comparador no se debilitaron. Se extendió validación sintáctica a rutas derivadas y comprobación de reparse points a configuración y VHDX. Las funciones de creación y la secuencia protegida se conservan sin cambios, verificados contra el AST del baseline.
+
+Antes de editar se reprodujo Drift con el módulo original y una fixture tomada de native-verification.json de B. Solo falló VmPath y no se invocó el proveedor de escritura. Se corrigió la fixture original que repetía la expectativa errónea, manteniendo los nombres y orden de las 86 regresiones. Se añadieron 12 pruebas; las dos de reparse points usan junctions reales exclusivamente en TEMP, sin alterar el almacenamiento de la VM.
+
+Resultado simulado: 98/98 PASS, proceso powershell.exe -File con OutputPath nuevo y código 0. Resultado real: Verify Conformant, 21/21 PASS, ExecutedOperations y CreatedResources vacíos. Consultas Get-* independientes confirmaron las mismas 21 propiedades y Path=ConfigurationLocation. Inventarios completos de hardware, disco, firmware, dispositivos, VM y switches antes/después idénticos.
+
+Recurso preservado: VM b5e212ab-c1a1-4a1a-8e16-e47e627fd619; DiskIdentifier C8D34136-C112-45BC-AA9F-A43A9F1B786D; Off. No Apply real, arranque, movimiento, eliminación, recreación ni cmdlets mutantes de Hyper-V. Sin instalaciones, cambios a WSL/Docker/servicios o proyectos externos; tampoco staging, commits, ramas ni pushes.
+
+Limitaciones: Verify actual no sustituye idempotencia real. El resultado histórico de Apply B sigue siendo VerificationFailed y no se corrige retrospectivamente. Integrar esta remediación y reanudar Apply de idempotencia exige auditoría y autorización posteriores. La autenticidad oficial de la ISO sigue pendiente. Los temporales de pruebas contienen solo directorios vacíos/junctions de prueba y se enumeran como evidencia; no se ejecutó limpieza destructiva. El padre no se cierra y WF-INFRA-003 no se inicia.

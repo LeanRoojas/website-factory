@@ -44,8 +44,14 @@ function Test-WFConfiguration {
     if ($Configuration.SecureBootTemplate -notin @('MicrosoftUEFICertificateAuthority', 'MicrosoftWindows')) { throw 'Unsupported Secure Boot template.' }
     if ($Configuration.IsoExpectedSha256 -ne '' -and $Configuration.IsoExpectedSha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Invalid expected SHA256.' }
     $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..')).TrimEnd('\')
-    foreach ($key in @('InfrastructureRoot', 'IsoPath')) {
-        $value = $Configuration[$key]
+    $target = Join-Path $Configuration.InfrastructureRoot $Configuration.Name
+    $paths = @{
+        InfrastructureRoot = $Configuration.InfrastructureRoot; IsoPath = $Configuration.IsoPath
+        ContainerPath = $target; ConfigurationPath = (Join-Path $target $Configuration.Name)
+        VhdPath = (Join-Path $target ($Configuration.Name + '.vhdx'))
+    }
+    foreach ($key in $paths.Keys) {
+        $value = $paths[$key]
         if ($value -notmatch '^[A-Za-z]:\\' -or $value -match '[*?\[\]]|(^|\\)\.\.?($|\\)' -or $value.Substring(2).Contains(':')) { throw "Unsafe local absolute path: $key" }
         if ($value -match '[<>|"\x00-\x1F]') { throw "Invalid characters in path: $key" }
         foreach ($segment in ($value.Substring(3).TrimEnd('\') -split '\\')) {
@@ -97,6 +103,21 @@ function Test-WFAncestors {
     return $true
 }
 
+function Get-WFPathSafetyChecks {
+    param([System.Collections.IDictionary]$Configuration)
+    $target = Join-Path $Configuration.InfrastructureRoot $Configuration.Name
+    $paths = [ordered]@{
+        ContainerPath = $target
+        ConfigurationPath = (Join-Path $target $Configuration.Name)
+        VhdPath = (Join-Path $target ($Configuration.Name + '.vhdx'))
+        IsoPath = $Configuration.IsoPath
+    }
+    foreach ($key in $paths.Keys) {
+        $safe = Test-WFAncestors $paths[$key]
+        New-WFCheck ($key + 'Safe') 'No reparse point in path or ancestors' $paths[$key] $safe
+    }
+}
+
 function Get-WFHostState {
     param([System.Collections.IDictionary]$Configuration)
     $checks = New-Object System.Collections.Generic.List[object]
@@ -128,7 +149,9 @@ function Get-WFHostState {
         $state.VhdExists = Test-Path -LiteralPath $vhdPath
         $parentExists = Test-Path -LiteralPath $Configuration.InfrastructureRoot -PathType Container
         $checks.Add((New-WFCheck 'InfrastructureRootExists' $true $parentExists $parentExists 'No parent directories are created implicitly.'))
-        $ancestorsSafe = (Test-WFAncestors $target) -and (Test-WFAncestors $Configuration.IsoPath)
+        $pathChecks = @(Get-WFPathSafetyChecks $Configuration)
+        foreach ($pathCheck in $pathChecks) { $checks.Add($pathCheck) }
+        $ancestorsSafe = @($pathChecks | Where-Object Status -ne 'PASS').Count -eq 0
         $checks.Add((New-WFCheck 'NoReparsePoints' $true $ancestorsSafe $ancestorsSafe))
     } catch { $checks.Add((New-WFCheck 'HostRead' 'Readable host' $null $false $_.Exception.Message)) }
     try {
@@ -210,9 +233,10 @@ function Get-WFHostState {
 function Get-WFDesiredState {
     param([System.Collections.IDictionary]$Configuration)
     $target = Join-Path $Configuration.InfrastructureRoot $Configuration.Name
+    $vmConfigPath = Join-Path $target $Configuration.Name
     $vhd = Join-Path $target ($Configuration.Name + '.vhdx')
     return [ordered]@{
-        Name = $Configuration.Name; Generation = $Configuration.Generation; State = 'Off'; VmPath = $target
+        Name = $Configuration.Name; Generation = $Configuration.Generation; State = 'Off'; VmPath = $vmConfigPath
         ProcessorCount = $Configuration.ProcessorCount; DynamicMemoryEnabled = $false
         MemoryStartupBytes = $Configuration.MemoryStartupBytes; DiskCount = 1; DiskPath = $vhd
         DiskType = 'Dynamic'; DiskFormat = 'VHDX'; DiskSizeBytes = $Configuration.VhdSizeBytes

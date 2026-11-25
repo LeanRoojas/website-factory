@@ -1,0 +1,136 @@
+diff --git a/docs/runbooks/hyperv-vm-provisioning.md b/docs/runbooks/hyperv-vm-provisioning.md
+index 50734c6..9c4b19f 100644
+--- a/docs/runbooks/hyperv-vm-provisioning.md
++++ b/docs/runbooks/hyperv-vm-provisioning.md
+@@ -38 +38 @@ Ubicación: `infrastructure/lab/wf-server-01.psd1`. Se carga exclusivamente con
+-El destino se deriva como `InfrastructureRoot\Name` y el disco como `Name.vhdx` dentro del destino. Se rechazan rutas relativas/UNC, traversal, comodines, alternate data streams y rutas dentro del repo. La existencia y los ancestros se inspeccionan de nuevo antes de escribir. Los límites de este primer contrato son deliberados; otros perfiles pueden cambiar recursos y rutas dentro de estos límites mediante otro archivo .psd1 revisado.
++El directorio contenedor se deriva como `InfrastructureRoot\Name`. Con `New-VM -Path` apuntando a ese contenedor, Hyper-V genera la ruta efectiva de configuración `InfrastructureRoot\Name\Name`: Path y ConfigurationLocation deben coincidir exactamente con ella. El disco permanece en `InfrastructureRoot\Name\Name.vhdx`, fuera del subdirectorio de configuración. No se acepta indistintamente el contenedor u otro subdirectorio. Se rechazan rutas relativas/UNC, traversal, comodines, alternate data streams y rutas dentro del repo, incluyendo las rutas derivadas. Se inspeccionan reparse points en contenedor, configuración, VHDX, ISO y sus ancestros. Los límites de este primer contrato son deliberados; otros perfiles pueden cambiar recursos/rutas dentro del contrato mediante otro .psd1 revisado.
+@@ -58,0 +59,2 @@ Desde la raíz del repositorio en una consola PowerShell:
++Al repetir el harness después de A, usar siempre un destino nuevo, por ejemplo `-OutputPath .\audit-results\WF-INFRA-002.B.1\simulation-results.json`. No sobrescribir resultados históricos de A.
++
+@@ -118,0 +121,17 @@ Referencias oficiales consultadas: [New-VM](https://learn.microsoft.com/en-us/po
++
++## Hallazgo B-F01 y remediación B.1
++
++El Apply original de B terminó históricamente en VerificationFailed: las diez operaciones se ejecutaron, pero la expectativa plana de VmPath no representaba el comportamiento real de New-VM. No se cambia retrospectivamente ese resultado. La fixture original repetía la misma suposición que el verificador y las simulaciones no detectaban la diferencia del proveedor nativo.
++
++Estructura observada y esperada tras la corrección:
++
++```text
++WF-SERVER-01/                    # contenedor autorizado, argumento -Path de New-VM
++├── WF-SERVER-01.vhdx            # disco original, no se mueve
++└── WF-SERVER-01/                # Path y ConfigurationLocation efectivos
++    └── Virtual Machines/       # archivos de configuración generados por Hyper-V
++```
++
++B.1 conserva el recurso existente y ajusta solo la expectativa derivada de configuración, sus comprobaciones de seguridad y las fixtures. No cambia la secuencia de creación ni el argumento -Path; mantiene la comparación estricta de las otras veinte propiedades. Las pruebas adicionales rechazan la ruta plana, subdirectorios ajenos, prefijos similares y discos mal ubicados; los reparse points se prueban exclusivamente en temporales aislados.
++
++Para reanudar B: auditar e integrar primero la corrección bajo autorización expresa, verificar VM ID, DiskIdentifier, hardware, rutas y estado Off. Solo después de una nueva autorización podrá repetirse Apply para demostrar idempotencia real. B.1 únicamente autoriza Verify de lectura, nunca Apply real. No mover archivos, recrear la VM ni ejecutar Move-VMStorage como parte de esta corrección. El ticket padre permanece abierto y WF-INFRA-003 no se inicia.
+diff --git a/infrastructure/provisioning/WF.HyperV.psm1 b/infrastructure/provisioning/WF.HyperV.psm1
+index 7af6733..d562c31 100644
+--- a/infrastructure/provisioning/WF.HyperV.psm1
++++ b/infrastructure/provisioning/WF.HyperV.psm1
+@@ -47,2 +47,8 @@ function Test-WFConfiguration {
+-    foreach ($key in @('InfrastructureRoot', 'IsoPath')) {
+-        $value = $Configuration[$key]
++    $target = Join-Path $Configuration.InfrastructureRoot $Configuration.Name
++    $paths = @{
++        InfrastructureRoot = $Configuration.InfrastructureRoot; IsoPath = $Configuration.IsoPath
++        ContainerPath = $target; ConfigurationPath = (Join-Path $target $Configuration.Name)
++        VhdPath = (Join-Path $target ($Configuration.Name + '.vhdx'))
++    }
++    foreach ($key in $paths.Keys) {
++        $value = $paths[$key]
+@@ -99,0 +106,15 @@ function Test-WFAncestors {
++function Get-WFPathSafetyChecks {
++    param([System.Collections.IDictionary]$Configuration)
++    $target = Join-Path $Configuration.InfrastructureRoot $Configuration.Name
++    $paths = [ordered]@{
++        ContainerPath = $target
++        ConfigurationPath = (Join-Path $target $Configuration.Name)
++        VhdPath = (Join-Path $target ($Configuration.Name + '.vhdx'))
++        IsoPath = $Configuration.IsoPath
++    }
++    foreach ($key in $paths.Keys) {
++        $safe = Test-WFAncestors $paths[$key]
++        New-WFCheck ($key + 'Safe') 'No reparse point in path or ancestors' $paths[$key] $safe
++    }
++}
++
+@@ -131 +152,3 @@ function Get-WFHostState {
+-        $ancestorsSafe = (Test-WFAncestors $target) -and (Test-WFAncestors $Configuration.IsoPath)
++        $pathChecks = @(Get-WFPathSafetyChecks $Configuration)
++        foreach ($pathCheck in $pathChecks) { $checks.Add($pathCheck) }
++        $ancestorsSafe = @($pathChecks | Where-Object Status -ne 'PASS').Count -eq 0
+@@ -212,0 +236 @@ function Get-WFDesiredState {
++    $vmConfigPath = Join-Path $target $Configuration.Name
+@@ -215 +239 @@ function Get-WFDesiredState {
+-        Name = $Configuration.Name; Generation = $Configuration.Generation; State = 'Off'; VmPath = $target
++        Name = $Configuration.Name; Generation = $Configuration.Generation; State = 'Off'; VmPath = $vmConfigPath
+diff --git a/tests/infrastructure/Test-ProvisionHyperV.ps1 b/tests/infrastructure/Test-ProvisionHyperV.ps1
+index c9dac84..8c3ae31 100644
+--- a/tests/infrastructure/Test-ProvisionHyperV.ps1
++++ b/tests/infrastructure/Test-ProvisionHyperV.ps1
+@@ -39 +39 @@ function New-WFTestFixture {
+-        Name = 'WF-SERVER-01'; Generation = 2; State = 'Off'; VmPath = $target
++        Name = 'WF-SERVER-01'; Generation = 2; State = 'Off'; VmPath = (Join-Path $target 'WF-SERVER-01')
+@@ -254,0 +255,59 @@ Invoke-WFTestCase 'Post-Apply verification uses observations rather than request
++# B.1: append cases without removing or renaming the original 86 cases.
++Invoke-WFTestCase 'B.1 nested real configuration path passes' {
++    $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
++    $r = Invoke-WFSimulation $f Verify
++    Assert-WFCondition ($r.Status -eq 'Conformant' -and $r.Verification.Count -eq 21) 'Nested path not conformant'
++}
++foreach ($pathVariant in @('Flat', 'UnexpectedChild', 'Outside', 'SimilarPrefix', 'WrongVHD')) {
++    Invoke-WFTestCase ('B.1 reject storage path: ' + $pathVariant) {
++        $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
++        $container = Join-Path $f.Config.InfrastructureRoot $f.Config.Name
++        switch ($pathVariant) {
++            'Flat' { $f.Context.State.Observed.VmPath = $container }
++            'UnexpectedChild' { $f.Context.State.Observed.VmPath = Join-Path $container 'unexpected' }
++            'Outside' { $f.Context.State.Observed.VmPath = 'C:\AnotherRoot\WF-SERVER-01' }
++            'SimilarPrefix' { $f.Context.State.Observed.VmPath = Join-Path ($container + '-other') $f.Config.Name }
++            'WrongVHD' { $f.Context.State.Observed.DiskPath = Join-Path $f.Config.InfrastructureRoot 'wrong.vhdx' }
++        }
++        $r = Invoke-WFSimulation $f Apply
++        Assert-WFCondition ($r.Status -eq 'Drift' -and $f.Context.Writes.Count -eq 0) 'Incorrect storage path accepted'
++    }
++}
++foreach ($reparseCase in @('ConfigurationPath', 'VhdPath')) {
++    Invoke-WFTestCase ('B.1 reparse point blocks: ' + $reparseCase) {
++        # All test filesystem objects are isolated under TEMP, never in VM storage.
++        $f = New-WFTestFixture
++        $isolated = Join-Path ([IO.Path]::GetTempPath()) ('wf-path-test-' + [guid]::NewGuid().ToString('N'))
++        $container = Join-Path $isolated $f.Config.Name
++        $destination = Join-Path $isolated 'junction-destination'
++        New-Item -ItemType Directory -Path $container -Force | Out-Null
++        New-Item -ItemType Directory -Path $destination | Out-Null
++        $junction = if ($reparseCase -eq 'ConfigurationPath') { Join-Path $container $f.Config.Name } else { Join-Path $container ($f.Config.Name + '.vhdx') }
++        New-Item -ItemType Junction -Path $junction -Target $destination | Out-Null
++        $f.Config.InfrastructureRoot = $isolated
++        $checks = & (Get-Module WF.HyperV) { param($c) Get-WFPathSafetyChecks $c } $f.Config
++        $f.Context.State.Checks = @($checks)
++        $r = Invoke-WFSimulation $f Apply
++        Assert-WFCondition (@($checks | Where-Object { $_.Property -eq ($reparseCase + 'Safe') -and $_.Status -eq 'BLOCKED' }).Count -eq 1) 'Actual reparse point not detected'
++        Assert-WFCondition ($r.Status -eq 'Blocked' -and $f.Context.Writes.Count -eq 0) 'Unsafe path invoked writer'
++    }
++}
++Invoke-WFTestCase 'B.1 existing conformant Apply simulation performs no writes' {
++    $f = New-WFTestFixture; $f.Context.State.VmExists = $true; $f.Context.State.Observed = $f.Context.Expected.Clone()
++    $r = Invoke-WFSimulation $f Apply
++    Assert-WFCondition ($r.Status -eq 'Conformant' -and $f.Context.Writes.Count -eq 0) 'Existing VM changed'
++}
++Invoke-WFTestCase 'B.1 new VM simulation verifies provider nested path' {
++    $f = New-WFTestFixture; $r = Invoke-WFSimulation $f Apply
++    Assert-WFCondition ($r.Status -eq 'AppliedAndVerified' -and $r.Verification.Count -eq 21) 'Simulated nested provider failed'
++}
++Invoke-WFTestCase 'B.1 residual container without VM remains blocked' {
++    $f = New-WFTestFixture; $f.Context.State.TargetExists = $true
++    $r = Invoke-WFSimulation $f Apply
++    Assert-WFCondition ($r.Status -eq 'Blocked' -and $f.Context.Writes.Count -eq 0) 'Residual container adopted'
++}
++Invoke-WFTestCase 'B.1 WhatIf invokes no write operations' {
++    $f = New-WFTestFixture; $r = Invoke-WFSimulation $f Apply $true
++    Assert-WFCondition ($r.Status -eq 'NotApplied' -and $r.ExecutedOperations.Count -eq 0 -and $r.CreatedResources.Count -eq 0 -and $f.Context.Writes.Count -eq 0) 'WhatIf performed writes'
++}
++

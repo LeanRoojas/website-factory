@@ -1,0 +1,10 @@
+Scope: exactly the three authorized files; baseline/local/remote unchanged; staging empty.
+Preserved tracked baseline files outside scope=76
+Historical B files unchanged=24; historical ZIP hash unchanged.
+Original tests=86 PASS; added tests=12 PASS; total=98 PASS; native harness exit=0; OutputPath new.
+Real Verify Conformant, 21/21 PASS; native independent 21/21 PASS; identity/hardware/switch inventory before/after equal.
+No real Apply, Hyper-V mutating cmdlets, VM move/start/delete/recreate, staging/commit/push or global policy changes.
+Diff has unified=0; all changes are included; source files provided in full. Manifests exclude only their own hash to avoid circularity.
+Invoke-WFWriteOperation: byte-identical AST body; PASS
+Invoke-WFProvisioning: byte-identical AST body; PASS
+Compare-WFState: byte-identical AST body; PASS

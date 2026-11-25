@@ -1,0 +1,9 @@
+RESULTADO FINAL B: BLOQUEADO; ninguna correccion aplicada.
+Apply real invocado una sola vez; comando PowerShell finalizo con exit=1 por WF.VerificationFailed.
+No se invoco Verify separado ni Apply de idempotencia; no hubo rollback o modificacion manual.
+Final VM ID=b5e212ab-c1a1-4a1a-8e16-e47e627fd619; State=Off; exactamente una VM objetivo.
+Baseline A local y remoto=1d11a01efe913b5903ad15f8d4704fa240147a0d
+Todos los archivos publicados preservados byte a byte: 79
+git diff --name-only: exit=0 vacio; git diff --cached --quiet: exit=0; B no staged/committed/pushed.
+El working tree contiene solo evidencias nuevas no rastreadas de B. El padre WF-INFRA-002 no cerrado; WF-INFRA-003 no iniciado.
+Archivos SHA256SUMS cubre todas las evidencias excepto a si mismo. ZIP se valida reabriendo y calculando SHA256 de cada entrada descomprimida. Hash final ZIP informado externamente.

@@ -1,0 +1,236 @@
+{
+    "Mode":  "Verify",
+    "Status":  "Drift",
+    "Configuration":  {
+                          "AutomaticStartAction":  "Nothing",
+                          "SchemaVersion":  1,
+                          "Name":  "WF-SERVER-01",
+                          "ProcessorCount":  4,
+                          "IsoExpectedSha256":  "",
+                          "Generation":  2,
+                          "AutomaticCheckpointsEnabled":  false,
+                          "VhdSizeBytes":  85899345920,
+                          "DynamicMemoryEnabled":  false,
+                          "MemoryStartupBytes":  8589934592,
+                          "SwitchName":  "Default Switch",
+                          "VhdType":  "Dynamic",
+                          "IsoPath":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                          "SecureBootEnabled":  true,
+                          "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
+                          "InfrastructureRoot":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines"
+                      },
+    "Preflight":  [
+                      {
+                          "Property":  "InventoryComplete",
+                          "Expected":  true,
+                          "Observed":  true,
+                          "Status":  "PASS",
+                          "Description":  ""
+                      }
+                  ],
+    "Verification":  [
+                         {
+                             "Property":  "Name",
+                             "Expected":  "WF-SERVER-01",
+                             "Observed":  "WF-SERVER-01",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "Generation",
+                             "Expected":  2,
+                             "Observed":  2,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "State",
+                             "Expected":  "Off",
+                             "Observed":  "Off",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "VmPath",
+                             "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01",
+                             "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                             "Status":  "BLOCKED",
+                             "Description":  "Configuration drift; no automatic reconciliation."
+                         },
+                         {
+                             "Property":  "ProcessorCount",
+                             "Expected":  4,
+                             "Observed":  4,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DynamicMemoryEnabled",
+                             "Expected":  false,
+                             "Observed":  false,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "MemoryStartupBytes",
+                             "Expected":  8589934592,
+                             "Observed":  8589934592,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DiskCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DiskPath",
+                             "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                             "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DiskType",
+                             "Expected":  "Dynamic",
+                             "Observed":  "Dynamic",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DiskFormat",
+                             "Expected":  "VHDX",
+                             "Observed":  "VHDX",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DiskSizeBytes",
+                             "Expected":  85899345920,
+                             "Observed":  85899345920,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "NetworkAdapterCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "SwitchName",
+                             "Expected":  "Default Switch",
+                             "Observed":  "Default Switch",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "SecureBootEnabled",
+                             "Expected":  true,
+                             "Observed":  true,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "SecureBootTemplate",
+                             "Expected":  "MicrosoftUEFICertificateAuthority",
+                             "Observed":  "MicrosoftUEFICertificateAuthority",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "DvdCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "IsoPath",
+                             "Expected":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                             "Observed":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "BootOrder",
+                             "Expected":  [
+                                              "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                              "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                          ],
+                             "Observed":  [
+                                              "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                              "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                          ],
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "AutomaticCheckpointsEnabled",
+                             "Expected":  false,
+                             "Observed":  false,
+                             "Status":  "PASS",
+                             "Description":  ""
+                         },
+                         {
+                             "Property":  "AutomaticStartAction",
+                             "Expected":  "Nothing",
+                             "Observed":  "Nothing",
+                             "Status":  "PASS",
+                             "Description":  ""
+                         }
+                     ],
+    "PlannedOperations":  [
+
+                          ],
+    "ExecutedOperations":  [
+
+                           ],
+    "CreatedResources":  [
+
+                         ],
+    "FailedOperation":  null,
+    "Error":  null,
+    "Host":  {
+                 "Checks":  [
+
+                            ],
+                 "FreeDiskBytes":  1073741824,
+                 "InventoryComplete":  true,
+                 "VmExists":  true,
+                 "FreeMemoryBytes":  1073741824,
+                 "CpuCount":  16,
+                 "TargetExists":  true,
+                 "TotalMemoryBytes":  34359738368,
+                 "VhdExists":  true,
+                 "Observed":  {
+                                  "VmPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                                  "AutomaticStartAction":  "Nothing",
+                                  "NetworkAdapterCount":  1,
+                                  "Name":  "WF-SERVER-01",
+                                  "BootOrder":  [
+                                                    "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                                    "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                                ],
+                                  "Generation":  2,
+                                  "DvdCount":  1,
+                                  "AutomaticCheckpointsEnabled":  false,
+                                  "DiskSizeBytes":  85899345920,
+                                  "DynamicMemoryEnabled":  false,
+                                  "DiskCount":  1,
+                                  "ProcessorCount":  4,
+                                  "State":  "Off",
+                                  "SecureBootEnabled":  true,
+                                  "DiskFormat":  "VHDX",
+                                  "SwitchName":  "Default Switch",
+                                  "IsoPath":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                  "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
+                                  "DiskType":  "Dynamic",
+                                  "MemoryStartupBytes":  8589934592,
+                                  "DiskPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                              }
+             }
+}

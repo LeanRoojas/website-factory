@@ -1,0 +1,5 @@
+Native powershell.exe -NoLogo -NoProfile -NonInteractive -File Test-ProvisionHyperV.ps1 -OutputPath audit-results/WF-INFRA-002.B.1/simulation-results.json
+Exit expected=0 actual=
+0
+Original=86/86 PASS; appended=12/12 PASS; total=98/98 PASS
+All original case names and order preserved; only observed fixture VmPath expectation adapted.

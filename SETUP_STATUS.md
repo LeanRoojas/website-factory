@@ -38,3 +38,9 @@ Estado: CERRADO E INTEGRADO por aprobación expresa del PO, efectivo tras verifi
 - Los resultados definitivos de pruebas, parser 5.1, metadatos de compatibilidad y chequeos de ausencia de mutaciones se registran en validation-report.md y acceptance-checklist.md. Apply real y firmware/dispositivos de una VM creada siguen NOT RUN.
 - A no realizó instalaciones ni cambios a Hyper-V, WSL2, Docker Desktop, bases o pilotos. B fue autorizada expresamente por el PO, limitada a creación apagada y solo después de verificar la integración/publicación de A; sus evidencias no se publican antes de auditoría. Registro favorable y observaciones F01/F02/F03: docs/audits/WF-INFRA-002.A-final-audit.md. Las referencias anteriores al padre PENDIENTE describen el estado histórico; no se inicia WF-INFRA-003.
 
+## WF-INFRA-002.B.1 — Integración de la remediación
+
+Estado: CERRADO E INTEGRADO tras verificar publicación del commit autorizado de remediación. A ya cerrada e integrada en 1d11a01efe913b5903ad15f8d4704fa240147a0d. La auditoría independiente de B.1 obtuvo 11/11 criterios conformes, 98/98 simulaciones, Verify 21/21 e inventarios idénticos; B-F01 resuelto preservando VM ID y DiskIdentifier originales. Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md.
+
+El Apply original de B sigue registrado como VerificationFailed después de sus diez operaciones; no se sustituye ese resultado. La VM existente está Off; no se autoriza crear otra ni mover/recrear/iniciar la actual. Padre WF-INFRA-002 EN CURSO y sin cierre en esta fase. Idempotencia real pendiente de integración y publicación verificadas de B.1; su resultado y baseline se registrarán en audit-results/WF-INFRA-002-closeout/. Autenticidad oficial de la ISO pendiente. WF-INFRA-003 permanece pendiente y sin autorización de ejecución.
+
