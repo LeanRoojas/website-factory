@@ -1,0 +1,5 @@
+Command: powershell.exe -NoLogo -NoProfile -NonInteractive -File external/invoke-idempotency-once.ps1
+Actual native exit code: 0; expected: 0.
+Single authorized Apply: provision-hyperv-vm.ps1 -Mode Apply -Confirm:$true
+Conformant; planned=0; executed=0; created=0; FailedOperation=null; Error=null.
+No confirmation requested. NonInteractive would reject an unexpected creation request. No persistent policy/config changes.

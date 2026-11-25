@@ -1,0 +1,2 @@
+READONLY SNAPSHOT PASS: native=21/21, ConfigurationLocation=PASS; ID=b5e212ab-c1a1-4a1a-8e16-e47e627fd619; disk=C8D34136-C112-45BC-AA9F-A43A9F1B786D; Off; file=C:\Dev\WebsiteFactory\website-factory\audit-results\WF-INFRA-002-closeout\identity-immediate-before.json
+IDEMPOTENCY PASS: Conformant; planned=0 executed=0 created=0; FailedOperation=null Error=null; no confirmation requested.

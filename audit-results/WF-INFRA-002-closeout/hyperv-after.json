@@ -1,0 +1,286 @@
+{
+    "Timestamp":  "2026-11-25T03:15:21.0999674-03:00",
+    "PowerShell":  "5.1.19041.6456",
+    "Administrator":  true,
+    "NativeChecks":  [
+                         {
+                             "Property":  "Name",
+                             "Expected":  "WF-SERVER-01",
+                             "Observed":  "WF-SERVER-01",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "Generation",
+                             "Expected":  2,
+                             "Observed":  2,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "State",
+                             "Expected":  "Off",
+                             "Observed":  "Off",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "VmPath",
+                             "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                             "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "ProcessorCount",
+                             "Expected":  4,
+                             "Observed":  4,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DynamicMemoryEnabled",
+                             "Expected":  false,
+                             "Observed":  false,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "MemoryStartupBytes",
+                             "Expected":  8589934592,
+                             "Observed":  8589934592,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DiskCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DiskPath",
+                             "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                             "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DiskType",
+                             "Expected":  "Dynamic",
+                             "Observed":  "Dynamic",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DiskFormat",
+                             "Expected":  "VHDX",
+                             "Observed":  "VHDX",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DiskSizeBytes",
+                             "Expected":  85899345920,
+                             "Observed":  85899345920,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "NetworkAdapterCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "SwitchName",
+                             "Expected":  "Default Switch",
+                             "Observed":  "Default Switch",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "SecureBootEnabled",
+                             "Expected":  true,
+                             "Observed":  true,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "SecureBootTemplate",
+                             "Expected":  "MicrosoftUEFICertificateAuthority",
+                             "Observed":  "MicrosoftUEFICertificateAuthority",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "DvdCount",
+                             "Expected":  1,
+                             "Observed":  1,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "IsoPath",
+                             "Expected":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                             "Observed":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "BootOrder",
+                             "Expected":  [
+                                              "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                              "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                          ],
+                             "Observed":  [
+                                              "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                              "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                          ],
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "AutomaticCheckpointsEnabled",
+                             "Expected":  false,
+                             "Observed":  false,
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Property":  "AutomaticStartAction",
+                             "Expected":  "Nothing",
+                             "Observed":  "Nothing",
+                             "Status":  "PASS"
+                         }
+                     ],
+    "ConfigurationLocationCheck":  "PASS",
+    "Snapshot":  {
+                     "Identity":  {
+                                      "VMId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                                      "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D"
+                                  },
+                     "VM":  {
+                                "Name":  "WF-SERVER-01",
+                                "Id":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                                "State":  3,
+                                "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                                "ConfigurationLocation":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                                "Generation":  2,
+                                "AutomaticCheckpointsEnabled":  false,
+                                "AutomaticStartAction":  2
+                            },
+                     "CPU":  {
+                                 "Count":  4,
+                                 "Reserve":  0,
+                                 "Maximum":  100,
+                                 "RelativeWeight":  100,
+                                 "ExposeVirtualizationExtensions":  false,
+                                 "CompatibilityForMigrationEnabled":  false
+                             },
+                     "Memory":  {
+                                    "Startup":  8589934592,
+                                    "DynamicMemoryEnabled":  false,
+                                    "Minimum":  536870912,
+                                    "Maximum":  1099511627776,
+                                    "Buffer":  20,
+                                    "Priority":  50
+                                },
+                     "VHD":  {
+                                 "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                                 "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+                                 "VhdType":  3,
+                                 "VhdFormat":  3,
+                                 "Size":  85899345920,
+                                 "FileSize":  4194304,
+                                 "ParentPath":  "",
+                                 "BlockSize":  33554432,
+                                 "LogicalSectorSize":  512,
+                                 "PhysicalSectorSize":  4096
+                             },
+                     "Disks":  [
+                                   {
+                                       "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\0\\D",
+                                       "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                                       "ControllerType":  1,
+                                       "ControllerNumber":  0,
+                                       "ControllerLocation":  0
+                                   }
+                               ],
+                     "Network":  [
+                                     {
+                                         "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\29643001-1E3A-41AC-8AC2-D31438DC9E9D",
+                                         "Name":  "Adaptador de red",
+                                         "SwitchName":  "Default Switch",
+                                         "SwitchId":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                                         "MacAddress":  "000000000000",
+                                         "DynamicMacAddressEnabled":  true
+                                     }
+                                 ],
+                     "DVD":  [
+                                 {
+                                     "Id":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\1\\D",
+                                     "Path":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso",
+                                     "ControllerNumber":  0,
+                                     "ControllerLocation":  1
+                                 }
+                             ],
+                     "Firmware":  {
+                                      "SecureBoot":  0,
+                                      "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
+                                      "SecureBootTemplateId":  "272e7447-90a4-4563-a4b9-8e4ab00526ce",
+                                      "PreferredNetworkBootProtocol":  0
+                                  },
+                     "BootOrder":  [
+                                       {
+                                           "BootType":  "Drive",
+                                           "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,1)",
+                                           "Description":  "EFI SCSI Device",
+                                           "DeviceId":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\1\\D",
+                                           "DevicePath":  "C:\\Dev\\ISO\\ubuntu-24.04.5-live-server-amd64.iso"
+                                       },
+                                       {
+                                           "BootType":  "Drive",
+                                           "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,0)",
+                                           "Description":  "EFI SCSI Device",
+                                           "DeviceId":  "Microsoft:B5E212AB-C1A1-4A1A-8E16-E47E627FD619\\798A53A1-1603-4D5F-9FC2-1755466F7471\\0\\0\\D",
+                                           "DevicePath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                                       }
+                                   ],
+                     "AllVMs":  [
+                                    {
+                                        "Name":  "WF-SERVER-01",
+                                        "Id":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                                        "State":  3,
+                                        "Path":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01"
+                                    }
+                                ],
+                     "Switches":  [
+                                      {
+                                          "Name":  "WSL",
+                                          "Id":  "baf3428f-0467-45b2-9bcd-b9bcd8e2bf6d",
+                                          "SwitchType":  1
+                                      },
+                                      {
+                                          "Name":  "Default Switch",
+                                          "Id":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                                          "SwitchType":  1
+                                      }
+                                  ]
+                 },
+    "ExistingResources":  {
+                              "Services":  [
+                                               {
+                                                   "Name":  "com.docker.service",
+                                                   "Status":  1
+                                               },
+                                               {
+                                                   "Name":  "LxssManager",
+                                                   "Status":  1
+                                               },
+                                               {
+                                                   "Name":  "vmms",
+                                                   "Status":  4
+                                               }
+                                           ],
+                              "DockerAvailable":  true,
+                              "WslAvailable":  true,
+                              "DockerExit":  0,
+                              "DockerContainers":  [
+                                                       "5648ad696372a587f844a9173cf441fd8eccaa6187782233956a9b981dfdf8e7|ecommerce-monolitico-db-1|postgres:18.6|running",
+                                                       "d0aaaac41f2324edd9be91db2f49ef9f3d228541c5081968e4b76ef57d7751f6|karmica-dev01-db-1|postgres:18.6|running"
+                                                   ],
+                              "WslExit":  0,
+                              "WslDistributions":  [
+                                                       "  NAME              STATE           VERSION",
+                                                       "",
+                                                       "* Ubuntu            Running         2",
+                                                       "",
+                                                       "  docker-desktop    Running         2",
+                                                       "",
+                                                       ""
+                                                   ]
+                          }
+}

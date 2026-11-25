@@ -1,0 +1,7 @@
+{
+    "Changed":  true,
+    "Before":  "2026-11-25T03:11:54.0265224-03:00",
+    "Property":  "Timestamp",
+    "Explanation":  "Expected observation timestamps differ; all recorded VM/VHDX/hardware/devices/firmware/routes/switch/resource fields unchanged.",
+    "After":  "2026-11-25T03:15:21.0999674-03:00"
+}

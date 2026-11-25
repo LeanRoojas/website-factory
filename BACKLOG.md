@@ -38,28 +38,29 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Objetivo: Definir VM reproducible.
 - Alcance: Script revisable para parámetros objetivo; ejecución solo autorizada.
 - Dependencias: WF-CORE-001, WF-INFRA-001.
-- Estado: EN CURSO, no cerrado. A integrada y publicada; B creó la VM apagada y terminó históricamente en VerificationFailed por VmPath. Corrección B.1 auditada y autorizada para integración; idempotencia real y cierre pendientes de verificaciones consecutivas. No se autoriza crear otra VM ni iniciar la existente.
+- Estado: CERRADO Y PUBLICADO, efectivo tras verificar la publicación del commit de cierre; PENDIENTE DE VERIFICACIÓN EXTERNA DEL CIERRE. A cerrada e integrada; B.1 cerrada e integrada en d6e1144ee41a9998045e3966cd65f1e76e29a5b0; B completado y verificado localmente, con idempotencia real Conformant y cero operaciones/recursos. El Apply original de B conserva VerificationFailed por VmPath después de diez operaciones; no se reclasifica. Evidencia consolidada: audit-results/WF-INFRA-002-closeout/. No se autoriza crear otra VM ni iniciar la existente.
 - Criterios de aceptación: Script idempotente, validación previa de recursos, VM conforme a arquitectura y evidencia sin afectar WSL/Docker.
 
 ### WF-INFRA-002.A — Hyper-V Provisioning Script
 - Objetivo: Implementar configuración declarativa, aprovisionador PowerShell 5.1 y harness nativo verificable sin crear infraestructura.
 - Alcance: Plan predeterminado, Apply explícito protegido por ShouldProcess/WhatIf, Verify de propiedades efectivas, política preventiva, idempotencia y detección de conflictos; runbook y evidencias.
 - Dependencias y baseline: WF-CORE-002 CERRADO Y PUBLICADO; f51053575b6aa8d795bf0b10c0a60cc41fa21dbc en main y origin/main.
-- Estado: CERRADO E INTEGRADO por aprobación expresa del PO; registro efectivo al verificar commit y publicación de A. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes y 30/30 archivos reconstruidos, 86/86 simulaciones PASS, sin hallazgos bloqueantes. Apply real continúa NOT RUN en A; observaciones F01/F02/F03 en docs/audits/WF-INFRA-002.A-final-audit.md.
+- Estado: CERRADO E INTEGRADO, publicado y verificado en 1d11a01efe913b5903ad15f8d4704fa240147a0d por aprobación expresa del PO. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes y 30/30 archivos reconstruidos, 86/86 simulaciones PASS, sin hallazgos bloqueantes. Apply real permanece NOT RUN históricamente en A; la creación pertenece a B. Observaciones F01/F02/F03 en docs/audits/WF-INFRA-002.A-final-audit.md.
 - Criterios de aceptación: AC-01..AC-14 del ticket: código/configuración completos, sintaxis 5.1, arquitectura, Plan/Verify sin cambios, Apply protegido, idempotencia simulada, conflictos, preflight real o límites justificados, runbook, Hyper-V/WSL/Docker intactos, sin whitespace nuevo y evidencias auditables.
 - Evidencias: audit-results/WF-INFRA-002.A/ y paquete focalizado externo WF-INFRA-002.A-audit.zip. No se aplica la excepción histórica de whitespace.
 - Exclusiones y parada: Sin Apply real, VM/VHDX/switch nuevos, arranque, instalaciones, modificaciones a proyectos externos o Git/remoto. Ante divergencia de baseline o necesidad de ampliar alcance: STOP. No se ejecuta rollback destructivo.
-- Estado de WF-INFRA-002.B: intento original VerificationFailed, diez operaciones completadas; evidencia histórica preservada en audit-results/WF-INFRA-002.B/. La autorización actual permite integrar B.1 y solo después demostrar idempotencia sobre la VM identificada y conforme. Padre sin cerrar; WF-INFRA-003 pendiente y sin autorización.
+- Estado de WF-INFRA-002.B: COMPLETADO Y VERIFICADO LOCALMENTE tras integrar B.1 y demostrar idempotencia real autorizada. Verify previo/final Conformant 21/21; Plan, WhatIf y Apply sobre el recurso existente Conformant, sin operaciones ni recursos nuevos; inventarios idénticos, VM Off y Docker/WSL preservados. Intento original VerificationFailed, diez operaciones completadas; evidencia histórica sin cambios en audit-results/WF-INFRA-002.B/. Cierre consolidado condicionado a publicación verificada y posterior revisión externa; WF-INFRA-003 pendiente y sin autorización.
 
 ### WF-INFRA-002.B.1 — Remediación del modelo de rutas
-- Estado: CERRADO E INTEGRADO por aprobación expresa del PO; efectivo al verificar commit y push de B.1. Auditoría independiente favorable: 11/11 criterios, 20/20 hashes, tres archivos reconstruidos contra blobs de GitHub, 86/86 regresiones y 12/12 adicionales, Verify real 21/21 PASS e inventarios idénticos. Hallazgo B-F01 resuelto sin alterar la VM ni el resultado histórico del Apply original.
-- Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md. Idempotencia real todavía pendiente en esta fase; autenticidad oficial de la ISO pendiente. No se modifican dependencias ni criterios de otros trabajos.
+- Estado: CERRADO E INTEGRADO, publicado y verificado en d6e1144ee41a9998045e3966cd65f1e76e29a5b0 por aprobación expresa del PO. Auditoría independiente favorable: 11/11 criterios, 20/20 hashes, tres archivos reconstruidos contra blobs de GitHub, 86/86 regresiones y 12/12 adicionales, Verify real 21/21 PASS e inventarios idénticos. Hallazgo B-F01 resuelto sin alterar la VM ni el resultado histórico del Apply original.
+- Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md. Idempotencia real posterior demostrada y registrada en audit-results/WF-INFRA-002-closeout/. Autenticidad oficial de la ISO pendiente. No se modifican dependencias ni criterios de otros trabajos.
 
 ## WF-INFRA-003 — Ubuntu Server y SSH
 - Objetivo: Administrar servidor privado.
 - Alcance: Instalar Ubuntu, usuario de gestión y SSH por clave.
 - Dependencias: WF-INFRA-002.
 - Estado: PENDIENTE.
+- Precondición pendiente: comprobar autenticidad de la ISO contra una fuente oficial confiable antes de instalar el invitado. El hash local validado en WF-INFRA-002 no sustituye esa comprobación. Este ticket no tiene autorización de ejecución.
 - Criterios de aceptación: Versión e ISO verificadas, SSH desde host probado, credenciales fuera de Git y acceso privado documentado.
 
 ## WF-INFRA-004 — Docker Engine y Coolify

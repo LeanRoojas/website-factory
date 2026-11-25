@@ -1,0 +1,26 @@
+New closeout evidence authorized for final commit; hashes exclude SHA256SUMS self-reference.
+Final commit also changes only BACKLOG.md, ROADMAP.md and SETUP_STATUS.md. Final commit hash/publication checks provided externally to avoid self-reference.
+audit-results/WF-INFRA-002-closeout/acceptance-checklist.md
+audit-results/WF-INFRA-002-closeout/commands-results.md
+audit-results/WF-INFRA-002-closeout/existing-resources-comparison.json
+audit-results/WF-INFRA-002-closeout/files-manifest.txt
+audit-results/WF-INFRA-002-closeout/hyperv-after.json
+audit-results/WF-INFRA-002-closeout/hyperv-after-whatif.json
+audit-results/WF-INFRA-002-closeout/hyperv-before.json
+audit-results/WF-INFRA-002-closeout/idempotency-attempted.txt
+audit-results/WF-INFRA-002-closeout/idempotency-console.txt
+audit-results/WF-INFRA-002-closeout/idempotency-exit-code.txt
+audit-results/WF-INFRA-002-closeout/idempotency-output.json
+audit-results/WF-INFRA-002-closeout/identity-comparison.json
+audit-results/WF-INFRA-002-closeout/identity-immediate-before.json
+audit-results/WF-INFRA-002-closeout/implementation-report.md
+audit-results/WF-INFRA-002-closeout/integration-remediation-report.md
+audit-results/WF-INFRA-002-closeout/metadata-differences.json
+audit-results/WF-INFRA-002-closeout/plan-existing.json
+audit-results/WF-INFRA-002-closeout/preapply-validation.txt
+audit-results/WF-INFRA-002-closeout/preflight-report.md
+audit-results/WF-INFRA-002-closeout/SHA256SUMS.txt
+audit-results/WF-INFRA-002-closeout/verify-after.json
+audit-results/WF-INFRA-002-closeout/verify-before.json
+audit-results/WF-INFRA-002-closeout/verify-immediate-before.json
+audit-results/WF-INFRA-002-closeout/whatif-existing.json

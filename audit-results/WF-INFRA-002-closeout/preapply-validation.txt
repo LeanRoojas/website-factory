@@ -1,0 +1,5 @@
+Verify before: Conformant, 21/21 PASS, zero executed/created.
+Plan existing: Conformant, zero planned/executed/created.
+Apply -WhatIf existing: Conformant (early return), zero planned/executed/created.
+All wrapping PowerShell commands exit=0; no native infrastructure mutation.
+Native VM/disks/hardware/devices/firmware/switch and Docker/WSL/service snapshots identical after Plan/WhatIf.

@@ -1,0 +1,37 @@
+[
+    {
+        "Property":  "Services",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "DockerAvailable",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "WslAvailable",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "DockerExit",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "DockerContainers",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "WslExit",
+        "Status":  "PASS",
+        "Equal":  true
+    },
+    {
+        "Property":  "WslDistributions",
+        "Status":  "PASS",
+        "Equal":  true
+    }
+]

@@ -30,7 +30,7 @@ Estado: CERRADO Y PUBLICADO por autorización expresa del PO; el cierre se hace 
 
 ## WF-INFRA-002.A — Código de aprovisionamiento
 
-Estado: CERRADO E INTEGRADO por aprobación expresa del PO, efectivo tras verificar commit y push de A. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes, 30/30 archivos reconstruidos y 86/86 simulaciones PASS, sin hallazgos bloqueantes. Padre WF-INFRA-002 EN CURSO, no cerrado. Baseline de origen f51053575b6aa8d795bf0b10c0a60cc41fa21dbc; main y origin/main. El nuevo SHA integrado se registrará en las evidencias de B como su baseline.
+Estado: CERRADO E INTEGRADO, publicado y verificado en 1d11a01efe913b5903ad15f8d4704fa240147a0d. Auditoría independiente: 14/14 criterios conformes, 39/39 hashes, 30/30 archivos reconstruidos y 86/86 simulaciones PASS, sin hallazgos bloqueantes. Baseline de origen f51053575b6aa8d795bf0b10c0a60cc41fa21dbc; main y origin/main. La situación actual del padre y B se registra en la sección de cierre consolidado siguiente; las comprobaciones de A se preservan como historia.
 
 - Configuración .psd1, interfaz PowerShell y módulo de núcleo separados, harness nativo y runbook implementados. Plan es predeterminado; Apply exige modo explícito y ShouldProcess; Verify solo consulta. Las escrituras se prueban con proveedores simulados, sin ocultar cmdlets.
 - El ejecutor inicialmente carecía de permisos administrativos. Después de abrir el PO una sesión administradora se confirmó Administrator=True. Inventario real inicial: cero VM; destino y VHDX inexistentes. El Plan real, WhatIf y Verify se ejecutaron exclusivamente en lectura; sus resultados y los inventarios comparados se conservan en audit-results/WF-INFRA-002.A/.
@@ -40,7 +40,17 @@ Estado: CERRADO E INTEGRADO por aprobación expresa del PO, efectivo tras verifi
 
 ## WF-INFRA-002.B.1 — Integración de la remediación
 
-Estado: CERRADO E INTEGRADO tras verificar publicación del commit autorizado de remediación. A ya cerrada e integrada en 1d11a01efe913b5903ad15f8d4704fa240147a0d. La auditoría independiente de B.1 obtuvo 11/11 criterios conformes, 98/98 simulaciones, Verify 21/21 e inventarios idénticos; B-F01 resuelto preservando VM ID y DiskIdentifier originales. Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md.
+Estado: CERRADO E INTEGRADO, publicado y verificado en d6e1144ee41a9998045e3966cd65f1e76e29a5b0. A cerrada e integrada en 1d11a01efe913b5903ad15f8d4704fa240147a0d. La auditoría independiente de B.1 obtuvo 11/11 criterios conformes, 98/98 simulaciones, Verify 21/21 e inventarios idénticos; B-F01 resuelto preservando VM ID y DiskIdentifier originales. Registro: docs/audits/WF-INFRA-002.B.1-final-audit.md.
 
-El Apply original de B sigue registrado como VerificationFailed después de sus diez operaciones; no se sustituye ese resultado. La VM existente está Off; no se autoriza crear otra ni mover/recrear/iniciar la actual. Padre WF-INFRA-002 EN CURSO y sin cierre en esta fase. Idempotencia real pendiente de integración y publicación verificadas de B.1; su resultado y baseline se registrarán en audit-results/WF-INFRA-002-closeout/. Autenticidad oficial de la ISO pendiente. WF-INFRA-003 permanece pendiente y sin autorización de ejecución.
+El Apply original de B sigue registrado como VerificationFailed después de sus diez operaciones; no se sustituye ese resultado. La VM existente está Off; no se autoriza crear otra ni mover/recrear/iniciar la actual. Después de verificar la integración y publicación de B.1 se demostró idempotencia real sin operaciones ni recursos nuevos; evidencia en audit-results/WF-INFRA-002-closeout/. Autenticidad oficial de la ISO pendiente. WF-INFRA-003 permanece pendiente y sin autorización de ejecución.
+
+## WF-INFRA-002 — Cierre consolidado
+
+Estado: CERRADO Y PUBLICADO, efectivo solo tras verificar el commit y push de este cierre; PENDIENTE DE VERIFICACIÓN EXTERNA DEL CIERRE. WF-INFRA-002.B está completado y verificado localmente: Verify antes/después Conformant 21/21, Plan y WhatIf existentes Conformant, Apply idempotente Conformant con cero operaciones planificadas/ejecutadas y cero recursos creados. FailedOperation y Error nulos. La invocación usó confirmación obligatoria en un proceso no interactivo para rechazar cualquier intención de creación; no se solicitó confirmación.
+
+VM ID b5e212ab-c1a1-4a1a-8e16-e47e627fd619, DiskIdentifier C8D34136-C112-45BC-AA9F-A43A9F1B786D, Off. Generación 2, 4 vCPU, 8 GiB fijos, VHDX dinámico 80 GiB y Default Switch. Path/ConfigurationLocation: C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01\WF-SERVER-01. VHDX: C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01\WF-SERVER-01.vhdx. Identidad, hardware, dispositivos, firmware, rutas y switches idénticos antes/después, igual que Docker/WSL/servicios. Solo cambiaron las horas de observación registradas.
+
+Las evidencias de A, del Apply inicial fallido de B y de B.1 permanecen intactas. No se modificó código ni perfil, ni se arrancó el invitado. Las nuevas evidencias y los doce criterios consolidados se conservan en audit-results/WF-INFRA-002-closeout/; el SHA del commit final y la confirmación de publicación se entregan fuera del repositorio para evitar autorreferencia, en WF-INFRA-002-final-closeout.zip.
+
+WF-INFRA-003 PENDIENTE y sin autorización de ejecución. La autenticidad oficial de la ISO debe comprobarse contra una fuente confiable antes de instalar Ubuntu; la coincidencia del SHA256 local solo acredita identidad respecto a las pruebas previas. No se instalaron Ubuntu, SSH, Docker Engine ni Coolify; no se modificaron proyectos externos ni configuraciones globales.
 

@@ -1,0 +1,2 @@
+2026-11-25T03:14:31.1790250-03:00
+Only authorized existing-resource invocation; -Confirm in NonInteractive host refuses unexpected creation.
