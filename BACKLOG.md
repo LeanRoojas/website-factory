@@ -10,11 +10,11 @@ WF-INFRA-001 y sus subtickets históricos WF-INFRA-001.1 (inventario) y WF-INFRA
 - Objetivo: Crear base central auditable.
 - Alcance: Documentos, registro, ADR y evidencias; sin infraestructura.
 - Dependencias: Ninguna.
-- Estado: APROBADO por el Product Owner mediante el prompt WF-CORE-001 — APPROVED INTEGRATION & CLOSEOUT; integración local autorizada, cierre pendiente de verificación. Auditoría independiente: 14/14 criterios conformes y 18/18 regresiones PASS; registro en docs/audits/WF-CORE-001-final-audit.md.
+- Estado: CERRADO E INTEGRADO. Aprobación expresa del Product Owner e integración local verificada en main: f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1 (41 archivos autorizados, blobs verificados). Auditoría independiente: 14/14 criterios conformes y 18/18 regresiones PASS. Excepción histórica WF-CORE-001-WE-001 aplicada exclusivamente al primer commit, sin diagnósticos nuevos; registro en docs/audits/WF-CORE-001-final-audit.md. Este cierre se versiona mediante el segundo commit documental autorizado, cuyo delta debe superar el chequeo sin excepción.
 - Criterios de aceptación: Árbol completo, prospecto idéntico, JSON válido, Git local y evidencia verificable.
 - Criterios adicionales: metodología incorporada literalmente en docs/WORKFLOW.md; consistencia entre WORKFLOW y AGENTS; estados alineados con la metodología; flujo de implementación, auditoría independiente, aprobación humana e integración autorizada establecido.
 
-Subticket histórico WF-CORE-001.1 — Audit Remediation: APROBADO; integración y cierre junto con WF-CORE-001 pendientes de verificación. Alcance limitado a F01: exclusión de todo contenido en infrastructure/backups/ salvo .gitkeep. Auditoría favorable, 18/18 pruebas independientes PASS y delta contra baseline verificado. Evidencias inmutables en audit-results/WF-CORE-001.1/. F01 resuelto. F02 y F03: observaciones no bloqueantes DIFERIDAS según auditoría comunicada por el PO; no se implementan en este cierre ni se inventa su detalle, no aportado.
+Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO junto con WF-CORE-001 en f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1, tras verificar árbol y blobs. Alcance limitado a F01: exclusión de todo contenido en infrastructure/backups/ salvo .gitkeep. Auditoría favorable, 18/18 pruebas independientes PASS y delta contra baseline verificado. Evidencias inmutables en audit-results/WF-CORE-001.1/. F01 resuelto. F02 y F03: observaciones no bloqueantes DIFERIDAS según auditoría comunicada por el PO; no se implementan en este cierre ni se inventa su detalle, no aportado.
 
 ## WF-INFRA-001 — Auditoría de hardware
 - Objetivo: Determinar recursos disponibles.
