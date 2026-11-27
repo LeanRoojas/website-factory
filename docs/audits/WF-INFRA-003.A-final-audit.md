@@ -24,3 +24,12 @@ Los caracteres dañados del runbook original se conservan en el primer commit co
 SHA256 original del runbook auditado: `EDCCA2C2A1B12580DD6E82E72F2FA47D8227BAE0DDB476D2050136CEF2F467B6`. El nuevo hash se registrará en el segundo commit documental, fuera del propio runbook para evitar autorreferencia.
 
 A verificó ISO autenticada, Verify Conformant 21/21, cero operaciones, VM Off e identidades preservadas. Las reservas de RAM/disco son capturas: repetir antes de B. Instalar, arrancar, reiniciar y retirar ISO no se ejecutaron en A. B requiere consola supervisada y credenciales introducidas directamente por el PO; SSH por clave y validación remota pertenecen a C. No ejecutar Apply para revertir cambios legítimos postinstalación.
+
+## Segundo commit documental: perfil B aprobado
+
+A integrada y publicada en 94c5fbe653f7b20f5b281421f2d0c847302a34ba; HEAD remoto coincidente, privacidad PRIVATE y working tree limpio comprobados antes de esta revisión. Se corrigieron caracteres dañados del runbook mediante UTF-8 sin BOM y se registró el perfil B aprobado (estándar, English, teclado por confirmar, GPT/EFI/ext4 sin LVM/LUKS, swapfile objetivo 2 GiB, DHCP, zona Tucumán, OpenSSH sin contraseña, claves reservadas a C).
+
+Hash original del runbook: EDCCA2C2A1B12580DD6E82E72F2FA47D8227BAE0DDB476D2050136CEF2F467B6.
+Hash nuevo del runbook UTF-8: AE9C3FF7194CCBD5C716DA711F01B028005866E658289F69637F20D61C1973BE.
+
+El manifiesto histórico no cambia: su referencia al runbook se interpreta en el primer commit/ZIP auditado. Ninguna evidencia histórica fue reescrita. Esta revisión documental no declara instalación ejecutada. El teclado se confirmará con el PO ante su pantalla; swap distinto exige decisión antes de modificar.
