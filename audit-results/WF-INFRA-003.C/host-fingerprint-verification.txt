@@ -1,0 +1,6 @@
+Host Ed25519 fingerprint: SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
+Independent source: PO Hyper-V console screenshot of ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub.
+Windows ssh.exe probe showed exact same fingerprint; StrictHostKeyChecking=yes rejected unknown host without authentication.
+PO explicitly confirmed exact match in chat. No automatic trust accepted.
+ssh-keyscan Windows 9.5 failed with unsupported sntrup761x25519-sha512@openssh.com; primary ssh.exe Curve25519 probe succeeded through host-key exchange. No software changes or weakened host checking.
+Completed: PO first connection accepted exactly the independently confirmed Ed25519 key; known_hosts enrollment succeeded. Agent verified strict-known-host subsequent sessions. RSA/ECDSA entries also present after authenticated sessions; only Ed25519 independently console-verified, final sessions explicitly report this expected Ed25519 fingerprint.

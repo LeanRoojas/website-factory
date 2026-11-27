@@ -1,0 +1,33 @@
+﻿{
+    "CapturedAt":  "2026-11-27T01:53:11.6769624Z",
+    "WindowsAccount":  "DESKTOP-28O206U\\Leandro",
+    "UserProfile":  "C:\\Users\\Leandro",
+    "SshExecutable":  "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+    "SshKeygenExecutable":  "C:\\Windows\\System32\\OpenSSH\\ssh-keygen.exe",
+    "SshAgent":  {
+                     "Status":  "Running",
+                     "StartType":  "Automatic"
+                 },
+    "SshDirectory":  "C:\\Users\\Leandro\\.ssh",
+    "SshDirectoryExists":  true,
+    "PrivateKeyTargetExists":  false,
+    "PublicKeyTargetExists":  false,
+    "ConfigExists":  true,
+    "KnownHostsExists":  true,
+    "SshDirectoryAttributes":  "Directory",
+    "ConfigSummary":  [
+                          "Host vps",
+                          "Host github.com"
+                      ],
+    "ExistingKeyFileNames":  [
+                                 "config",
+                                 "id_ed25519_github",
+                                 "id_ed25519_github.pub",
+                                 "id_ed25519_nominatim",
+                                 "id_ed25519_nominatim.pub",
+                                 "id_rsa",
+                                 "id_rsa.pub",
+                                 "known_hosts",
+                                 "known_hosts.old"
+                             ]
+}

@@ -158,3 +158,11 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 Esta sección actualiza estados históricos anteriores. B: CERRADO E INTEGRADO efectivo tras publicar/verificar el commit autorizado. Auditoría independiente favorable aprobada por PO: 12 PASS, 1 N/A por OpenSSH diferido a C, cero bloqueantes, 27 hashes y ocho capturas revisados. Registro: docs/audits/WF-INFRA-003.B-final-audit.md. Ubuntu 24.04.5 LTS instalado/operativo; identidad VM/VHDX, 4 vCPU/8 GiB/80 GiB y Secure Boot preservados. GPT/EFI/ext4 sin LVM/LUKS, swapfile 4 GiB aprobado; entrada UEFI Ubuntu primero aprobada, DVD vacío y arranque desde disco confirmado.
 
 WF-INFRA-003.C: AUTORIZADO solo después de verificar integración/publicación de B. OpenSSH seguro y clave Ed25519 dedicada con passphrase local del PO, sin habilitar autenticación remota insegura durante instalación. Las nuevas evidencias/runbook de C no se publicarán antes de auditoría. No se declara C implementado. D y Docker Engine/Coolify/Traefik permanecen sin autorización. Sin reiniciar VM, Apply ni cambios en proyectos externos.
+
+## WF-INFRA-003.C — Integración aprobada y D autorizado
+
+Estado de C: CERRADO E INTEGRADO efectivo al publicar y verificar el commit autorizado. Auditoría independiente favorable aprobada: 15/15 conformes, 42 hashes, 12 capturas y 41 archivos reconstruidos; sin bloqueantes. Registro: docs/audits/WF-INFRA-003.C-final-audit.md. F01 exige preservar los 43 archivos originales y cached check 0; F02 IP DHCP y F03 persistencia se validan en D; F04 sudo con intervención humana aceptado por diseño.
+
+D: AUTORIZADO solo después de verificar integración/publicación de C. Un único reinicio limpio del invitado, preflight, Boot ID distinto, reconexión con identidad estricta, regresiones de seguridad y dos muestras de recursos sin carga. No modificar claves/políticas/servicios, hardware/swap/redes ni reparar SSH automáticamente. PO interviene en sudo; no NOPASSWD.
+
+WF-INFRA-003 padre permanece EN CURSO, pendiente de auditoría independiente de D y cierre final. No declarar cerrado el padre ni iniciar WF-INFRA-004. Evidencias/runbook nuevos de D no se publicarán antes de auditoría.

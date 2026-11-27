@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-11-27T04:03:01.219Z",
+  "fileCount": 43,
+  "diffCoverageCount": 41,
+  "trackedDiffExit": 0,
+  "cachedDiffExit": 0,
+  "scope": "Only untracked C evidence and SSH runbook",
+  "encoding": "PASS",
+  "privateKeyMarkerAndForbiddenArtifactScan": "PASS",
+  "screenshotsReviewed": 12,
+  "historicalBHashesPreserved": 27,
+  "bZipPreserved": true,
+  "selfReferenceExclusions": [
+    "focused.diff from diff",
+    "SHA256SUMS.txt from diff and own hashes"
+  ],
+  "zipValidation": "Performed after creating ZIP; output/final delivery records results"
+}

@@ -1,0 +1,11 @@
+Fuente inicial: consola PO, sudo sshd -T; fuente contextual: sesión SSH PO después de sudo -v, sudo sshd -T -C user=wfadmin,addr=172.19.112.1,host=172.19.112.1. Capturas 10 y 12; siete directivas observadas, no stdout automatizado del comando sudo.
+
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+permitemptypasswords no
+allowusers wfadmin
+authenticationmethods publickey
+
+Include /etc/ssh/sshd_config.d/*.conf activo; snippets inicialmente vacíos y sin Match visible en inspección. Snippet nuevo específico, no reemplazo indiscriminado de sshd_config. sudo sshd -t exit0 observado antes de activar y en contexto remoto.

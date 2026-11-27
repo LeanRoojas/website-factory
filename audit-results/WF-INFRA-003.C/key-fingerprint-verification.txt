@@ -1,0 +1,7 @@
+Dedicated user key: Ed25519, 256 bits
+Public fingerprint: SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4
+Windows path: C:\Users\Leandro\.ssh\website-factory-lab-ed25519
+PO generated key locally and confirmed nonempty passphrase. Passphrase never supplied to agent.
+Windows private-key metadata/ACL inspected only: owner Leandro, access limited to Leandro, SYSTEM and Administrators; no private contents read.
+Guest authorized_keys existed empty (600; .ssh 700; wfadmin owner). Hyper-V clipboard transfer corrupted public-key text. PO explicitly authorized correcting only invalid content without preserving copies; nano re-entry and chmod 600 completed. Guest ssh-keygen fingerprint then matched exactly.
+Private key remained Windows only. No key copied to repository or Ubuntu.

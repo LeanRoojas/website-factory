@@ -1,0 +1,6 @@
+ssh-keygen -F verified current IP in existing user known_hosts; exit 0.
+ssh-keygen -lf - on public matching entries; exit 0
+256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg 172.19.114.219 (ED25519)
+3072 SHA256:9ZpWXhnquYA+RXrfPCOnWpY+gH+WiWSL7p1rwQPVAVY 172.19.114.219 (RSA)
+256 SHA256:cCtvjjlLzSnLHrFgNTVju1n0q4OOXqSCO8vtimbEiqw 172.19.114.219 (ECDSA)
+PO enrollment followed independent console fingerprint confirmation. Other entries not removed or rewritten.

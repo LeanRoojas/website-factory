@@ -1,0 +1,4 @@
+IP C: 172.19.114.219/20, gateway172.19.112.1 por DHCP, eth0 UP en Default Switch. IP histórica B172.19.116.116 no usada como identidad.
+DNS archive.ubuntu.com resuelto por consola; conectividad APT oficial exit0. TCP22 host Windows conecta después de activación segura. SSH_CONNECTION observado: cliente172.19.112.1 → servidor172.19.114.219:22.
+ssh.socket activo IPv4 0.0.0.0:22 e IPv6 [::]:22 dentro del invitado. UFW preexistente inactivo, no modificado. Sin port forwarding, nuevas redes o cambios firewall/routerWindows. No se efectuó auditoría de accesibilidad desde Internet ni escaneo externo; se acredita no introducción de exposición pública por las operaciones realizadas.
+IP DHCP no permanente; actualizar alias solo tras comprobar destino e identidad de host. Estado directo en ssh-readonly-server-state.txt y ssh-final-positive.txt.

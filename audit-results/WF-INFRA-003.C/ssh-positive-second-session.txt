@@ -1,0 +1,16 @@
+Independent SSH process, default alias with StrictHostKeyChecking=yes, BatchMode=yes, dedicated agent key.
+Exit: 0
+wf-server-01
+wfadmin
+ 00:52:57 up  2:29,  2 users,  load average: 0.00, 0.01, 0.00
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       464Mi       6.9Gi       3.9Mi       673Mi       7.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        78G  6.8G   67G  10% /
+openssh-server	1:9.6p1-3ubuntu13.20
+enabled
+active
+active
+
+STDERR:

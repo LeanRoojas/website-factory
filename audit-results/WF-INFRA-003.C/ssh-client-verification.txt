@@ -1,0 +1,6 @@
+Windows OpenSSH executable: C:\Windows\System32\OpenSSH\ssh.exe
+ssh -V exit: 0
+OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
+
+ssh-agent already Running/Automatic (read only, not modified).
+Existing config preserved; no wf-server-01 alias, wildcard, Include/Match/ProxyCommand/LocalCommand detected. Dedicated key targets absent; no private key read. Directory and config have no reparse points. Detailed ACL in ssh-client-config-preflight.json.

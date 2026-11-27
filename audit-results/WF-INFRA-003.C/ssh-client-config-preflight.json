@@ -1,0 +1,39 @@
+{
+  "SshDirectoryOwner": "DESKTOP-28O206U\\Leandro",
+  "SshDirectoryAcl": [
+    {
+      "IdentityReference": {
+        "Value": "NT AUTHORITY\\SYSTEM"
+      },
+      "FileSystemRights": 2032127,
+      "AccessControlType": 0,
+      "IsInherited": true
+    },
+    {
+      "IdentityReference": {
+        "Value": "BUILTIN\\Administradores"
+      },
+      "FileSystemRights": 2032127,
+      "AccessControlType": 0,
+      "IsInherited": true
+    },
+    {
+      "IdentityReference": {
+        "Value": "DESKTOP-28O206U\\Leandro"
+      },
+      "FileSystemRights": 2032127,
+      "AccessControlType": 0,
+      "IsInherited": true
+    }
+  ],
+  "ConfigSHA256": "D941CA2D6E32667CDDF20487EFF28B5C1BB138D991E9E9ABA6E525568E227068",
+  "AliasCollision": false,
+  "UnexpectedIncludeMatchProxyCommandLocalCommand": false,
+  "ReparsePoints": false,
+  "TargetKeyFilesAbsent": true,
+  "ExistingHostBlocks": [
+    "Host vps",
+    "Host github.com"
+  ],
+  "SerializationNote": "Normalized incidental PowerShell provider metadata from Host strings; values preserved, no recursive provider dump retained."
+}

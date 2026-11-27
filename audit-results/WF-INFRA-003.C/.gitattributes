@@ -1,0 +1,7 @@
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+focused.diff -diff
+host-identity-client-probe.txt -diff
+ssh-negative-no-key.txt -diff
+ssh-negative-root.txt -diff
+ssh-final-positive.txt -diff
+ssh-readonly-server-state.txt -diff

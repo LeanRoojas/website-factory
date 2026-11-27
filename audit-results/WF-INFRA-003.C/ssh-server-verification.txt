@@ -1,0 +1,8 @@
+OpenSSH Server instalado: 1:9.6p1-3ubuntu13.20, comprobado por dpkg-query vía SSH exit 0.
+PO ejecutó apt-get update: exit 0 observado; apt-get install --no-install-recommends openssh-server: plan 3 nuevos, 0 actualizados/eliminados, exit 0 observado. Repositorios oficiales autenticados, sin actualización general. Paquetes nuevos previstos/aceptados: openssh-server, openssh-sftp-server, libwrap0.
+Antes: unidades ausentes y TCP22 sin escucha. Máscaras creadas tras comprobar destinos libres. Después de instalar: ambas masked y sin listener22.
+Snippet root:root 644, .ssh wfadmin 700, authorized_keys wfadmin 600, un fingerprint válido coincidente y línea vacía adicional. Solo pública en Ubuntu.
+sshd -t inicial 255 por /run/sshd ausente; install tuvo typo modo0075 y validación255 por permisos; chmod0755 root:root observado, sshd -t0.
+Unmask solo máscaras introducidas; enable --now ssh.socket (tras corregir typo -now a --now). ssh.socket enabled/active; ssh.service disabled pero active/running mediante socket tras conexión. TCP22 IPv4/IPv6 invitado observado, sin cambios firewall/port forwarding del host.
+PO validó sudo -k/-v con contraseña local en sesión SSH y sshd -t0. No NOPASSWD, PAM o contraseña local modificados.
+Fuentes: capturas 01..12, ssh-positive-second-session.txt y ssh-readonly-server-state.txt.

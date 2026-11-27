@@ -1,0 +1,30 @@
+{
+  "createdAt": "2026-11-27T03:51:08.850Z",
+  "configPath": "C:\\Users\\Leandro\\.ssh\\config",
+  "previousSHA256": "d941ca2d6e32667cddf20487eff28b5c1bb138d991e9e9aba6e525568e227068",
+  "newSHA256": "adf550ad624cad7ea0f3ba93198ca553ccee25a6c9508220c770bf8c37f17696",
+  "originalBytePrefixPreserved": true,
+  "alias": "wf-server-01",
+  "ip": "172.19.114.219",
+  "effective": {
+    "user": [
+      "wfadmin"
+    ],
+    "hostname": [
+      "172.19.114.219"
+    ],
+    "port": [
+      "22"
+    ],
+    "identitiesonly": [
+      "yes"
+    ],
+    "stricthostkeychecking": [
+      "true"
+    ],
+    "identityfile": [
+      "~/.ssh/website-factory-lab-ed25519"
+    ]
+  },
+  "knownHostsModified": false
+}

@@ -1,0 +1,9 @@
+{
+  "command": "ssh-keyscan -T 5 -t ed25519 172.19.114.219",
+  "exit": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "",
+  "stderr": "# 172.19.114.219:22 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20\r\nchoose_kex: unsupported KEX method sntrup761x25519-sha512@openssh.com\r\n",
+  "knownHostsModified": false
+}
