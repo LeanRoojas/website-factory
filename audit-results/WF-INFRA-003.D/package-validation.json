@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-27T04:49:00.580Z",
+  "fileCount": 39,
+  "diffFiles": 37,
+  "scope": "Only D evidence and new server-validation runbook",
+  "trackedAndCachedDiffExit": 0,
+  "utf8AndPrivateKeyMarkerChecks": "PASS",
+  "historicalC42Hashes": "PRESERVED",
+  "originalCZip": "PRESERVED",
+  "zipVerification": "Performed after creation; final output reports size/count/hash and every-entry check",
+  "selfReferenceExclusions": [
+    "diff excludes itself and SHA256SUMS",
+    "SHA256SUMS excludes itself"
+  ]
+}

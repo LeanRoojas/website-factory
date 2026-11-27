@@ -1,0 +1,9 @@
+{
+  "before": "f6cf7a04-3001-4d21-a153-ca14bb7e24e1",
+  "after": "7028d798-07b9-4058-961a-f999cb90e7ba",
+  "different": true,
+  "poRebootRequested": "2026-11-27T01:32:56-03:00",
+  "oldIP": "172.19.114.219",
+  "newIP": "172.19.119.149",
+  "sshServerRepair": false
+}

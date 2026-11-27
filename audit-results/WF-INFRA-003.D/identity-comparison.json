@@ -1,0 +1,66 @@
+{
+  "fields": [
+    {
+      "field": "VmId",
+      "before": "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+      "after": "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+      "equal": true
+    },
+    {
+      "field": "DiskIdentifier",
+      "before": "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+      "after": "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+      "equal": true
+    },
+    {
+      "field": "VhdPath",
+      "before": "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+      "after": "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+      "equal": true
+    },
+    {
+      "field": "VhdCapacityBytes",
+      "before": 85899345920,
+      "after": 85899345920,
+      "equal": true
+    },
+    {
+      "field": "ProcessorCount",
+      "before": 4,
+      "after": 4,
+      "equal": true
+    },
+    {
+      "field": "MemoryStartupBytes",
+      "before": 8589934592,
+      "after": 8589934592,
+      "equal": true
+    },
+    {
+      "field": "DynamicMemoryEnabled",
+      "before": false,
+      "after": false,
+      "equal": true
+    },
+    {
+      "field": "SecureBoot",
+      "before": "On",
+      "after": "On",
+      "equal": true
+    },
+    {
+      "field": "SecureBootTemplate",
+      "before": "MicrosoftUEFICertificateAuthority",
+      "after": "MicrosoftUEFICertificateAuthority",
+      "equal": true
+    }
+  ],
+  "running": true,
+  "dvdEmpty": true,
+  "uefiUbuntuFirst": true,
+  "switch": "Default Switch",
+  "serverFingerprint": "SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg",
+  "userFingerprint": "SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4",
+  "fileHashesPreserved": true,
+  "externalServiceStatesAndListenerPidsEqual": true
+}

@@ -1,0 +1,1 @@
+Before172.19.114.219/20; after172.19.119.149/20; eth0UP, Default Switch, DHCP gateway172.19.112.1. PO console independently verified new IP and same host fingerprint. Strict alias updated only HostName, new-IP enrollment manual. No host key bypass, static IP, network scan, firewall or router changes. Network change is legitimate DHCP, not SSH service failure.

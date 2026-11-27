@@ -1,0 +1,44 @@
+﻿{
+    "CapturedAt":  "2026-11-27T04:24:11.1913621Z",
+    "Services":  [
+                     {
+                         "Name":  "com.docker.service",
+                         "Status":  "Stopped"
+                     },
+                     {
+                         "Name":  "LxssManager",
+                         "Status":  "Stopped"
+                     },
+                     {
+                         "Name":  "WslService",
+                         "Status":  "Running"
+                     }
+                 ],
+    "ProtectedListeners":  [
+                               {
+                                   "LocalAddress":  "::1",
+                                   "LocalPort":  5432,
+                                   "OwningProcess":  25832
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  5432,
+                                   "OwningProcess":  27416
+                               },
+                               {
+                                   "LocalAddress":  "127.0.0.1",
+                                   "LocalPort":  55432,
+                                   "OwningProcess":  27416
+                               },
+                               {
+                                   "LocalAddress":  "127.0.0.1",
+                                   "LocalPort":  5432,
+                                   "OwningProcess":  25832
+                               },
+                               {
+                                   "LocalAddress":  "127.0.0.1",
+                                   "LocalPort":  3200,
+                                   "OwningProcess":  36856
+                               }
+                           ]
+}

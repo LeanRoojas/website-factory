@@ -1,0 +1,118 @@
+{
+  "conditions": "Passive samples, no artificial load or tools installed; first sample after supervised DHCP identity recovery, not immediate post-kernel startup",
+  "sampleIntervalSeconds": 157.321,
+  "samples": [
+    {
+      "guest": {
+        "timestampUtc": "2026-11-27T04:42:41.614965+00:00",
+        "os": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.8.0-151-generic",
+        "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
+        "uptimeSeconds": 583.41,
+        "memory": {
+          "totalBytes": 8326254592,
+          "usedBytes": 464531456,
+          "availableBytes": 7861723136
+        },
+        "swap": {
+          "totalBytes": 4294963200,
+          "usedBytes": 0
+        },
+        "root": {
+          "totalBytes": 82843230208,
+          "usedBytes": 7291916288,
+          "availableBytes": 71296036864
+        },
+        "loadAverage": [
+          0,
+          0,
+          0
+        ],
+        "processes": [
+          "    PID COMMAND         %CPU %MEM",
+          "   1263 python3         25.0  0.1",
+          "   1192 systemd-timedat  4.1  0.0",
+          "   1186 systemd-hostnam  3.7  0.0",
+          "      1 systemd          0.1  0.1",
+          "    336 systemd-journal  0.0  0.1",
+          "    388 multipathd       0.0  0.3",
+          "    181 kworker/1:2-eve  0.0  0.0",
+          "     43 kworker/u8:1-ev  0.0  0.0",
+          "    967 systemd          0.0  0.1",
+          "     56 kworker/3:1-eve  0.0  0.0",
+          "    840 kworker/2:3-eve  0.0  0.0",
+          "    765 ModemManager     0.0  0.1",
+          "    746 unattended-upgr  0.0  0.2",
+          "    401 systemd-udevd    0.0  0.0",
+          "    178 kworker/u8:3-fl  0.0  0.0"
+        ],
+        "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
+        "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
+        "conditions": "Read-only baseline, no benchmark load; first sample after identity-safe reconnection, delayed by supervised DHCP verification"
+      },
+      "host": {
+        "CapturedAt": "2026-11-27T04:42:46.1352216Z",
+        "HostFreeMemoryBytes": 9546174464,
+        "HostFreeDiskBytes": 284482740224,
+        "VhdPhysicalBytes": 7889485824,
+        "MemoryAssignedBytes": 8589934592
+      }
+    },
+    {
+      "guest": {
+        "timestampUtc": "2026-11-27T04:45:18.935871+00:00",
+        "os": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.8.0-151-generic",
+        "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
+        "uptimeSeconds": 740.72,
+        "memory": {
+          "totalBytes": 8326254592,
+          "usedBytes": 479109120,
+          "availableBytes": 7847145472
+        },
+        "swap": {
+          "totalBytes": 4294963200,
+          "usedBytes": 0
+        },
+        "root": {
+          "totalBytes": 82843230208,
+          "usedBytes": 7291887616,
+          "availableBytes": 71296065536
+        },
+        "loadAverage": [
+          0,
+          0,
+          0
+        ],
+        "processes": [
+          "    PID COMMAND         %CPU %MEM",
+          "   1369 python3         50.0  0.1",
+          "   1116 sshd             0.1  0.0",
+          "      1 systemd          0.0  0.1",
+          "    336 systemd-journal  0.0  0.1",
+          "    388 multipathd       0.0  0.3",
+          "    181 kworker/1:2-eve  0.0  0.0",
+          "     43 kworker/u8:1-ev  0.0  0.0",
+          "    840 kworker/2:3-eve  0.0  0.0",
+          "     56 kworker/3:1-cgr  0.0  0.0",
+          "    967 systemd          0.0  0.1",
+          "   1001 kworker/3:3-eve  0.0  0.0",
+          "   1117 bash             0.0  0.0",
+          "    765 ModemManager     0.0  0.1",
+          "    746 unattended-upgr  0.0  0.2",
+          "    704 polkitd          0.0  0.1"
+        ],
+        "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
+        "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
+        "conditions": "Second passive sample after SSH recovery and supervised sudo checks; no load generation, no service changes"
+      },
+      "host": {
+        "CapturedAt": "2026-11-27T04:45:23.8153089Z",
+        "HostFreeMemoryBytes": 9687019520,
+        "HostFreeDiskBytes": 284481638400,
+        "VhdPhysicalBytes": 7889485824,
+        "MemoryAssignedBytes": 8589934592
+      }
+    }
+  ]
+}

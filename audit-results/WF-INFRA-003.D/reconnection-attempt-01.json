@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-27T04:33:38.457Z",
+  "durationMs": 5035,
+  "exit": 255,
+  "error": null,
+  "stdout": "",
+  "stderr": "ssh: connect to host 172.19.114.219 port 22: Connection timed out\r\n",
+  "manualActivation": false,
+  "rebootCommandByAgent": false
+}

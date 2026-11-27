@@ -1,0 +1,5 @@
+Postboot first PO session: wf-server-01 / wfadmin / 7028d798-07b9-4058-961a-f999cb90e7ba.
+Agent strict alias session after trusted DHCP enrollment: exit0, known Ed25519 expected, authenticated publickey. Socket enabled/active and service active without activation commands.
+Fingerprints unchanged: host SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg; authorized user SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4. Hashes snippet/authorized_keys unchanged, permissions700/600 and snippet root644.
+PO repeated sudo-k/-v interactively after reboot, sshd-t exit0, contextual sshd-T with userwfadmin addr/host172.19.112.1 (SSH_CONNECTION actual). Seven controls match. No passwords recorded, no NOPASSWD.
+Alias changed only IP as authorized, not security policy; no server repair.

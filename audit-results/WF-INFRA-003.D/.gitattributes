@@ -1,0 +1,7 @@
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+focused.diff -diff
+guest-after.txt -diff
+guest-before.txt -diff
+negative-no-key.txt -diff
+negative-root.txt -diff
+package-activity-preflight.txt -diff

@@ -1,0 +1,18 @@
+Read-only inspection of detected unattended-upgr PID, no stop/kill/restart.
+SSH exit: 0
+    PID COMMAND         COMMAND
+    744 unattended-upgr /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+● unattended-upgrades.service - Unattended Upgrades Shutdown
+     Loaded: loaded (/usr/lib/systemd/system/unattended-upgrades.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-11-26 22:23:38 -03; 3h 7min ago
+       Docs: man:unattended-upgrade(8)
+   Main PID: 744 (unattended-upgr)
+      Tasks: 2 (limit: 9415)
+     Memory: 23.7M (peak: 24.1M)
+        CPU: 67ms
+     CGroup: /system.slice/unattended-upgrades.service
+             └─744 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+
+Nov 26 22:23:38 wf-server-01 systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+No jobs running.
+

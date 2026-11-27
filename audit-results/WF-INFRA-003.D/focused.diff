@@ -1,0 +1,2112 @@
+diff --git a/audit-results/WF-INFRA-003.D/acceptance-checklist.md b/audit-results/WF-INFRA-003.D/acceptance-checklist.md
+new file mode 100644
+index 0000000..e42c49b
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/acceptance-checklist.md
+@@ -0,0 +1,20 @@
++# Aceptación D — 14/14 PASS
++
++| Criterio | Estado | Comprobación |
++|---|---|---|
++| AC-D01 | PASS | C integrada/publicada |
++| AC-D02 | PASS | Preflight e inventario |
++| AC-D03 | PASS | Reinicio limpio del invitado |
++| AC-D04 | PASS | Boot ID diferente |
++| AC-D05 | PASS | Arranque desde disco |
++| AC-D06 | PASS | Hardware e identidades |
++| AC-D07 | PASS | Red DHCP posterior |
++| AC-D08 | PASS | SSH automático sin reparación |
++| AC-D09 | PASS | Identidad criptográfica |
++| AC-D10 | PASS | Regresiones de seguridad |
++| AC-D11 | PASS | Disco/swap/zona horaria |
++| AC-D12 | PASS | Dos muestras de recursos |
++| AC-D13 | PASS | Recursos externos preservados |
++| AC-D14 | PASS | Runbook y evidencias |
++
++Fuentes: inventarios JSON, guest-before/after, Boot ID, regresiones, transcripciones PO y baseline. Independencia de auditoría pendiente; no cierre del padre.
+
+diff --git a/audit-results/WF-INFRA-003.D/authentication-regressions.md b/audit-results/WF-INFRA-003.D/authentication-regressions.md
+new file mode 100644
+index 0000000..e63faec
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/authentication-regressions.md
+@@ -0,0 +1,7 @@
++# Regresiones — PASS
++
++Positiva PO y segunda sesión independiente agente con StrictHostKeyChecking=yes correctas; host y usuario confirmados. Negativas controladas sin clave/agent y como root devolvieron255, servidor ofrece exclusivamentepublickey; ver negative-no-key.txt y negative-root.txt. No contraseñas ni fuerza bruta.
++
++Configuración contextual postboot ejecutada por PO: user=wfadmin,addr=172.19.112.1,host=172.19.112.1. Salida aportada: permitrootlogin no; pubkeyauthentication yes; passwordauthentication no; kbdinteractiveauthentication no; permitemptypasswords no; allowusers wfadmin; authenticationmethods publickey. sudo sshd-t código0 y sudo-k/-v interactivo conservados.
++
++No desactivación de contraseña solo en cliente como prueba suficiente: oferta del servidor y configuración efectiva combinadas. Resultados privilegiados son transcripción del PO, no ejecución automática; ninguna contraseña recibida.
+
+diff --git a/audit-results/WF-INFRA-003.D/boot-id-comparison.json b/audit-results/WF-INFRA-003.D/boot-id-comparison.json
+new file mode 100644
+index 0000000..ccd60e9
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/boot-id-comparison.json
+@@ -0,0 +1,9 @@
++{
++  "before": "f6cf7a04-3001-4d21-a153-ca14bb7e24e1",
++  "after": "7028d798-07b9-4058-961a-f999cb90e7ba",
++  "different": true,
++  "poRebootRequested": "2026-11-27T01:32:56-03:00",
++  "oldIP": "172.19.114.219",
++  "newIP": "172.19.119.149",
++  "sshServerRepair": false
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/dhcp-alias-update.json b/audit-results/WF-INFRA-003.D/dhcp-alias-update.json
+new file mode 100644
+index 0000000..cae5582
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/dhcp-alias-update.json
+@@ -0,0 +1,14 @@
++{
++  "at": "2026-11-27T04:40:42.106Z",
++  "oldIP": "172.19.114.219",
++  "newIP": "172.19.119.149",
++  "source": "PO Hyper-V console ip/route/host fingerprint",
++  "hostFingerprint": "SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg",
++  "vmAndDiskVerified": true,
++  "configPath": "C:\\Users\\Leandro\\.ssh\\config",
++  "previousHash": "adf550ad624cad7ea0f3ba93198ca553ccee25a6c9508220c770bf8c37f17696",
++  "newHash": "cd27a2121814574b97cd13714f84d1b066f863f28678f342e22452ac617d4bad",
++  "onlyHostNameChanged": true,
++  "knownHostsModified": false,
++  "sshServerModified": false
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/external-resources-after.json b/audit-results/WF-INFRA-003.D/external-resources-after.json
+new file mode 100644
+index 0000000..30c84bb
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/external-resources-after.json
+@@ -0,0 +1,44 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:45:23.8153089Z",
++    "Services":  [
++                     {
++                         "Name":  "com.docker.service",
++                         "Status":  "Stopped"
++                     },
++                     {
++                         "Name":  "LxssManager",
++                         "Status":  "Stopped"
++                     },
++                     {
++                         "Name":  "WslService",
++                         "Status":  "Running"
++                     }
++                 ],
++    "ProtectedListeners":  [
++                               {
++                                   "LocalAddress":  "::1",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  25832
++                               },
++                               {
++                                   "LocalAddress":  "::",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  27416
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  55432,
++                                   "OwningProcess":  27416
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  25832
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  3200,
++                                   "OwningProcess":  36856
++                               }
++                           ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/external-resources-before.json b/audit-results/WF-INFRA-003.D/external-resources-before.json
+new file mode 100644
+index 0000000..35f49da
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/external-resources-before.json
+@@ -0,0 +1,44 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:24:11.1913621Z",
++    "Services":  [
++                     {
++                         "Name":  "com.docker.service",
++                         "Status":  "Stopped"
++                     },
++                     {
++                         "Name":  "LxssManager",
++                         "Status":  "Stopped"
++                     },
++                     {
++                         "Name":  "WslService",
++                         "Status":  "Running"
++                     }
++                 ],
++    "ProtectedListeners":  [
++                               {
++                                   "LocalAddress":  "::1",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  25832
++                               },
++                               {
++                                   "LocalAddress":  "::",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  27416
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  55432,
++                                   "OwningProcess":  27416
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  5432,
++                                   "OwningProcess":  25832
++                               },
++                               {
++                                   "LocalAddress":  "127.0.0.1",
++                                   "LocalPort":  3200,
++                                   "OwningProcess":  36856
++                               }
++                           ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/files-manifest.txt b/audit-results/WF-INFRA-003.D/files-manifest.txt
+new file mode 100644
+index 0000000..2c2d947
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/files-manifest.txt
+@@ -0,0 +1,39 @@
++audit-results/WF-INFRA-003.D/SHA256SUMS.txt
++audit-results/WF-INFRA-003.D/acceptance-checklist.md
++audit-results/WF-INFRA-003.D/authentication-regressions.md
++audit-results/WF-INFRA-003.D/boot-id-comparison.json
++audit-results/WF-INFRA-003.D/dhcp-alias-update.json
++audit-results/WF-INFRA-003.D/external-resources-after.json
++audit-results/WF-INFRA-003.D/external-resources-before.json
++audit-results/WF-INFRA-003.D/files-manifest.txt
++audit-results/WF-INFRA-003.D/focused.diff
++audit-results/WF-INFRA-003.D/git-status.txt
++audit-results/WF-INFRA-003.D/guest-after.txt
++audit-results/WF-INFRA-003.D/guest-before.txt
++audit-results/WF-INFRA-003.D/guest-network-verification.txt
++audit-results/WF-INFRA-003.D/guest-storage-verification.txt
++audit-results/WF-INFRA-003.D/host-resource-sample-1.json
++audit-results/WF-INFRA-003.D/host-resource-sample-2.json
++audit-results/WF-INFRA-003.D/hyperv-after.json
++audit-results/WF-INFRA-003.D/hyperv-before.json
++audit-results/WF-INFRA-003.D/identity-comparison.json
++audit-results/WF-INFRA-003.D/implementation-report.md
++audit-results/WF-INFRA-003.D/integration-C-report.md
++audit-results/WF-INFRA-003.D/negative-no-key.txt
++audit-results/WF-INFRA-003.D/negative-root.txt
++audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt
++audit-results/WF-INFRA-003.D/package-activity-preflight.txt
++audit-results/WF-INFRA-003.D/package-validation.json
++audit-results/WF-INFRA-003.D/persisted-file-hashes.json
++audit-results/WF-INFRA-003.D/preflight-report.md
++audit-results/WF-INFRA-003.D/reboot-report.md
++audit-results/WF-INFRA-003.D/reconnection-attempt-01.json
++audit-results/WF-INFRA-003.D/resource-baseline.json
++audit-results/WF-INFRA-003.D/resource-baseline.md
++audit-results/WF-INFRA-003.D/resource-sample-1.json
++audit-results/WF-INFRA-003.D/resource-sample-2.json
++audit-results/WF-INFRA-003.D/resource-sample-command.txt
++audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png
++audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png
++audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt
++docs/runbooks/server-validation.md
+
+diff --git a/audit-results/WF-INFRA-003.D/git-status.txt b/audit-results/WF-INFRA-003.D/git-status.txt
+new file mode 100644
+index 0000000..1cca463
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/git-status.txt
+@@ -0,0 +1,44 @@
++main/origin/main, baseline D and verified remote ef5f29891116b8cd22ed9977c3e45213fefe27bf. PRIVATE. Clean before D.
++Final:
++## main...origin/main
++?? audit-results/WF-INFRA-003.D/SHA256SUMS.txt
++?? audit-results/WF-INFRA-003.D/acceptance-checklist.md
++?? audit-results/WF-INFRA-003.D/authentication-regressions.md
++?? audit-results/WF-INFRA-003.D/boot-id-comparison.json
++?? audit-results/WF-INFRA-003.D/dhcp-alias-update.json
++?? audit-results/WF-INFRA-003.D/external-resources-after.json
++?? audit-results/WF-INFRA-003.D/external-resources-before.json
++?? audit-results/WF-INFRA-003.D/files-manifest.txt
++?? audit-results/WF-INFRA-003.D/focused.diff
++?? audit-results/WF-INFRA-003.D/git-status.txt
++?? audit-results/WF-INFRA-003.D/guest-after.txt
++?? audit-results/WF-INFRA-003.D/guest-before.txt
++?? audit-results/WF-INFRA-003.D/guest-network-verification.txt
++?? audit-results/WF-INFRA-003.D/guest-storage-verification.txt
++?? audit-results/WF-INFRA-003.D/host-resource-sample-1.json
++?? audit-results/WF-INFRA-003.D/host-resource-sample-2.json
++?? audit-results/WF-INFRA-003.D/hyperv-after.json
++?? audit-results/WF-INFRA-003.D/hyperv-before.json
++?? audit-results/WF-INFRA-003.D/identity-comparison.json
++?? audit-results/WF-INFRA-003.D/implementation-report.md
++?? audit-results/WF-INFRA-003.D/integration-C-report.md
++?? audit-results/WF-INFRA-003.D/negative-no-key.txt
++?? audit-results/WF-INFRA-003.D/negative-root.txt
++?? audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt
++?? audit-results/WF-INFRA-003.D/package-activity-preflight.txt
++?? audit-results/WF-INFRA-003.D/package-validation.json
++?? audit-results/WF-INFRA-003.D/persisted-file-hashes.json
++?? audit-results/WF-INFRA-003.D/preflight-report.md
++?? audit-results/WF-INFRA-003.D/reboot-report.md
++?? audit-results/WF-INFRA-003.D/reconnection-attempt-01.json
++?? audit-results/WF-INFRA-003.D/resource-baseline.json
++?? audit-results/WF-INFRA-003.D/resource-baseline.md
++?? audit-results/WF-INFRA-003.D/resource-sample-1.json
++?? audit-results/WF-INFRA-003.D/resource-sample-2.json
++?? audit-results/WF-INFRA-003.D/resource-sample-command.txt
++?? audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png
++?? audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png
++?? audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt
++?? docs/runbooks/server-validation.md
++
++Tracked and cached diffs empty (exit0). D untracked; no staging/commit/push. Parent not closed; no WF-INFRA-004.
+
+diff --git a/audit-results/WF-INFRA-003.D/guest-after.txt b/audit-results/WF-INFRA-003.D/guest-after.txt
+new file mode 100644
+index 0000000..86b616a
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/guest-after.txt
+@@ -0,0 +1,149 @@
++SSH exit: 0
++debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
++Authenticated to 172.19.119.149 ([172.19.119.149]:22) using "publickey".
++
++COMMAND: date --iso-8601=seconds
++2026-11-27T01:42:41-03:00
++EXIT: 0
++
++COMMAND: hostnamectl
++ Static hostname: wf-server-01
++       Icon name: computer-vm
++         Chassis: vm 🖴
++      Machine ID: d279ba34740f48a6990e46a9df2c1ae2
++         Boot ID: 7028d79807b94058961af999cb90e7ba
++  Virtualization: microsoft
++Operating System: Ubuntu 24.04.5 LTS
++          Kernel: Linux 6.8.0-151-generic
++    Architecture: x86-64
++ Hardware Vendor: Microsoft Corporation
++  Hardware Model: Virtual Machine
++Firmware Version: Hyper-V UEFI Release v4.1
++   Firmware Date: Thu 2024-06-20
++    Firmware Age: 2y 5month 1w
++EXIT: 0
++
++COMMAND: cat /etc/os-release
++PRETTY_NAME="Ubuntu 24.04.5 LTS"
++NAME="Ubuntu"
++VERSION_ID="24.04"
++VERSION="24.04.5 LTS (Noble Numbat)"
++VERSION_CODENAME=noble
++ID=ubuntu
++ID_LIKE=debian
++HOME_URL="https://www.ubuntu.com/"
++SUPPORT_URL="https://help.ubuntu.com/"
++BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
++PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
++UBUNTU_CODENAME=noble
++LOGO=ubuntu-logo
++EXIT: 0
++
++COMMAND: uname -r
++6.8.0-151-generic
++EXIT: 0
++
++COMMAND: cat /proc/sys/kernel/random/boot_id
++7028d798-07b9-4058-961a-f999cb90e7ba
++EXIT: 0
++
++COMMAND: uptime
++ 01:42:41 up 9 min,  3 users,  load average: 0.00, 0.00, 0.00
++EXIT: 0
++
++COMMAND: timedatectl
++               Local time: Fri 2026-11-27 01:42:41 -03
++           Universal time: Fri 2026-11-27 04:42:41 UTC
++                 RTC time: Fri 2026-11-27 04:43:15
++                Time zone: America/Argentina/Tucuman (-03, -0300)
++System clock synchronized: yes
++              NTP service: active
++          RTC in local TZ: no
++EXIT: 0
++
++COMMAND: ip -br address
++lo               UNKNOWN        127.0.0.1/8 ::1/128 
++eth0             UP             172.19.119.149/20 metric 100 fe80::215:5dff:fe01:6801/64 
++EXIT: 0
++
++COMMAND: ip route
++default via 172.19.112.1 dev eth0 proto dhcp src 172.19.119.149 metric 100 
++172.19.112.0/20 dev eth0 proto kernel scope link src 172.19.119.149 metric 100 
++172.19.112.1 dev eth0 proto dhcp scope link src 172.19.119.149 metric 100 
++EXIT: 0
++
++COMMAND: lsblk -f
++NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
++sda                                                                           
++├─sda1 vfat   FAT32       6EE7-C882                                 1G     1% /boot/efi
++└─sda2 ext4   1.0         dcfe3f38-684e-4166-b7c6-5b0650abad63   66.4G     9% /
++sr0                                                                           
++EXIT: 0
++
++COMMAND: lsblk -o NAME,SIZE,TYPE,FSTYPE,PTTYPE,MOUNTPOINTS
++NAME    SIZE TYPE FSTYPE PTTYPE MOUNTPOINTS
++sda      80G disk        gpt    
++├─sda1    1G part vfat   gpt    /boot/efi
++└─sda2 78.9G part ext4   gpt    /
++sr0    1024M rom                
++EXIT: 0
++
++COMMAND: findmnt /
++TARGET SOURCE    FSTYPE OPTIONS
++/      /dev/sda2 ext4   rw,relatime
++EXIT: 0
++
++COMMAND: df -h /
++Filesystem      Size  Used Avail Use% Mounted on
++/dev/sda2        78G  6.8G   67G  10% /
++EXIT: 0
++
++COMMAND: free -h
++               total        used        free      shared  buff/cache   available
++Mem:           7.8Gi       444Mi       7.3Gi       3.9Mi       217Mi       7.3Gi
++Swap:          4.0Gi          0B       4.0Gi
++EXIT: 0
++
++COMMAND: swapon --show
++NAME      TYPE SIZE USED PRIO
++/swap.img file   4G   0B   -2
++EXIT: 0
++
++COMMAND: systemctl is-enabled ssh.socket
++enabled
++EXIT: 0
++
++COMMAND: systemctl is-active ssh.socket
++active
++EXIT: 0
++
++COMMAND: systemctl is-active ssh.service
++active
++EXIT: 0
++
++COMMAND: systemctl --failed --no-pager
++  UNIT LOAD ACTIVE SUB DESCRIPTION
++
++0 loaded units listed.
++EXIT: 0
++
++COMMAND: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
++256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg root@wf-server-01 (ED25519)
++EXIT: 0
++
++COMMAND: ssh-keygen -lf /home/wfadmin/.ssh/authorized_keys
++256 SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4 website-factory-lab (ED25519)
++EXIT: 0
++
++COMMAND: stat -c %U %G %a %s %n /home/wfadmin/.ssh /home/wfadmin/.ssh/authorized_keys /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++wfadmin wfadmin 700 4096 /home/wfadmin/.ssh
++wfadmin wfadmin 600 102 /home/wfadmin/.ssh/authorized_keys
++root root 644 177 /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++EXIT: 0
++
++COMMAND: sha256sum /etc/ssh/sshd_config.d/00-website-factory-lab.conf /home/wfadmin/.ssh/authorized_keys
++6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584  /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81  /home/wfadmin/.ssh/authorized_keys
++EXIT: 0
++
++CONNECTION: 172.19.112.1 53522 172.19.119.149 22
+
+diff --git a/audit-results/WF-INFRA-003.D/guest-before.txt b/audit-results/WF-INFRA-003.D/guest-before.txt
+new file mode 100644
+index 0000000..e8ed724
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/guest-before.txt
+@@ -0,0 +1,149 @@
++SSH process exit: 0
++debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
++Authenticated to 172.19.114.219 ([172.19.114.219]:22) using "publickey".
++
++COMMAND: date --iso-8601=seconds
++2026-11-27T01:24:08-03:00
++EXIT: 0
++
++COMMAND: hostnamectl
++ Static hostname: wf-server-01
++       Icon name: computer-vm
++         Chassis: vm 🖴
++      Machine ID: d279ba34740f48a6990e46a9df2c1ae2
++         Boot ID: f6cf7a0430014d21a153ca14bb7e24e1
++  Virtualization: microsoft
++Operating System: Ubuntu 24.04.5 LTS
++          Kernel: Linux 6.8.0-151-generic
++    Architecture: x86-64
++ Hardware Vendor: Microsoft Corporation
++  Hardware Model: Virtual Machine
++Firmware Version: Hyper-V UEFI Release v4.1
++   Firmware Date: Thu 2024-06-20
++    Firmware Age: 2y 5month 1w
++EXIT: 0
++
++COMMAND: cat /etc/os-release
++PRETTY_NAME="Ubuntu 24.04.5 LTS"
++NAME="Ubuntu"
++VERSION_ID="24.04"
++VERSION="24.04.5 LTS (Noble Numbat)"
++VERSION_CODENAME=noble
++ID=ubuntu
++ID_LIKE=debian
++HOME_URL="https://www.ubuntu.com/"
++SUPPORT_URL="https://help.ubuntu.com/"
++BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
++PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
++UBUNTU_CODENAME=noble
++LOGO=ubuntu-logo
++EXIT: 0
++
++COMMAND: uname -r
++6.8.0-151-generic
++EXIT: 0
++
++COMMAND: cat /proc/sys/kernel/random/boot_id
++f6cf7a04-3001-4d21-a153-ca14bb7e24e1
++EXIT: 0
++
++COMMAND: uptime
++ 01:24:08 up  3:00,  3 users,  load average: 0.00, 0.00, 0.00
++EXIT: 0
++
++COMMAND: timedatectl
++               Local time: Fri 2026-11-27 01:24:09 -03
++           Universal time: Fri 2026-11-27 04:24:09 UTC
++                 RTC time: Fri 2026-11-27 07:20:28
++                Time zone: America/Argentina/Tucuman (-03, -0300)
++System clock synchronized: yes
++              NTP service: active
++          RTC in local TZ: no
++EXIT: 0
++
++COMMAND: ip -br address
++lo               UNKNOWN        127.0.0.1/8 ::1/128 
++eth0             UP             172.19.114.219/20 metric 100 fe80::215:5dff:fe01:6801/64 
++EXIT: 0
++
++COMMAND: ip route
++default via 172.19.112.1 dev eth0 proto dhcp src 172.19.114.219 metric 100 
++172.19.112.0/20 dev eth0 proto kernel scope link src 172.19.114.219 metric 100 
++172.19.112.1 dev eth0 proto dhcp scope link src 172.19.114.219 metric 100 
++EXIT: 0
++
++COMMAND: lsblk -f
++NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
++sda                                                                           
++├─sda1 vfat   FAT32       6EE7-C882                                 1G     1% /boot/efi
++└─sda2 ext4   1.0         dcfe3f38-684e-4166-b7c6-5b0650abad63   66.4G     9% /
++sr0                                                                           
++EXIT: 0
++
++COMMAND: findmnt /
++TARGET SOURCE    FSTYPE OPTIONS
++/      /dev/sda2 ext4   rw,relatime
++EXIT: 0
++
++COMMAND: df -h /
++Filesystem      Size  Used Avail Use% Mounted on
++/dev/sda2        78G  6.8G   67G  10% /
++EXIT: 0
++
++COMMAND: free -h
++               total        used        free      shared  buff/cache   available
++Mem:           7.8Gi       492Mi       6.8Gi       3.9Mi       674Mi       7.3Gi
++Swap:          4.0Gi          0B       4.0Gi
++EXIT: 0
++
++COMMAND: swapon --show
++NAME      TYPE SIZE USED PRIO
++/swap.img file   4G   0B   -2
++EXIT: 0
++
++COMMAND: systemctl is-enabled ssh.socket
++enabled
++EXIT: 0
++
++COMMAND: systemctl is-active ssh.socket
++active
++EXIT: 0
++
++COMMAND: systemctl is-active ssh.service
++active
++EXIT: 0
++
++COMMAND: systemctl --failed --no-pager
++  UNIT LOAD ACTIVE SUB DESCRIPTION
++
++0 loaded units listed.
++EXIT: 0
++
++COMMAND: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
++256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg root@wf-server-01 (ED25519)
++EXIT: 0
++
++COMMAND: ssh-keygen -lf /home/wfadmin/.ssh/authorized_keys
++256 SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4 website-factory-lab (ED25519)
++EXIT: 0
++
++COMMAND: stat -c %U %G %a %s %n /home/wfadmin/.ssh /home/wfadmin/.ssh/authorized_keys /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++wfadmin wfadmin 700 4096 /home/wfadmin/.ssh
++wfadmin wfadmin 600 102 /home/wfadmin/.ssh/authorized_keys
++root root 644 177 /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++EXIT: 0
++
++COMMAND: sha256sum /etc/ssh/sshd_config.d/00-website-factory-lab.conf /home/wfadmin/.ssh/authorized_keys
++6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584  /etc/ssh/sshd_config.d/00-website-factory-lab.conf
++95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81  /home/wfadmin/.ssh/authorized_keys
++EXIT: 0
++
++COMMAND: systemctl list-jobs --no-pager
++No jobs running.
++EXIT: 0
++
++CONNECTION: 172.19.112.1 52983 172.19.114.219 22
++
++CRITICAL_PROCESS_NAMES:
++    744 unattended-upgr Ssl
++
+
+diff --git a/audit-results/WF-INFRA-003.D/guest-network-verification.txt b/audit-results/WF-INFRA-003.D/guest-network-verification.txt
+new file mode 100644
+index 0000000..b0d822d
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/guest-network-verification.txt
+@@ -0,0 +1 @@
++Before172.19.114.219/20; after172.19.119.149/20; eth0UP, Default Switch, DHCP gateway172.19.112.1. PO console independently verified new IP and same host fingerprint. Strict alias updated only HostName, new-IP enrollment manual. No host key bypass, static IP, network scan, firewall or router changes. Network change is legitimate DHCP, not SSH service failure.
+
+diff --git a/audit-results/WF-INFRA-003.D/guest-storage-verification.txt b/audit-results/WF-INFRA-003.D/guest-storage-verification.txt
+new file mode 100644
+index 0000000..156523e
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/guest-storage-verification.txt
+@@ -0,0 +1,2 @@
++Source: guest-before.txt/guest-after.txt and persisted-file-hashes.json.
++Postboot GPT disk80G, EFI vfat /boot/efi, root ext4 /dev/sda2, UUIDs unchanged. Swapfile /swap.img4GiB, used0, timezone America/Argentina/Tucuman. No partition/swap changes. DVD empty and successful installed login.
+
+diff --git a/audit-results/WF-INFRA-003.D/host-resource-sample-1.json b/audit-results/WF-INFRA-003.D/host-resource-sample-1.json
+new file mode 100644
+index 0000000..11863ba
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/host-resource-sample-1.json
+@@ -0,0 +1,7 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:42:46.1352216Z",
++    "HostFreeMemoryBytes":  9546174464,
++    "HostFreeDiskBytes":  284482740224,
++    "VhdPhysicalBytes":  7889485824,
++    "MemoryAssignedBytes":  8589934592
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/host-resource-sample-2.json b/audit-results/WF-INFRA-003.D/host-resource-sample-2.json
+new file mode 100644
+index 0000000..5bb6acf
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/host-resource-sample-2.json
+@@ -0,0 +1,7 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:45:23.8153089Z",
++    "HostFreeMemoryBytes":  9687019520,
++    "HostFreeDiskBytes":  284481638400,
++    "VhdPhysicalBytes":  7889485824,
++    "MemoryAssignedBytes":  8589934592
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/hyperv-after.json b/audit-results/WF-INFRA-003.D/hyperv-after.json
+new file mode 100644
+index 0000000..5ba37f1
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/hyperv-after.json
+@@ -0,0 +1,61 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:45:23.8153089Z",
++    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
++    "State":  "Running",
++    "Generation":  2,
++    "ProcessorCount":  4,
++    "MemoryStartupBytes":  8589934592,
++    "MemoryAssignedBytes":  8589934592,
++    "DynamicMemoryEnabled":  false,
++    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
++    "VhdPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
++    "VhdType":  "Dynamic",
++    "VhdCapacityBytes":  85899345920,
++    "VhdFileSizeBytes":  7889485824,
++    "SecureBoot":  "On",
++    "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
++    "DVD":  [
++                {
++                    "Path":  null
++                }
++            ],
++    "BootOrder":  [
++                      {
++                          "Description":  "Ubuntu",
++                          "FirmwarePath":  "HD(1,GPT,EB93BEFD-098D-4046-9B11-607ACC268242,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi",
++                          "DevicePath":  null
++                      },
++                      {
++                          "Description":  "EFI SCSI Device",
++                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,0)",
++                          "DevicePath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
++                      },
++                      {
++                          "Description":  "EFI SCSI Device",
++                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,1)",
++                          "DevicePath":  null
++                      }
++                  ],
++    "Network":  [
++                    {
++                        "SwitchName":  "Default Switch",
++                        "MacAddress":  "00155D016801",
++                        "DynamicMacAddressEnabled":  true,
++                        "IPAddresses":  [
++
++                                        ]
++                    }
++                ],
++    "HostFreeMemoryBytes":  9687019520,
++    "HostFreeDiskBytes":  284481638400,
++    "RecoveryConsoles":  [
++                             {
++                                 "Id":  36724,
++                                 "SessionId":  7,
++                                 "MainWindowTitle":  "WF-SERVER-01 en localhost: Conexión a máquina virtual"
++                             }
++                         ],
++    "OtherVirtualMachines":  [
++
++                             ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/hyperv-before.json b/audit-results/WF-INFRA-003.D/hyperv-before.json
+new file mode 100644
+index 0000000..03153c8
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/hyperv-before.json
+@@ -0,0 +1,63 @@
++﻿{
++    "CapturedAt":  "2026-11-27T04:24:11.0415532Z",
++    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
++    "State":  "Running",
++    "Generation":  2,
++    "ProcessorCount":  4,
++    "MemoryStartupBytes":  8589934592,
++    "MemoryAssignedBytes":  8589934592,
++    "DynamicMemoryEnabled":  false,
++    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
++    "VhdPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
++    "VhdType":  "Dynamic",
++    "VhdCapacityBytes":  85899345920,
++    "VhdFileSizeBytes":  7822376960,
++    "SecureBoot":  "On",
++    "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
++    "DVD":  [
++                {
++                    "Path":  null
++                }
++            ],
++    "BootOrder":  [
++                      {
++                          "Description":  "Ubuntu",
++                          "FirmwarePath":  "HD(1,GPT,EB93BEFD-098D-4046-9B11-607ACC268242,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi",
++                          "DevicePath":  null
++                      },
++                      {
++                          "Description":  "EFI SCSI Device",
++                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,0)",
++                          "DevicePath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
++                      },
++                      {
++                          "Description":  "EFI SCSI Device",
++                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,1)",
++                          "DevicePath":  null
++                      }
++                  ],
++    "Network":  [
++                    {
++                        "SwitchName":  "Default Switch",
++                        "MacAddress":  "00155D016801",
++                        "DynamicMacAddressEnabled":  true,
++                        "IPAddresses":  [
++
++                                        ]
++                    }
++                ],
++    "HostFreeMemoryBytes":  8973398016,
++    "HostFreeDiskBytes":  274211946496,
++    "HostProjectedDiskAfterMaximumGrowthBytes":  196134977536,
++    "HostMemoryAccounting":  "VM already Running, do not subtract allocated 8 GiB again",
++    "RecoveryConsoles":  [
++                             {
++                                 "Id":  36724,
++                                 "SessionId":  7,
++                                 "MainWindowTitle":  "WF-SERVER-01 en localhost: Conexión a máquina virtual"
++                             }
++                         ],
++    "OtherVirtualMachines":  [
++
++                             ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/identity-comparison.json b/audit-results/WF-INFRA-003.D/identity-comparison.json
+new file mode 100644
+index 0000000..640254a
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/identity-comparison.json
+@@ -0,0 +1,66 @@
++{
++  "fields": [
++    {
++      "field": "VmId",
++      "before": "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
++      "after": "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
++      "equal": true
++    },
++    {
++      "field": "DiskIdentifier",
++      "before": "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
++      "after": "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
++      "equal": true
++    },
++    {
++      "field": "VhdPath",
++      "before": "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
++      "after": "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
++      "equal": true
++    },
++    {
++      "field": "VhdCapacityBytes",
++      "before": 85899345920,
++      "after": 85899345920,
++      "equal": true
++    },
++    {
++      "field": "ProcessorCount",
++      "before": 4,
++      "after": 4,
++      "equal": true
++    },
++    {
++      "field": "MemoryStartupBytes",
++      "before": 8589934592,
++      "after": 8589934592,
++      "equal": true
++    },
++    {
++      "field": "DynamicMemoryEnabled",
++      "before": false,
++      "after": false,
++      "equal": true
++    },
++    {
++      "field": "SecureBoot",
++      "before": "On",
++      "after": "On",
++      "equal": true
++    },
++    {
++      "field": "SecureBootTemplate",
++      "before": "MicrosoftUEFICertificateAuthority",
++      "after": "MicrosoftUEFICertificateAuthority",
++      "equal": true
++    }
++  ],
++  "running": true,
++  "dvdEmpty": true,
++  "uefiUbuntuFirst": true,
++  "switch": "Default Switch",
++  "serverFingerprint": "SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg",
++  "userFingerprint": "SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4",
++  "fileHashesPreserved": true,
++  "externalServiceStatesAndListenerPidsEqual": true
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/implementation-report.md b/audit-results/WF-INFRA-003.D/implementation-report.md
+new file mode 100644
+index 0000000..202771c
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/implementation-report.md
+@@ -0,0 +1,11 @@
++# WF-INFRA-003.D — LISTO PARA AUDITORÍA
++
++C cerrada e integrada en ef5f29891116b8cd22ed9977c3e45213fefe27bf. 48 archivos staging explícito, 43 originales exactos/42 hashes, cachedcheck0; push/HEAD/PRIVATE/clean verificados. F01 resuelto, F02 DHCP y F03 persistencia validados en D, F04 sudo interactivo preservado.
++
++D ejecutó un único reboot limpio por PO con sudo, sin forzar/resetear host o invitado. Boot ID diferente, Ubuntu24.04.5 kernel6.8.0-151-generic operativo, mismohostname/wfadmin/zona/almacenamiento/swap. SSH arrancó por socket sin intervención manual. IP cambió: recuperación supervisada y nueva inscripción de identidad verificada; no modificación de SSH en servidor ni aceptación automática.
++
++Dos conexiones independientes y regresiones clave/root/oferta publickey satisfactorias. PO repitió sudo/sshd-t0 y siete controles contextuales reales. Claves/configuración/hash/permisos intactos. Hyper-V mantiene identidades y hardware, SecureBoot, DefaultSwitch, UEFI Ubuntu primero, DVD vacío y Running. Servicios externos y listeners5432/55432/3200 conservan estados/PIDs exactos antes/después; no auditoría profunda de datos externos.
++
++Dos muestras pasivas separadas157,321s, primera retrasada por verificación DHCP, no captura inmediata de inicio; cero unidades fallidas y sin carga artificial. No se presenta como capacidad máxima. Nuevos archivos solo D y runbook server-validation.md, sin staging/commit/push. Históricos/runbooks previos no modificados, ZIP C preservado.
++
++Limitaciones: comandos privilegiados/reboot por PO, salidas textuales sin códigos automáticos salvo sshd-t0 observado; tiempo exacto de disponibilidadSSH no medido por cambioDHCP; KVP no informó IP y se usó consola. Recursos medidos son transitorios. Auditoría independiente de D pendiente; ticket padre no cerrado, WF-INFRA-004 no iniciado.
+
+diff --git a/audit-results/WF-INFRA-003.D/integration-C-report.md b/audit-results/WF-INFRA-003.D/integration-C-report.md
+new file mode 100644
+index 0000000..717ef16
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/integration-C-report.md
+@@ -0,0 +1,8 @@
++# Integración de C — PASS
++
++Commit y baseline D: ef5f29891116b8cd22ed9977c3e45213fefe27bf.
++Mensaje: WF-INFRA-003.C: configure secure SSH access.
++main/origin/main y HEAD remoto coincidentes; GitHub PRIVATE, working tree limpio comprobados antes de D.
++48 archivos explícitos en staging; 43 originales preservados byte por byte y 42 hashes exactos en blobs. git diff --cached --check código 0, F01 resuelto. ZIP original intacto SHA256 940BE40EE2A8FB814FC3B8D636ED6BDC6020B5C90014C291B0B2DAF0AF0AFBF0.
++
++Auditoría aprobada: 15/15 conformes, 12 capturas y 41 reconstrucciones. Registro con anexo completo F01–F04 en docs/audits/WF-INFRA-003.C-final-audit.md. F02 DHCP/F03 persistencia pendientes en D; F04 sudo interactivo preservado. No se modificaron A/B ni informes históricos. Ticket padre no cerrado.
+
+diff --git a/audit-results/WF-INFRA-003.D/negative-no-key.txt b/audit-results/WF-INFRA-003.D/negative-no-key.txt
+new file mode 100644
+index 0000000..35c392c
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/negative-no-key.txt
+@@ -0,0 +1,79 @@
++Exit: 255
++OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
++debug1: Reading configuration data C:\\Users\\Leandro/.ssh/config
++debug1: C:\\Users\\Leandro/.ssh/config line 13: Applying options for wf-server-01
++debug2: resolve_canonicalize: hostname 172.19.119.149 is address
++debug1: Connecting to 172.19.119.149 [172.19.119.149] port 22.
++debug2: fd 3 setting O_NONBLOCK
++debug1: fd 3 clearing O_NONBLOCK
++debug1: Connection established.
++debug1: identity file C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519 type 3
++debug1: identity file C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519-cert type -1
++debug1: Local version string SSH-2.0-OpenSSH_for_Windows_9.5
++debug1: Remote protocol version 2.0, remote software version OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
++debug1: compat_banner: match: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20 pat OpenSSH* compat 0x04000000
++debug2: fd 3 setting O_NONBLOCK
++debug1: Authenticating to 172.19.119.149:22 as 'wfadmin'
++debug1: load_hostkeys: fopen C:\\Users\\Leandro/.ssh/known_hosts2: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts2: No such file or directory
++debug1: SSH2_MSG_KEXINIT sent
++debug1: SSH2_MSG_KEXINIT received
++debug2: local client KEXINIT proposal
++debug2: KEX algorithms: curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
++debug2: host key algorithms: ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
++debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512
++debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512
++debug2: compression ctos: none,zlib@openssh.com,zlib
++debug2: compression stoc: none,zlib@openssh.com,zlib
++debug2: languages ctos: 
++debug2: languages stoc: 
++debug2: first_kex_follows 0 
++debug2: reserved 0 
++debug2: peer server KEXINIT proposal
++debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
++debug2: host key algorithms: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
++debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
++debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
++debug2: compression ctos: none,zlib@openssh.com
++debug2: compression stoc: none,zlib@openssh.com
++debug2: languages ctos: 
++debug2: languages stoc: 
++debug2: first_kex_follows 0 
++debug2: reserved 0 
++debug1: kex: algorithm: curve25519-sha256
++debug1: kex: host key algorithm: ssh-ed25519
++debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
++debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
++debug1: expecting SSH2_MSG_KEX_ECDH_REPLY
++debug1: SSH2_MSG_KEX_ECDH_REPLY received
++debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
++debug1: load_hostkeys: fopen C:\\Users\\Leandro/.ssh/known_hosts2: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts2: No such file or directory
++debug1: Host '172.19.119.149' is known and matches the ED25519 host key.
++debug1: Found key in C:\\Users\\Leandro/.ssh/known_hosts:13
++debug1: ssh_packet_send2_wrapped: resetting send seqnr 3
++debug2: ssh_set_newkeys: mode 1
++debug1: rekey out after 134217728 blocks
++debug1: SSH2_MSG_NEWKEYS sent
++debug1: expecting SSH2_MSG_NEWKEYS
++debug1: ssh_packet_read_poll2: resetting read seqnr 3
++debug1: SSH2_MSG_NEWKEYS received
++debug2: ssh_set_newkeys: mode 0
++debug1: rekey in after 134217728 blocks
++debug1: Will attempt key: C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519 ED25519 SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4 explicit
++debug2: pubkey_prepare: done
++debug1: SSH2_MSG_EXT_INFO received
++debug1: kex_input_ext_info: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
++debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
++debug1: kex_ext_info_check_ver: ping@openssh.com=<0>
++debug2: service_accept: ssh-userauth
++debug1: SSH2_MSG_SERVICE_ACCEPT received
++debug1: Authentications that can continue: publickey
++debug1: No more authentication methods to try.
++wfadmin@172.19.119.149: Permission denied (publickey).
+
+diff --git a/audit-results/WF-INFRA-003.D/negative-root.txt b/audit-results/WF-INFRA-003.D/negative-root.txt
+new file mode 100644
+index 0000000..2b18799
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/negative-root.txt
+@@ -0,0 +1,86 @@
++Exit: 255
++OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
++debug1: Reading configuration data C:\\Users\\Leandro/.ssh/config
++debug1: C:\\Users\\Leandro/.ssh/config line 13: Applying options for wf-server-01
++debug2: resolve_canonicalize: hostname 172.19.119.149 is address
++debug1: Connecting to 172.19.119.149 [172.19.119.149] port 22.
++debug2: fd 3 setting O_NONBLOCK
++debug1: fd 3 clearing O_NONBLOCK
++debug1: Connection established.
++debug1: identity file C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519 type 3
++debug1: identity file C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519-cert type -1
++debug1: Local version string SSH-2.0-OpenSSH_for_Windows_9.5
++debug1: Remote protocol version 2.0, remote software version OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
++debug1: compat_banner: match: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20 pat OpenSSH* compat 0x04000000
++debug2: fd 3 setting O_NONBLOCK
++debug1: Authenticating to 172.19.119.149:22 as 'root'
++debug1: load_hostkeys: fopen C:\\Users\\Leandro/.ssh/known_hosts2: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts2: No such file or directory
++debug1: SSH2_MSG_KEXINIT sent
++debug1: SSH2_MSG_KEXINIT received
++debug2: local client KEXINIT proposal
++debug2: KEX algorithms: curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
++debug2: host key algorithms: ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
++debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512
++debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512
++debug2: compression ctos: none,zlib@openssh.com,zlib
++debug2: compression stoc: none,zlib@openssh.com,zlib
++debug2: languages ctos: 
++debug2: languages stoc: 
++debug2: first_kex_follows 0 
++debug2: reserved 0 
++debug2: peer server KEXINIT proposal
++debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
++debug2: host key algorithms: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
++debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
++debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
++debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
++debug2: compression ctos: none,zlib@openssh.com
++debug2: compression stoc: none,zlib@openssh.com
++debug2: languages ctos: 
++debug2: languages stoc: 
++debug2: first_kex_follows 0 
++debug2: reserved 0 
++debug1: kex: algorithm: curve25519-sha256
++debug1: kex: host key algorithm: ssh-ed25519
++debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
++debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
++debug1: expecting SSH2_MSG_KEX_ECDH_REPLY
++debug1: SSH2_MSG_KEX_ECDH_REPLY received
++debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
++debug1: load_hostkeys: fopen C:\\Users\\Leandro/.ssh/known_hosts2: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts: No such file or directory
++debug1: load_hostkeys: fopen __PROGRAMDATA__\\ssh/ssh_known_hosts2: No such file or directory
++debug1: Host '172.19.119.149' is known and matches the ED25519 host key.
++debug1: Found key in C:\\Users\\Leandro/.ssh/known_hosts:13
++debug1: ssh_packet_send2_wrapped: resetting send seqnr 3
++debug2: ssh_set_newkeys: mode 1
++debug1: rekey out after 134217728 blocks
++debug1: SSH2_MSG_NEWKEYS sent
++debug1: expecting SSH2_MSG_NEWKEYS
++debug1: ssh_packet_read_poll2: resetting read seqnr 3
++debug1: SSH2_MSG_NEWKEYS received
++debug2: ssh_set_newkeys: mode 0
++debug1: rekey in after 134217728 blocks
++debug2: get_agent_identities: ssh_agent_bind_hostkey: invalid format
++debug1: get_agent_identities: agent returned 2 keys
++debug1: Will attempt key: C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519 ED25519 SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4 explicit agent
++debug2: pubkey_prepare: done
++debug1: SSH2_MSG_EXT_INFO received
++debug1: kex_input_ext_info: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
++debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
++debug1: kex_ext_info_check_ver: ping@openssh.com=<0>
++debug2: service_accept: ssh-userauth
++debug1: SSH2_MSG_SERVICE_ACCEPT received
++debug1: Authentications that can continue: publickey
++debug1: Next authentication method: publickey
++debug1: Offering public key: C:\\Users\\Leandro/.ssh/website-factory-lab-ed25519 ED25519 SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4 explicit agent
++debug2: we sent a publickey packet, wait for reply
++debug1: Authentications that can continue: publickey
++debug2: we did not send a packet, disable method
++debug1: No more authentication methods to try.
++root@172.19.119.149: Permission denied (publickey).
+
+diff --git a/audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt b/audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt
+new file mode 100644
+index 0000000..bcb83fa
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt
+@@ -0,0 +1,4 @@
++Read-only probe with strict rejection of unknown host, no authentication or trust write.
++Expected refusal exit: 255
++debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
++Matches independent PO console fingerprint.
+
+diff --git a/audit-results/WF-INFRA-003.D/package-activity-preflight.txt b/audit-results/WF-INFRA-003.D/package-activity-preflight.txt
+new file mode 100644
+index 0000000..3db3d72
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/package-activity-preflight.txt
+@@ -0,0 +1,18 @@
++Read-only inspection of detected unattended-upgr PID, no stop/kill/restart.
++SSH exit: 0
++    PID COMMAND         COMMAND
++    744 unattended-upgr /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
++● unattended-upgrades.service - Unattended Upgrades Shutdown
++     Loaded: loaded (/usr/lib/systemd/system/unattended-upgrades.service; enabled; preset: enabled)
++     Active: active (running) since Thu 2026-11-26 22:23:38 -03; 3h 7min ago
++       Docs: man:unattended-upgrade(8)
++   Main PID: 744 (unattended-upgr)
++      Tasks: 2 (limit: 9415)
++     Memory: 23.7M (peak: 24.1M)
++        CPU: 67ms
++     CGroup: /system.slice/unattended-upgrades.service
++             └─744 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
++
++Nov 26 22:23:38 wf-server-01 systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
++No jobs running.
++
+
+diff --git a/audit-results/WF-INFRA-003.D/package-validation.json b/audit-results/WF-INFRA-003.D/package-validation.json
+new file mode 100644
+index 0000000..2c341e3
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/package-validation.json
+@@ -0,0 +1,15 @@
++{
++  "at": "2026-11-27T04:49:00.580Z",
++  "fileCount": 39,
++  "diffFiles": 37,
++  "scope": "Only D evidence and new server-validation runbook",
++  "trackedAndCachedDiffExit": 0,
++  "utf8AndPrivateKeyMarkerChecks": "PASS",
++  "historicalC42Hashes": "PRESERVED",
++  "originalCZip": "PRESERVED",
++  "zipVerification": "Performed after creation; final output reports size/count/hash and every-entry check",
++  "selfReferenceExclusions": [
++    "diff excludes itself and SHA256SUMS",
++    "SHA256SUMS excludes itself"
++  ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/persisted-file-hashes.json b/audit-results/WF-INFRA-003.D/persisted-file-hashes.json
+new file mode 100644
+index 0000000..d74021f
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/persisted-file-hashes.json
+@@ -0,0 +1,23 @@
++{
++  "before": [
++    {
++      "sha": "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
++      "path": "/etc/ssh/sshd_config.d/00-website-factory-lab.conf"
++    },
++    {
++      "sha": "95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81",
++      "path": "/home/wfadmin/.ssh/authorized_keys"
++    }
++  ],
++  "after": [
++    {
++      "sha": "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
++      "path": "/etc/ssh/sshd_config.d/00-website-factory-lab.conf"
++    },
++    {
++      "sha": "95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81",
++      "path": "/home/wfadmin/.ssh/authorized_keys"
++    }
++  ],
++  "unchanged": true
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/preflight-report.md b/audit-results/WF-INFRA-003.D/preflight-report.md
+new file mode 100644
+index 0000000..3832af0
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/preflight-report.md
+@@ -0,0 +1,7 @@
++# Preflight D — PASS
++
++C integrada/publicada en ef5f29891116b8cd22ed9977c3e45213fefe27bf; main/origin/main, PRIVATE y limpio antes de D. Inventario nativo conforme a identidades/hardware/firmware/Default Switch y DVD vacío; entrada Ubuntu primero. No Apply ni Verify original.
++
++Host RAM libre8,36GiB: VM ya Running, no se descontaron nuevamente8GiB. Disco proyectado tras máximo crecimiento restante182,66GiB >=40. Consola vmconnect disponible y PO confirmó consola de recuperación abierta y ausencia de administración concurrente. Solo otra PowerShell SSH inactiva.
++
++Invitado: sin jobs systemd ni unidades fallidas. PID744 unattended-upgrade-shutdown --wait-for-signal identificado como monitor, sin detenerlo. PO sudo lslocks mostró únicamente cron838 /run/crond.pid y multipathd385 /run/multipathd.pid; sin locks APT/dpkg. PO sudo sshd-t0, controles efectivos7 correctos antes de reboot. Resultados suministrados por PO, no stdout automático.
+
+diff --git a/audit-results/WF-INFRA-003.D/reboot-report.md b/audit-results/WF-INFRA-003.D/reboot-report.md
+new file mode 100644
+index 0000000..60a7067
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/reboot-report.md
+@@ -0,0 +1,9 @@
++# Reinicio único limpio — PASS
++
++PO ejecutó date: 2026-11-27T01:32:52-03:00 y sudo reboot. Broadcast del invitado: 2026-11-27T01:32:56-03:00. SSH se desconectó con Connection reset, esperado; no se usó esa desconexión sola como éxito. No reset forzado ni reinicio Windows.
++
++Boot ID antes f6cf7a04-3001-4d21-a153-ca14bb7e24e1; después7028d798-07b9-4058-961a-f999cb90e7ba, distinto. Hyper-V Running y uptime nuevo; consola mostró Ubuntu instalado sin ISO.
++
++Primer intento acotado SSH a IP histórica172.19.114.219 terminó timeout255. Consulta nativa no obtuvo IP por KVP, sin contacto; no se escaneó red ni modificó integración. Se pasó a consola supervisada antes de insistir automáticamente. PO mostró IP nueva172.19.119.149, gateway172.19.112.1 y fingerprint esperado por canal independiente. Actualización únicamente HostName del alias, previo control VM/disco y ausencia de colisión known_hosts. Probe ssh.exe estricto confirmó fingerprint y rechazó identidad desconocida sin autenticar. PO inscribió manualmente la misma clave para nueva IP y conectó. Entrada antigua preservada.
++
++No reparación/activación/reinicio manual de SSH ni segundo reboot. La espera dependió de intervención PO/DHCP; no se mide latencia exacta de disponibilidad del servicio ni se afirma recuperación en segundos. No bucles automáticos indefinidos; diagnóstico por consola, ningún segundo reinicio.
+
+diff --git a/audit-results/WF-INFRA-003.D/reconnection-attempt-01.json b/audit-results/WF-INFRA-003.D/reconnection-attempt-01.json
+new file mode 100644
+index 0000000..0620a29
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/reconnection-attempt-01.json
+@@ -0,0 +1,10 @@
++{
++  "checkedAt": "2026-11-27T04:33:38.457Z",
++  "durationMs": 5035,
++  "exit": 255,
++  "error": null,
++  "stdout": "",
++  "stderr": "ssh: connect to host 172.19.114.219 port 22: Connection timed out\r\n",
++  "manualActivation": false,
++  "rebootCommandByAgent": false
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/resource-baseline.json b/audit-results/WF-INFRA-003.D/resource-baseline.json
+new file mode 100644
+index 0000000..a6f3fda
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/resource-baseline.json
+@@ -0,0 +1,118 @@
++{
++  "conditions": "Passive samples, no artificial load or tools installed; first sample after supervised DHCP identity recovery, not immediate post-kernel startup",
++  "sampleIntervalSeconds": 157.321,
++  "samples": [
++    {
++      "guest": {
++        "timestampUtc": "2026-11-27T04:42:41.614965+00:00",
++        "os": "Ubuntu 24.04.5 LTS",
++        "kernel": "6.8.0-151-generic",
++        "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
++        "uptimeSeconds": 583.41,
++        "memory": {
++          "totalBytes": 8326254592,
++          "usedBytes": 464531456,
++          "availableBytes": 7861723136
++        },
++        "swap": {
++          "totalBytes": 4294963200,
++          "usedBytes": 0
++        },
++        "root": {
++          "totalBytes": 82843230208,
++          "usedBytes": 7291916288,
++          "availableBytes": 71296036864
++        },
++        "loadAverage": [
++          0,
++          0,
++          0
++        ],
++        "processes": [
++          "    PID COMMAND         %CPU %MEM",
++          "   1263 python3         25.0  0.1",
++          "   1192 systemd-timedat  4.1  0.0",
++          "   1186 systemd-hostnam  3.7  0.0",
++          "      1 systemd          0.1  0.1",
++          "    336 systemd-journal  0.0  0.1",
++          "    388 multipathd       0.0  0.3",
++          "    181 kworker/1:2-eve  0.0  0.0",
++          "     43 kworker/u8:1-ev  0.0  0.0",
++          "    967 systemd          0.0  0.1",
++          "     56 kworker/3:1-eve  0.0  0.0",
++          "    840 kworker/2:3-eve  0.0  0.0",
++          "    765 ModemManager     0.0  0.1",
++          "    746 unattended-upgr  0.0  0.2",
++          "    401 systemd-udevd    0.0  0.0",
++          "    178 kworker/u8:3-fl  0.0  0.0"
++        ],
++        "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
++        "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
++        "conditions": "Read-only baseline, no benchmark load; first sample after identity-safe reconnection, delayed by supervised DHCP verification"
++      },
++      "host": {
++        "CapturedAt": "2026-11-27T04:42:46.1352216Z",
++        "HostFreeMemoryBytes": 9546174464,
++        "HostFreeDiskBytes": 284482740224,
++        "VhdPhysicalBytes": 7889485824,
++        "MemoryAssignedBytes": 8589934592
++      }
++    },
++    {
++      "guest": {
++        "timestampUtc": "2026-11-27T04:45:18.935871+00:00",
++        "os": "Ubuntu 24.04.5 LTS",
++        "kernel": "6.8.0-151-generic",
++        "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
++        "uptimeSeconds": 740.72,
++        "memory": {
++          "totalBytes": 8326254592,
++          "usedBytes": 479109120,
++          "availableBytes": 7847145472
++        },
++        "swap": {
++          "totalBytes": 4294963200,
++          "usedBytes": 0
++        },
++        "root": {
++          "totalBytes": 82843230208,
++          "usedBytes": 7291887616,
++          "availableBytes": 71296065536
++        },
++        "loadAverage": [
++          0,
++          0,
++          0
++        ],
++        "processes": [
++          "    PID COMMAND         %CPU %MEM",
++          "   1369 python3         50.0  0.1",
++          "   1116 sshd             0.1  0.0",
++          "      1 systemd          0.0  0.1",
++          "    336 systemd-journal  0.0  0.1",
++          "    388 multipathd       0.0  0.3",
++          "    181 kworker/1:2-eve  0.0  0.0",
++          "     43 kworker/u8:1-ev  0.0  0.0",
++          "    840 kworker/2:3-eve  0.0  0.0",
++          "     56 kworker/3:1-cgr  0.0  0.0",
++          "    967 systemd          0.0  0.1",
++          "   1001 kworker/3:3-eve  0.0  0.0",
++          "   1117 bash             0.0  0.0",
++          "    765 ModemManager     0.0  0.1",
++          "    746 unattended-upgr  0.0  0.2",
++          "    704 polkitd          0.0  0.1"
++        ],
++        "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
++        "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
++        "conditions": "Second passive sample after SSH recovery and supervised sudo checks; no load generation, no service changes"
++      },
++      "host": {
++        "CapturedAt": "2026-11-27T04:45:23.8153089Z",
++        "HostFreeMemoryBytes": 9687019520,
++        "HostFreeDiskBytes": 284481638400,
++        "VhdPhysicalBytes": 7889485824,
++        "MemoryAssignedBytes": 8589934592
++      }
++    }
++  ]
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/resource-baseline.md b/audit-results/WF-INFRA-003.D/resource-baseline.md
+new file mode 100644
+index 0000000..518785c
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/resource-baseline.md
+@@ -0,0 +1,20 @@
++# Baseline pasivo Ubuntu + OpenSSH
++
++No prueba de capacidad máxima. Sin Docker/Coolify, instalaciones de herramientas o carga artificial. Primera muestra después de recuperar SSH con identidad verificada; el trámite DHCP demoró esa captura (uptime 583.41s). Segunda muestra 157.3s después, actividad estabilizada.
++
++| Métrica | Muestra 1 | Muestra 2 |
++|---|---|---|
++| UTC | 2026-11-27T04:42:41.614965+00:00 | 2026-11-27T04:45:18.935871+00:00 |
++| Uptime s | 583.41 | 740.72 |
++| RAM usada MiB | 443.0 | 456.9 |
++| RAM disponible GiB | 7.32 | 7.31 |
++| Swap usada bytes | 0 | 0 |
++| Raíz usada GiB | 6.79 | 6.79 |
++| Raíz disponible GiB | 66.40 | 66.40 |
++| Load average | 0/0/0 | 0/0/0 |
++| VHDX físico GiB | 7.35 | 7.35 |
++| Hyper-V RAM asignada GiB | 8.00 | 8.00 |
++| Host RAM libre GiB | 8.89 | 9.02 |
++| Host disco libre GiB | 264.95 | 264.94 |
++
++Ubuntu Ubuntu 24.04.5 LTS, kernel 6.8.0-151-generic, RAM total 7.75 GiB, swap total 4.00 GiB. Cero unidades fallidas en ambas muestras. Procesos/servicios y valores exactos en JSON; mediciones transitorias y redondeos de GiB, no SLA.
+
+diff --git a/audit-results/WF-INFRA-003.D/resource-sample-1.json b/audit-results/WF-INFRA-003.D/resource-sample-1.json
+new file mode 100644
+index 0000000..d826b25
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/resource-sample-1.json
+@@ -0,0 +1,47 @@
++{
++  "timestampUtc": "2026-11-27T04:42:41.614965+00:00",
++  "os": "Ubuntu 24.04.5 LTS",
++  "kernel": "6.8.0-151-generic",
++  "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
++  "uptimeSeconds": 583.41,
++  "memory": {
++    "totalBytes": 8326254592,
++    "usedBytes": 464531456,
++    "availableBytes": 7861723136
++  },
++  "swap": {
++    "totalBytes": 4294963200,
++    "usedBytes": 0
++  },
++  "root": {
++    "totalBytes": 82843230208,
++    "usedBytes": 7291916288,
++    "availableBytes": 71296036864
++  },
++  "loadAverage": [
++    0,
++    0,
++    0
++  ],
++  "processes": [
++    "    PID COMMAND         %CPU %MEM",
++    "   1263 python3         25.0  0.1",
++    "   1192 systemd-timedat  4.1  0.0",
++    "   1186 systemd-hostnam  3.7  0.0",
++    "      1 systemd          0.1  0.1",
++    "    336 systemd-journal  0.0  0.1",
++    "    388 multipathd       0.0  0.3",
++    "    181 kworker/1:2-eve  0.0  0.0",
++    "     43 kworker/u8:1-ev  0.0  0.0",
++    "    967 systemd          0.0  0.1",
++    "     56 kworker/3:1-eve  0.0  0.0",
++    "    840 kworker/2:3-eve  0.0  0.0",
++    "    765 ModemManager     0.0  0.1",
++    "    746 unattended-upgr  0.0  0.2",
++    "    401 systemd-udevd    0.0  0.0",
++    "    178 kworker/u8:3-fl  0.0  0.0"
++  ],
++  "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
++  "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
++  "conditions": "Read-only baseline, no benchmark load; first sample after identity-safe reconnection, delayed by supervised DHCP verification"
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/resource-sample-2.json b/audit-results/WF-INFRA-003.D/resource-sample-2.json
+new file mode 100644
+index 0000000..814f100
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/resource-sample-2.json
+@@ -0,0 +1,47 @@
++{
++  "timestampUtc": "2026-11-27T04:45:18.935871+00:00",
++  "os": "Ubuntu 24.04.5 LTS",
++  "kernel": "6.8.0-151-generic",
++  "bootId": "7028d798-07b9-4058-961a-f999cb90e7ba",
++  "uptimeSeconds": 740.72,
++  "memory": {
++    "totalBytes": 8326254592,
++    "usedBytes": 479109120,
++    "availableBytes": 7847145472
++  },
++  "swap": {
++    "totalBytes": 4294963200,
++    "usedBytes": 0
++  },
++  "root": {
++    "totalBytes": 82843230208,
++    "usedBytes": 7291887616,
++    "availableBytes": 71296065536
++  },
++  "loadAverage": [
++    0,
++    0,
++    0
++  ],
++  "processes": [
++    "    PID COMMAND         %CPU %MEM",
++    "   1369 python3         50.0  0.1",
++    "   1116 sshd             0.1  0.0",
++    "      1 systemd          0.0  0.1",
++    "    336 systemd-journal  0.0  0.1",
++    "    388 multipathd       0.0  0.3",
++    "    181 kworker/1:2-eve  0.0  0.0",
++    "     43 kworker/u8:1-ev  0.0  0.0",
++    "    840 kworker/2:3-eve  0.0  0.0",
++    "     56 kworker/3:1-cgr  0.0  0.0",
++    "    967 systemd          0.0  0.1",
++    "   1001 kworker/3:3-eve  0.0  0.0",
++    "   1117 bash             0.0  0.0",
++    "    765 ModemManager     0.0  0.1",
++    "    746 unattended-upgr  0.0  0.2",
++    "    704 polkitd          0.0  0.1"
++  ],
++  "failedUnits": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
++  "services": "Id=ssh.socket\nActiveState=active\nUnitFileState=enabled\n\nId=ssh.service\nActiveState=active\nUnitFileState=disabled\n",
++  "conditions": "Second passive sample after SSH recovery and supervised sudo checks; no load generation, no service changes"
++}
+
+diff --git a/audit-results/WF-INFRA-003.D/resource-sample-command.txt b/audit-results/WF-INFRA-003.D/resource-sample-command.txt
+new file mode 100644
+index 0000000..b16e351
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/resource-sample-command.txt
+@@ -0,0 +1,6 @@
++python3 read-only collector; command retained for reproducible second sample.
++import json,datetime,os,subprocess
++m=subprocess.check_output(['free','-b'],text=True).splitlines()
++mem=m[1].split(); swap=m[2].split(); d=os.statvfs('/')
++r={'timestampUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'os':subprocess.check_output(['lsb_release','-ds'],text=True).strip(),'kernel':os.uname().release,'bootId':open('/proc/sys/kernel/random/boot_id').read().strip(),'uptimeSeconds':float(open('/proc/uptime').read().split()[0]),'memory':{'totalBytes':int(mem[1]),'usedBytes':int(mem[2]),'availableBytes':int(mem[6])},'swap':{'totalBytes':int(swap[1]),'usedBytes':int(swap[2])},'root':{'totalBytes':d.f_blocks*d.f_frsize,'usedBytes':(d.f_blocks-d.f_bfree)*d.f_frsize,'availableBytes':d.f_bavail*d.f_frsize},'loadAverage':os.getloadavg(),'processes':subprocess.check_output(['ps','-eo','pid,comm,%cpu,%mem','--sort=-%cpu'],text=True).splitlines()[:16],'failedUnits':subprocess.check_output(['systemctl','--failed','--no-pager'],text=True),'services':subprocess.check_output(['systemctl','show','ssh.socket','ssh.service','-p','Id','-p','ActiveState','-p','UnitFileState'],text=True),'conditions':'Read-only baseline, no benchmark load; first sample after identity-safe reconnection, delayed by supervised DHCP verification'}
++print(json.dumps(r))
+
+diff --git a/audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png b/audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..5ddf6036d83fa22dc1e48c0615de5a107d08284f
+GIT binary patch
+literal 69979
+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
+za4GXIl?hG{edG~Kp26Fj>I#V&Jfsuz3a}|eF)%0D;2mB!HFouT4<#RQ9f0ge90Vo2
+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
+
+literal 0
+HcmV?d00001
+
+
+diff --git a/audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png b/audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..019bbbae5f835db9403d0ae394e84d32df394b53
+GIT binary patch
+literal 54967
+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
+z+zO%dT_oWQ3V|Erqj@Q<QTrO+_Z2F@Z{Qz@%0D?_Hq08PS?=30#Wn+JjE%vzQX03#
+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
+M`;|N2^sBf3Z!GAQI{*Lx
+
+literal 0
+HcmV?d00001
+
+
+diff --git a/audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt b/audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt
+new file mode 100644
+index 0000000..5d1e830
+--- /dev/null
++++ b/audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt
+@@ -0,0 +1,5 @@
++Postboot first PO session: wf-server-01 / wfadmin / 7028d798-07b9-4058-961a-f999cb90e7ba.
++Agent strict alias session after trusted DHCP enrollment: exit0, known Ed25519 expected, authenticated publickey. Socket enabled/active and service active without activation commands.
++Fingerprints unchanged: host SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg; authorized user SHA256:d9gmvwUbct3z5qxp8xa0/qq4J9TA6VdKLmZSu0Yd/+4. Hashes snippet/authorized_keys unchanged, permissions700/600 and snippet root644.
++PO repeated sudo-k/-v interactively after reboot, sshd-t exit0, contextual sshd-T with userwfadmin addr/host172.19.112.1 (SSH_CONNECTION actual). Seven controls match. No passwords recorded, no NOPASSWD.
++Alias changed only IP as authorized, not security policy; no server repair.
+
+diff --git a/docs/runbooks/server-validation.md b/docs/runbooks/server-validation.md
+new file mode 100644
+index 0000000..4b464fd
+--- /dev/null
++++ b/docs/runbooks/server-validation.md
+@@ -0,0 +1,29 @@
++# Validación y persistencia del servidor
++
++Estado operativo comprobado en WF-INFRA-003.D, pendiente auditoría independiente. Ubuntu24.04.5 LTS/kernel6.8.0-151-generic, wf-server-01/wfadmin; 4vCPU, RAM fija8GiB, VHDX dinámico80GiB, GPT/EFI/ext4, swapfile4GiB, zona America/Argentina/Tucuman. SecureBootOn, DVD vacío, UEFI Ubuntu primero. AliasSSH wf-server-01, IP observada después de reboot172.19.119.149, DHCP no permanente. Padre pendiente de auditoría final y cierre.
++
++## Reinicio controlado
++
++Solo bajo ticket autorizado: comprobar VM ID b5e212ab-c1a1-4a1a-8e16-e47e627fd619 y DiskIdentifier C8D34136-C112-45BC-AA9F-A43A9F1B786D, firmware/hardware y consolaHyperV disponible; confirmar ausencia de administración concurrente, jobs críticos y locksAPT/dpkg. Host VMyaRunning: no restar nuevamente8GiB de RAM; medir reserva y disco considerando crecimiento máximo. Capturar guest/BootID/claves/hashsnippet/socket/recursos. PO ejecuta date y un único sudo reboot con contraseña local, sin almacenarla. No Reset-VM/TurnOff, segundo reinicio automático o Apply.
++
++## Recuperación DHCP e identidad
++
++Comprobar Running y reconectar SSH estricto con timeout. Si no recupera en plazo inicial5min, detener automatización y usar consola; nunca escanear red. En D la IPcambió y se pasó a consola tras primer timeout. Obtener ip-br/route y fingerprint Ed25519 por consola; confirmar VM/disco y conflictosknown_hosts. Solo actualizar HostName del alias, preservando otras configuraciones. Nueva inscripción requiere PO y comparación exacta SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg; no StrictHostKeyChecking=no ni eliminar entradas ajenas. Cliente normal siempreStrictHostKeyChecking=yes.
++
++## Comprobaciones posteriores
++
++BootID distinto acredita arranque real. Registrar hostnamectl/os-release/kernel/uptime/timedatectl/red/rutas/lsblk/findmnt/df/free/swapon/socket/servicio/failedunits. Comparar identidades, claves, permisos y hashsnippet. Exigir recuperaciónSSHsinactivación manual; si requiere reparación, FAIL y STOP, no corregir automáticamente.
++
++Repetir positiva y segunda sesión independientes, negativa sin clave con oferta servidor solo publickey y negativa root. PO sudo-k/-v, sshd-t0 y sshd-T-C con usuario/IPorigen/host reales; siete directivas de C intactas. Sin NOPASSWD o modificaciones de políticas.
++
++## Baseline sin carga
++
++Dos muestras pasivas UTC con uptime,RAM/swap,raíz,load,procesos/servicios/unidadesfallidas y métricasHyperV/host. En D intervalo157,321s; primera muestra tras recuperación supervisada, no inicio inmediato. Valores exactos resource-baseline.json y tablaMD. No instalar herramientas ni generar carga; no prueba de capacidad máxima.
++
++## Recuperación y siguientes etapas
++
++ConsolaHyperV y sudo original disponibles. Si identidadcambia, bootfalla o SSHrequiere reparación: conservar evidencia y solicitar diagnóstico específico, sin reinicios/reparaciones repetidas. DefaultSwitch puede cambiarIP y KVP no siempre informa; consola es canal de recuperación verificado.
++
++Precondiciones para Docker/Coolify: auditoría independiente favorable y cierre autorizado del padre, ticketWF-INFRA-004 explícito, recursos vigentes, aislamiento/redes/persistencia/recuperación definidos. D no instalaDocker/Coolify/Traefik ni autoriza esa etapa. No modificarWSL/DockerDesktop/Karmica, firewall/router o swap/discos.
++
++Evidencias en audit-results/WF-INFRA-003.D/, incluidas limitaciones de medición y comandosPO. Los runbooks históricos previos no fueron alterados.
+

@@ -1,0 +1,6 @@
+python3 read-only collector; command retained for reproducible second sample.
+import json,datetime,os,subprocess
+m=subprocess.check_output(['free','-b'],text=True).splitlines()
+mem=m[1].split(); swap=m[2].split(); d=os.statvfs('/')
+r={'timestampUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'os':subprocess.check_output(['lsb_release','-ds'],text=True).strip(),'kernel':os.uname().release,'bootId':open('/proc/sys/kernel/random/boot_id').read().strip(),'uptimeSeconds':float(open('/proc/uptime').read().split()[0]),'memory':{'totalBytes':int(mem[1]),'usedBytes':int(mem[2]),'availableBytes':int(mem[6])},'swap':{'totalBytes':int(swap[1]),'usedBytes':int(swap[2])},'root':{'totalBytes':d.f_blocks*d.f_frsize,'usedBytes':(d.f_blocks-d.f_bfree)*d.f_frsize,'availableBytes':d.f_bavail*d.f_frsize},'loadAverage':os.getloadavg(),'processes':subprocess.check_output(['ps','-eo','pid,comm,%cpu,%mem','--sort=-%cpu'],text=True).splitlines()[:16],'failedUnits':subprocess.check_output(['systemctl','--failed','--no-pager'],text=True),'services':subprocess.check_output(['systemctl','show','ssh.socket','ssh.service','-p','Id','-p','ActiveState','-p','UnitFileState'],text=True),'conditions':'Read-only baseline, no benchmark load; first sample after identity-safe reconnection, delayed by supervised DHCP verification'}
+print(json.dumps(r))

@@ -1,0 +1,23 @@
+{
+  "before": [
+    {
+      "sha": "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
+      "path": "/etc/ssh/sshd_config.d/00-website-factory-lab.conf"
+    },
+    {
+      "sha": "95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81",
+      "path": "/home/wfadmin/.ssh/authorized_keys"
+    }
+  ],
+  "after": [
+    {
+      "sha": "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
+      "path": "/etc/ssh/sshd_config.d/00-website-factory-lab.conf"
+    },
+    {
+      "sha": "95c535f344fa494ecef8a65742effb06d1da45b474dccb09ea348c733cd56e81",
+      "path": "/home/wfadmin/.ssh/authorized_keys"
+    }
+  ],
+  "unchanged": true
+}

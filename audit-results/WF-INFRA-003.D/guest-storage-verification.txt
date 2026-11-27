@@ -1,0 +1,2 @@
+Source: guest-before.txt/guest-after.txt and persisted-file-hashes.json.
+Postboot GPT disk80G, EFI vfat /boot/efi, root ext4 /dev/sda2, UUIDs unchanged. Swapfile /swap.img4GiB, used0, timezone America/Argentina/Tucuman. No partition/swap changes. DVD empty and successful installed login.

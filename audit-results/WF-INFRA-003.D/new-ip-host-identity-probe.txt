@@ -1,0 +1,4 @@
+Read-only probe with strict rejection of unknown host, no authentication or trust write.
+Expected refusal exit: 255
+debug1: Server host key: ssh-ed25519 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg
+Matches independent PO console fingerprint.

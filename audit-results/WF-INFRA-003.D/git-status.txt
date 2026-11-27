@@ -1,0 +1,44 @@
+main/origin/main, baseline D and verified remote ef5f29891116b8cd22ed9977c3e45213fefe27bf. PRIVATE. Clean before D.
+Final:
+## main...origin/main
+?? audit-results/WF-INFRA-003.D/SHA256SUMS.txt
+?? audit-results/WF-INFRA-003.D/acceptance-checklist.md
+?? audit-results/WF-INFRA-003.D/authentication-regressions.md
+?? audit-results/WF-INFRA-003.D/boot-id-comparison.json
+?? audit-results/WF-INFRA-003.D/dhcp-alias-update.json
+?? audit-results/WF-INFRA-003.D/external-resources-after.json
+?? audit-results/WF-INFRA-003.D/external-resources-before.json
+?? audit-results/WF-INFRA-003.D/files-manifest.txt
+?? audit-results/WF-INFRA-003.D/focused.diff
+?? audit-results/WF-INFRA-003.D/git-status.txt
+?? audit-results/WF-INFRA-003.D/guest-after.txt
+?? audit-results/WF-INFRA-003.D/guest-before.txt
+?? audit-results/WF-INFRA-003.D/guest-network-verification.txt
+?? audit-results/WF-INFRA-003.D/guest-storage-verification.txt
+?? audit-results/WF-INFRA-003.D/host-resource-sample-1.json
+?? audit-results/WF-INFRA-003.D/host-resource-sample-2.json
+?? audit-results/WF-INFRA-003.D/hyperv-after.json
+?? audit-results/WF-INFRA-003.D/hyperv-before.json
+?? audit-results/WF-INFRA-003.D/identity-comparison.json
+?? audit-results/WF-INFRA-003.D/implementation-report.md
+?? audit-results/WF-INFRA-003.D/integration-C-report.md
+?? audit-results/WF-INFRA-003.D/negative-no-key.txt
+?? audit-results/WF-INFRA-003.D/negative-root.txt
+?? audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt
+?? audit-results/WF-INFRA-003.D/package-activity-preflight.txt
+?? audit-results/WF-INFRA-003.D/package-validation.json
+?? audit-results/WF-INFRA-003.D/persisted-file-hashes.json
+?? audit-results/WF-INFRA-003.D/preflight-report.md
+?? audit-results/WF-INFRA-003.D/reboot-report.md
+?? audit-results/WF-INFRA-003.D/reconnection-attempt-01.json
+?? audit-results/WF-INFRA-003.D/resource-baseline.json
+?? audit-results/WF-INFRA-003.D/resource-baseline.md
+?? audit-results/WF-INFRA-003.D/resource-sample-1.json
+?? audit-results/WF-INFRA-003.D/resource-sample-2.json
+?? audit-results/WF-INFRA-003.D/resource-sample-command.txt
+?? audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png
+?? audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png
+?? audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt
+?? docs/runbooks/server-validation.md
+
+Tracked and cached diffs empty (exit0). D untracked; no staging/commit/push. Parent not closed; no WF-INFRA-004.

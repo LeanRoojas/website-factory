@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-27T04:40:42.106Z",
+  "oldIP": "172.19.114.219",
+  "newIP": "172.19.119.149",
+  "source": "PO Hyper-V console ip/route/host fingerprint",
+  "hostFingerprint": "SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg",
+  "vmAndDiskVerified": true,
+  "configPath": "C:\\Users\\Leandro\\.ssh\\config",
+  "previousHash": "adf550ad624cad7ea0f3ba93198ca553ccee25a6c9508220c770bf8c37f17696",
+  "newHash": "cd27a2121814574b97cd13714f84d1b066f863f28678f342e22452ac617d4bad",
+  "onlyHostNameChanged": true,
+  "knownHostsModified": false,
+  "sshServerModified": false
+}
