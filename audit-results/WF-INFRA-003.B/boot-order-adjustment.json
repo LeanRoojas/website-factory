@@ -1,0 +1,14 @@
+﻿{
+    "CapturedAt":  "2026-11-27T01:23:32.4061066Z",
+    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+    "StateBefore":  "Off",
+    "ShutdownMethod":  "PO executed sudo poweroff in guest; Off confirmed by host",
+    "Action":  "Set-VMFirmware -FirstBootDevice existing verified VHDX",
+    "FirstBootPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+    "SecureBoot":  "On",
+    "DvdPath":  null,
+    "IsoFilePreserved":  true,
+    "ProjectedHostMemoryBytes":  10248900608,
+    "ConservativeProjectedDiskBytes":  197254983680
+}

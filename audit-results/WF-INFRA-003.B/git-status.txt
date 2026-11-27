@@ -1,0 +1,38 @@
+Repository: C:\Dev\WebsiteFactory\website-factory
+Branch/upstream: main / origin/main
+A integration: 94c5fbe653f7b20f5b281421f2d0c847302a34ba
+Current HEAD and verified remote: 60ba9d7cf43ae113c57d8cce11e43a6145702ae8
+PRIVATE verified. Before B: clean.
+Final local state:
+## main...origin/main
+?? audit-results/WF-INFRA-003.B/SHA256SUMS.txt
+?? audit-results/WF-INFRA-003.B/acceptance-checklist.md
+?? audit-results/WF-INFRA-003.B/boot-order-adjustment.json
+?? audit-results/WF-INFRA-003.B/files-manifest.txt
+?? audit-results/WF-INFRA-003.B/focused.diff
+?? audit-results/WF-INFRA-003.B/git-status.txt
+?? audit-results/WF-INFRA-003.B/guest-network-verification.txt
+?? audit-results/WF-INFRA-003.B/guest-storage-verification.txt
+?? audit-results/WF-INFRA-003.B/guest-system-verification.txt
+?? audit-results/WF-INFRA-003.B/hyperv-after.json
+?? audit-results/WF-INFRA-003.B/hyperv-before.json
+?? audit-results/WF-INFRA-003.B/hyperv-started.json
+?? audit-results/WF-INFRA-003.B/hyperv-uefi-stop-observation.json
+?? audit-results/WF-INFRA-003.B/implementation-report.md
+?? audit-results/WF-INFRA-003.B/installation-decisions.md
+?? audit-results/WF-INFRA-003.B/iso-hash-verification.txt
+?? audit-results/WF-INFRA-003.B/package-validation.json
+?? audit-results/WF-INFRA-003.B/preflight-report.md
+?? audit-results/WF-INFRA-003.B/preflight-verify.json
+?? audit-results/WF-INFRA-003.B/screenshots/01-storage-plan.png
+?? audit-results/WF-INFRA-003.B/screenshots/02-installation-complete.png
+?? audit-results/WF-INFRA-003.B/screenshots/03-installed-login.png
+?? audit-results/WF-INFRA-003.B/screenshots/04-guest-system.png
+?? audit-results/WF-INFRA-003.B/screenshots/05-guest-storage-swap.png
+?? audit-results/WF-INFRA-003.B/screenshots/06-guest-timezone-network-ssh.png
+?? audit-results/WF-INFRA-003.B/screenshots/07-clean-shutdown.png
+?? audit-results/WF-INFRA-003.B/screenshots/08-final-gpt-after-disk-boot.png
+?? audit-results/WF-INFRA-003.B/validation-report.md
+
+Tracked diff HEAD: empty, exit 0. Cached diff: empty, exit 0.
+No staging/commit/push of B. Original A ZIP preserved; historical manifest refers to original runbook in first A commit/ZIP, not its approved revised version.

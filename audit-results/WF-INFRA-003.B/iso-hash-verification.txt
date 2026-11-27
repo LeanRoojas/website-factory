@@ -1,0 +1,5 @@
+UTC: 2026-11-27T00:52:22.4536489Z
+ISO: C:\Dev\ISO\ubuntu-24.04.5-live-server-amd64.iso
+Local SHA256: 97F3D7FFB032C3EB3B23D2C8BE9CC76E60C2C1F2C0146BA5BA9FE01CAFAE0FD8
+Authenticated expected SHA256: 97f3d7ffb032c3eb3b23d2c8be9cc76e60c2c1f2c0146ba5ba9fe01cafae0fd8
+Exact comparison: PASS. Trust chain: approved A ZIP and valid official signature.

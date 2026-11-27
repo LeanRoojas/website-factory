@@ -1,0 +1,33 @@
+WF-INFRA-003.B — almacenamiento observado en consola del PO
+Fuentes: screenshots/01-storage-plan.png, 05-guest-storage-swap.png y 08-final-gpt-after-disk-boot.png. Transcripción focalizada; no exit codes capturados.
+
+Resumen del instalador antes de escritura:
+Único disco local 80.000G. ESP/boot EFI 1.049G FAT32; raíz 78.948G ext4. Sin LVM/LUKS en resumen. Se solicitó ver diálogo de formateo; el PO continuó y mostró perfil de usuario, por lo que no se dispone de captura de ese diálogo ni de su pulsación. El resultado instalado y único VHDX conectado quedaron verificados después.
+
+lsblk -f:
+sda1 vfat FAT32 UUID 6EE7-C882 montado /boot/efi
+sda2 ext4 1.0 UUID dcef3f38-f84e-4166-b7c6-5b0650abad63 montado /
+
+findmnt / (corregido tras typo findmt):
+/ /dev/sda2 ext4 rw,relatime
+
+df -h (extracto):
+/dev/sda2 78G 6.8G 67G 10% /
+/dev/sda1 1.1G 6.2M 1.1G 1% /boot/efi
+
+free -h:
+Mem total 7.8Gi; used 419Mi; free 7.3Gi; available 7.3Gi
+Swap total 4.0Gi; used 0B; free 4.0Gi
+
+swapon --show:
+NAME TYPE SIZE USED PRIO
+/swap.img file 4G 0B -2
+Diferencia frente al objetivo inicial 2 GiB: STOP y consulta; PO autorizó conservar 4 GiB. No se cambió swap ni particiones.
+
+Después de apagado limpio y reinicio desde disco, lsblk -o NAME,SIZE,TYPE,FSTYPE,PTTYPE,MOUNTPOINTS:
+NAME SIZE TYPE FSTYPE PTTYPE MOUNTPOINTS
+sda 80G disk gpt
+sda1 1G part vfat gpt /boot/efi
+sda2 78.9G part ext4 gpt /
+sr0 1024M rom
+GPT y raíz directa ext4 confirmados; no capas LVM/LUKS. El DVD vacío está acreditado adicionalmente desde Hyper-V. Diferencias de redondeo entre GiB del instalador y df/lsblk no se consideran cambios de capacidad.

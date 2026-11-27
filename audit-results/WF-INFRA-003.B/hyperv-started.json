@@ -1,0 +1,9 @@
+﻿{
+    "CapturedAt":  "2026-11-27T00:53:25.5053230Z",
+    "Action":  "Start-VM exclusively WF-SERVER-01; vmconnect launched",
+    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+    "State":  "Running",
+    "ConsoleProcessId":  36724,
+    "InstallerScreenObserved":  false,
+    "InstallationCompleted":  false
+}

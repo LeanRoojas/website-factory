@@ -1,5 +1,15 @@
 # Ubuntu Server: instalación manual supervisada
 
+## Estado final aprobado de B y transición a C
+
+B está instalada, verificada y aprobada por auditoría independiente: 12 PASS y 1 N/A autorizado, sin hallazgos bloqueantes. El cierre integrado/publicado se hace efectivo al verificar el commit de integración. Los pasos de instalación siguientes conservan contexto del plan inicial; no deben repetirse sobre esta VM instalada.
+
+Perfil final: Ubuntu Server 24.04.5 LTS estándar, wf-server-01, wfadmin, America/Argentina/Tucuman; GPT/UEFI con EFI y raíz ext4, sin LVM/LUKS; swapfile /swap.img de 4 GiB autorizado en lugar del objetivo inicial de 2 GiB. OpenSSH no se instaló en B porque no podía deshabilitarse la autenticación por contraseña desde esa pantalla; el PO autorizó diferir instalación y configuración segura a C. No habilitar acceso remoto inseguro para seguir el plan original.
+
+VM Running, DVD vacío, ISO preservada y Secure Boot On. Orden efectivo aprobado: entrada UEFI Ubuntu (\EFI\ubuntu\shimx64.efi), VHDX existente y DVD vacío. El PO aprobó conservar la entrada Ubuntu delante del dispositivo; no forzar otra corrección de firmware. Arranque instalado y tabla GPT observados tras apagado limpio y reinicio. No ejecutar Apply.
+
+WF-INFRA-003.C ahora está autorizado exclusivamente después de verificar esta integración de B. Incluye OpenSSH seguro, clave dedicada con passphrase introducida por el PO y comprobaciones remotas; no reiniciar, modificar hardware/swap/redes ni iniciar D. Las evidencias históricas de A/B y sus manifiestos permanecen inmutables; el runbook actualizado es documentación operativa posterior.
+
 WF-INFRA-003.A integrada y publicada en `94c5fbe653f7b20f5b281421f2d0c847302a34ba`. El Product Owner aprobó la auditoría y este perfil de WF-INFRA-003.B. Este segundo cambio documental corrige caracteres dañados y registra las decisiones aprobadas; no altera retrospectivamente los informes ni el manifiesto histórico de A. Las operaciones B aquí descritas son PROPUESTAS hasta que sus resultados se observen y registren en `audit-results/WF-INFRA-003.B/`.
 
 ## 1. Perfil aprobado de instalación B
@@ -15,10 +25,10 @@ WF-INFRA-003.A integrada y publicada en `94c5fbe653f7b20f5b281421f2d0c847302a34b
 | Disco | Exclusivamente el VHDX dinámico existente de 80 GiB |
 | Particionado | Guiado GPT/UEFI, EFI administrada por el instalador, raíz ext4 con el espacio restante |
 | LVM / cifrado | Sin LVM y sin LUKS |
-| Swap | Swapfile objetivo de 2 GiB; si el resultado difiere, documentar y pedir decisión antes de modificar |
-| Paquetes | OpenSSH Server; sin paquetes ni snaps opcionales |
-| SSH inicial | No importar claves de GitHub u otras cuentas; sin root remoto. Deshabilitar autenticación por contraseña desde el instalador si está disponible; administrar por consola hasta C |
-| SSH final | Generación/incorporación de claves y validación remota definitiva exclusivamente en WF-INFRA-003.C, todavía sin autorización |
+| Swap | Swapfile final de 4 GiB, aprobado por el PO; no modificar |
+| Paquetes | OpenSSH omitido en B por aprobación del PO; reservado a C. Sin paquetes ni snaps opcionales |
+| SSH inicial | B terminó sin OpenSSH. Administración por consola hasta la configuración segura de C |
+| SSH final | Instalación segura, clave dedicada y pruebas remotas en C, autorizado tras verificar integración de B |
 
 Las pantallas y su orden varían según el instalador. No asumir valores predeterminados ni equivalencia exacta de etiquetas. Si propone almacenamiento diferente o no permite garantizar una configuración SSH inicial segura, informar y detenerse antes de confirmar/habilitar acceso remoto.
 

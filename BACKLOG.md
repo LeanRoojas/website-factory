@@ -152,3 +152,9 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Estado: CERRADO E INTEGRADO, efectivo tras publicación y verificación del commit autorizado. Auditoría externa favorable y aprobación expresa del PO; registro en docs/audits/WF-INFRA-003.A-final-audit.md.
 - Evidencia histórica inmutable: audit-results/WF-INFRA-003.A/ y ZIP original aprobado; 25 archivos y 24 hashes coincidentes. ISO autenticada, Verify 21/21 y VM Off.
 - WF-INFRA-003.B: AUTORIZADO; no iniciar antes de verificar integración/publicación de A y el segundo commit de perfil aprobado. Instalación manual supervisada sobre el VHDX existente; sin claves nuevas, C o servicios posteriores.
+
+## WF-INFRA-003.B — Cierre aprobado y transición autorizada a C
+
+Esta sección actualiza estados históricos anteriores. B: CERRADO E INTEGRADO efectivo tras publicar/verificar el commit autorizado. Auditoría independiente favorable aprobada por PO: 12 PASS, 1 N/A por OpenSSH diferido a C, cero bloqueantes, 27 hashes y ocho capturas revisados. Registro: docs/audits/WF-INFRA-003.B-final-audit.md. Ubuntu 24.04.5 LTS instalado/operativo; identidad VM/VHDX, 4 vCPU/8 GiB/80 GiB y Secure Boot preservados. GPT/EFI/ext4 sin LVM/LUKS, swapfile 4 GiB aprobado; entrada UEFI Ubuntu primero aprobada, DVD vacío y arranque desde disco confirmado.
+
+WF-INFRA-003.C: AUTORIZADO solo después de verificar integración/publicación de B. OpenSSH seguro y clave Ed25519 dedicada con passphrase local del PO, sin habilitar autenticación remota insegura durante instalación. Las nuevas evidencias/runbook de C no se publicarán antes de auditoría. No se declara C implementado. D y Docker Engine/Coolify/Traefik permanecen sin autorización. Sin reiniciar VM, Apply ni cambios en proyectos externos.

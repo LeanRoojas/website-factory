@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-11-27T01:32:40.284Z",
+  "fileCount": 28,
+  "diffCoverageCount": 26,
+  "trackedDiffExit": 0,
+  "cachedDiffExit": 0,
+  "diffCheckExit": 0,
+  "scope": "Only untracked evidence B",
+  "textEncoding": "PASS",
+  "privateKeyAndLiteralCredentialScan": "PASS (heuristic, screenshots reviewed in conversation)",
+  "aOriginalZipPreserved": true,
+  "aHistoricalManifestHashes": 24,
+  "originalRunbookVerifiedInFirstACommit": true,
+  "diffSelfAndHashManifestExcluded": true,
+  "shaManifestSelfExcluded": true,
+  "zipVerification": "Performed after archive creation; final output records count, size, SHA256 and per-entry verification"
+}

@@ -1,0 +1,36 @@
+WF-INFRA-003.B — resultados observados en consola local del PO
+Fuente: screenshots/04-guest-system.png, 06-guest-timezone-network-ssh.png, 08-final-gpt-after-disk-boot.png. Transcripción focalizada, no captura automática de stdout ni de exit codes.
+
+cat /etc/os-release (comando corregido tras error de ruta inicial):
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+
+uname -r (corregido tras usar /r por error):
+6.8.0-151-generic
+
+hostnamectl:
+Static hostname: wf-server-01
+Chassis: vm
+Virtualization: microsoft
+Operating System: Ubuntu 24.04.5 LTS
+Kernel: Linux 6.8.0-151-generic
+Architecture: x86-64
+Hardware Vendor: Microsoft Corporation
+Hardware Model: Virtual Machine
+Firmware Version: Hyper-V UEFI Release v4.1
+
+id:
+uid=1000(wfadmin) gid=1000(wfadmin)
+groups=1000(wfadmin),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+La pertenencia lxd es una salida observada de id; no se interpreta como un snap LXD instalado o un servicio verificado.
+
+timedatectl inicial: Etc/UTC. Tras instrucción autorizada sudo timedatectl set-timezone America/Argentina/Tucuman, el PO informó el cambio y la captura posterior confirmó:
+Time zone: America/Argentina/Tucuman (-03, -0300)
+System clock synchronized: yes
+NTP service: active
+RTC in local TZ: no
+
+No contraseñas solicitadas, capturadas ni transcritas. Acceso con usuario wfadmin y ejecución en consola observados en capturas. El agente no inició sesión remota ni ejecutó comandos dentro del invitado. Pantalla de login y lsblk posterior al reinicio prueban arranque instalado; no se confunde estado Running de Hyper-V con prueba de login.

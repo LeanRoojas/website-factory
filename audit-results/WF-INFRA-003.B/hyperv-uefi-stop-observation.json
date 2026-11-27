@@ -1,0 +1,58 @@
+﻿{
+    "CapturedAt":  "2026-11-27T01:29:00.2334564Z",
+    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+    "State":  "Running",
+    "Generation":  2,
+    "ProcessorCount":  4,
+    "MemoryStartupBytes":  8589934592,
+    "DynamicMemoryEnabled":  false,
+    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+    "VhdPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+    "VhdType":  "Dynamic",
+    "VhdCapacityBytes":  85899345920,
+    "VhdFileSizeBytes":  7721713664,
+    "SecureBoot":  "On",
+    "SecureBootTemplate":  "MicrosoftUEFICertificateAuthority",
+    "Dvd":  [
+                {
+                    "Path":  null,
+                    "ControllerNumber":  0,
+                    "ControllerLocation":  1
+                }
+            ],
+    "BootOrder":  [
+                      {
+                          "Description":  "Ubuntu",
+                          "FirmwarePath":  "HD(1,GPT,EB93BEFD-098D-4046-9B11-607ACC268242,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi",
+                          "BootType":  "File",
+                          "DevicePath":  null
+                      },
+                      {
+                          "Description":  "EFI SCSI Device",
+                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,0)",
+                          "BootType":  "Drive",
+                          "DevicePath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx"
+                      },
+                      {
+                          "Description":  "EFI SCSI Device",
+                          "FirmwarePath":  "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7FBBA66027A1A33C4492B5FFC9DD7D6985)/Scsi(0,1)",
+                          "BootType":  "Drive",
+                          "DevicePath":  null
+                      }
+                  ],
+    "Network":  [
+                    {
+                        "SwitchName":  "Default Switch",
+                        "MacAddress":  "00155D016801",
+                        "DynamicMacAddressEnabled":  true,
+                        "IPAddresses":  [
+
+                                        ]
+                    }
+                ],
+    "IsoFilePreserved":  true,
+    "Status":  "STOP pending PO decision on UEFI Ubuntu file entry ahead of VHDX",
+    "OtherVirtualMachines":  [
+
+                             ]
+}

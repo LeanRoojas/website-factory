@@ -1,0 +1,20 @@
+WF-INFRA-003.B — red y SSH observados en consola local del PO
+Fuente: screenshots/06-guest-timezone-network-ssh.png. Transcripción focalizada, no prueba remota.
+
+ip -br address:
+lo UNKNOWN 127.0.0.1/8 ::1/128
+eth0 UP 172.19.116.116/20 metric 100 fe80::215:5dff:fe01:6801/64
+
+ip route:
+default via 172.19.112.1 dev eth0 proto dhcp src 172.19.116.116 metric 100
+172.19.112.0/20 dev eth0 proto kernel scope link src 172.19.116.116 metric 100
+172.19.112.1 dev eth0 proto dhcp scope link src 172.19.116.116 metric 100
+
+Instalador había mostrado otra IP DHCP (172.19.120.70/20). No se promete IP permanente. Hyper-V confirma única NIC en Default Switch. MAC dinámica 00155D016801: el snapshot inicial Off mostraba ceros antes de su asignación; no hubo Set-VMNetworkAdapter ni cambio manual de MAC.
+
+systemctl status ssh --no-pager:
+Unit ssh.service could not be found.
+
+La pantalla SSH no permitía desmarcar autenticación por contraseña sin importar claves. Se detuvo y el PO autorizó omitir OpenSSH y trasladarlo a C. No se importaron claves ni habilitó SSH deliberadamente. Ausencia de ssh.service observada; no se afirma una auditoría exhaustiva de paquetes, listeners o toda forma de acceso remoto. sudo sshd -t y sudo sshd -T: N/A, NO EJECUTADOS al no instalar OpenSSH, conforme cambio aprobado. Validación remota por clave: C, NO EJECUTADA.
+
+Sin cambios en firewall/router/exposición pública/red Windows. Dirección IPv4 privada y Default Switch comprobados; no se realizó escaneo externo ni prueba de acceso desde Internet.
