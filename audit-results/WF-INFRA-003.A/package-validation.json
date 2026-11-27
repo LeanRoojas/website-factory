@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-11-27T00:08:00.067Z",
+  "trackedDiffExit": 0,
+  "cachedDiffExit": 0,
+  "diffCheckExit": 0,
+  "scopeCheck": "PASS",
+  "newMarkdownWhitespace": "PASS",
+  "privateKeyAndPasswordAssignmentScan": "PASS",
+  "fileCount": 25,
+  "diffCoverageCount": 23,
+  "diffSelfExcluded": true,
+  "hashManifestSelfExcluded": true,
+  "archiveVerification": "Performed after creating ZIP; result reported in final console output, not claimed here"
+}

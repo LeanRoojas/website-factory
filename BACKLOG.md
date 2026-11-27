@@ -1,4 +1,4 @@
-﻿# Backlog
+# Backlog
 
 Cada ejecución requiere alcance autorizado y revisión; las dependencias no autorizan ejecución automática. Estados al 2026-11-25. Criterios futuros son condiciones de cierre, no pruebas ya ejecutadas.
 
@@ -59,8 +59,7 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Objetivo: Administrar servidor privado.
 - Alcance: Instalar Ubuntu, usuario de gestión y SSH por clave.
 - Dependencias: WF-INFRA-002.
-- Estado: PENDIENTE.
-- Precondición pendiente: comprobar autenticidad de la ISO contra una fuente oficial confiable antes de instalar el invitado. El hash local validado en WF-INFRA-002 no sustituye esa comprobación. Este ticket no tiene autorización de ejecución.
+- Estado: EN CURSO por autorización expresa del PO. A aprobada para cierre e integración/publicación; B autorizada solo después de verificar ambos commits documentales de A. C (claves SSH y validación remota) permanece pendiente. La autenticidad de la ISO quedó acreditada en A; no se sustituye por un hash local sin firma.
 - Criterios de aceptación: Versión e ISO verificadas, SSH desde host probado, credenciales fuera de Git y acceso privado documentado.
 
 ## WF-INFRA-004 — Docker Engine y Coolify
@@ -147,3 +146,9 @@ Subticket histórico WF-CORE-001.1 — Audit Remediation: CERRADO E INTEGRADO ju
 - Estado: PENDIENTE.
 - Criterios de aceptación: Perfil válido genera build trazable, inválido falla claramente, reproducibilidad y QA probados con revisión humana.
 
+
+## WF-INFRA-003.A — Preparación de instalación
+
+- Estado: CERRADO E INTEGRADO, efectivo tras publicación y verificación del commit autorizado. Auditoría externa favorable y aprobación expresa del PO; registro en docs/audits/WF-INFRA-003.A-final-audit.md.
+- Evidencia histórica inmutable: audit-results/WF-INFRA-003.A/ y ZIP original aprobado; 25 archivos y 24 hashes coincidentes. ISO autenticada, Verify 21/21 y VM Off.
+- WF-INFRA-003.B: AUTORIZADO; no iniciar antes de verificar integración/publicación de A y el segundo commit de perfil aprobado. Instalación manual supervisada sobre el VHDX existente; sin claves nuevas, C o servicios posteriores.

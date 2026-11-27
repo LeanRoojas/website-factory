@@ -14,3 +14,9 @@ Hito de repositorio WF-CORE-002: CERRADO Y PUBLICADO con autorización expresa d
 
 Cada fase requiere evidencia y auditoría antes de aprobación. La dependencia de backups antes de desplegar Karmica protege su persistencia; no se migra una base existente para probar el laboratorio. No se continúa con WF-INFRA-002 sin aprobación expresa.
 
+
+## WF-INFRA-003 — Estado vigente por aprobación del PO
+
+Esta sección actualiza las referencias históricas anteriores a WF-INFRA-003 pendiente. WF-INFRA-002 fue cerrado, publicado y verificado independientemente según el contexto aprobado. WF-INFRA-003.A: auditoría favorable aprobada; CERRADO E INTEGRADO efectivo tras publicar y verificar el commit autorizado. Registro: docs/audits/WF-INFRA-003.A-final-audit.md. ISO exacta autenticada mediante firma y checksum oficiales, Verify Conformant 21/21, VM Off e identidades originales preservadas.
+
+WF-INFRA-003.B autorizado exclusivamente para instalación manual supervisada, después de verificar integración de A y el segundo commit documental de perfil aprobado. No se declara Ubuntu instalado ni B completada. Repetir preflight y capacidad; credenciales solo por consola del PO. WF-INFRA-003.C (claves SSH y validación remota), Docker Engine, Coolify y Traefik permanecen sin autorización. No ejecutar Apply.

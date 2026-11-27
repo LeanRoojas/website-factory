@@ -1,0 +1,18 @@
+﻿{
+    "CapturedAt":  "2026-11-27T00:04:44.6529800Z",
+    "Administrator":  true,
+    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+    "VmState":  "Off",
+    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+    "VhdPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+    "VhdSizeBytes":  85899345920,
+    "VhdFileSizeBytes":  4194304,
+    "FreeMemoryBytes":  17741455360,
+    "ProjectedHostMemoryBytes":  9151520768,
+    "MinimumHostMemoryBytes":  4294967296,
+    "MemoryPass":  true,
+    "FreeDiskBytes":  291076595712,
+    "ConservativeProjectedDiskBytes":  205177249792,
+    "MinimumDiskBytes":  42949672960,
+    "DiskPass":  true
+}

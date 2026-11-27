@@ -54,3 +54,9 @@ Las evidencias de A, del Apply inicial fallido de B y de B.1 permanecen intactas
 
 WF-INFRA-003 PENDIENTE y sin autorización de ejecución. La autenticidad oficial de la ISO debe comprobarse contra una fuente confiable antes de instalar Ubuntu; la coincidencia del SHA256 local solo acredita identidad respecto a las pruebas previas. No se instalaron Ubuntu, SSH, Docker Engine ni Coolify; no se modificaron proyectos externos ni configuraciones globales.
 
+
+## WF-INFRA-003 — Estado vigente por aprobación del PO
+
+Esta sección actualiza las referencias históricas anteriores a WF-INFRA-003 pendiente. WF-INFRA-002 fue cerrado, publicado y verificado independientemente según el contexto aprobado. WF-INFRA-003.A: auditoría favorable aprobada; CERRADO E INTEGRADO efectivo tras publicar y verificar el commit autorizado. Registro: docs/audits/WF-INFRA-003.A-final-audit.md. ISO exacta autenticada mediante firma y checksum oficiales, Verify Conformant 21/21, VM Off e identidades originales preservadas.
+
+WF-INFRA-003.B autorizado exclusivamente para instalación manual supervisada, después de verificar integración de A y el segundo commit documental de perfil aprobado. No se declara Ubuntu instalado ni B completada. Repetir preflight y capacidad; credenciales solo por consola del PO. WF-INFRA-003.C (claves SSH y validación remota), Docker Engine, Coolify y Traefik permanecen sin autorización. No ejecutar Apply.
