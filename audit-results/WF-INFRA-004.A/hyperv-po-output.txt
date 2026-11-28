@@ -1,0 +1,26 @@
+Name                  : WF-SERVER-01
+Id                    : b5e212ab-c1a1-4a1a-8e16-e47e627fd619
+State                 : Running
+Generation            : 2
+ProcessorCount        : 4
+MemoryStartup         : 8589934592
+Path                  : C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01\WF-SERVER-01
+ConfigurationLocation : C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01\WF-SERVER-01
+
+
+
+
+
+Path           : C:\Dev\WebsiteFactory\lab\virtual-machines\WF-SERVER-01\WF-SERVER-01.vhdx
+DiskIdentifier : C8D34136-C112-45BC-AA9F-A43A9F1B786D
+VhdType        : Dynamic
+Size           : 85899345920
+FileSize       : 8124366848
+
+
+
+
+Name           SwitchType Id
+----           ---------- --
+WSL              Internal baf3428f-0467-45b2-9bcd-b9bcd8e2bf6d
+Default Switch   Internal c08cb7b8-9b3c-408e-8e30-5e16a3aeb444

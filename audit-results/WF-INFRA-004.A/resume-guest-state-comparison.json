@@ -1,0 +1,14 @@
+﻿[
+    {
+        "Path":  "/var/lib/dpkg/status",
+        "Previous":  "667e72334b6a5ab5926d77e2c098bb538ae127312e751e0b5653da4e7d427651",
+        "Current":  "667e72334b6a5ab5926d77e2c098bb538ae127312e751e0b5653da4e7d427651",
+        "Equal":  true
+    },
+    {
+        "Path":  "/etc/ssh/sshd_config.d/00-website-factory-lab.conf",
+        "Previous":  "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
+        "Current":  "6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584",
+        "Equal":  true
+    }
+]

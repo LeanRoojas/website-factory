@@ -1,0 +1,111 @@
+﻿{
+    "CapturedUtc":  "2026-11-27T18:05:39Z",
+    "SampleType":  "Passive; no load generation",
+    "HistoricalBaseline0":  {
+                                "GuestUsedMiB":  456.9,
+                                "GuestAvailableGiB":  7.31,
+                                "RootUsedGiB":  6.79,
+                                "RootAvailableGiB":  66.4,
+                                "SwapUsedBytes":  0,
+                                "VhdPhysicalGiB":  7.35,
+                                "FailedUnits":  0,
+                                "HostAvailableGiB":  9.02,
+                                "HostDiskAvailableGiB":  264.94,
+                                "Source":  "audit-results/WF-INFRA-003.D/resource-baseline.json; preserved"
+                            },
+    "Current":  {
+                    "GuestMemoryTotalBytes":  8326254592,
+                    "GuestMemoryUsedBytes":  500064256,
+                    "GuestMemoryAvailableBytes":  7826190336,
+                    "SwapBytes":  4294963200,
+                    "SwapUsedBytes":  0,
+                    "RootTotalBytes":  82843230208,
+                    "RootUsedBytes":  7314882560,
+                    "RootAvailableBytes":  71273070592,
+                    "LoadAverage":  [
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                    "FailedUnits":  0,
+                    "Host":  {
+                                 "TotalMemoryKiB":  32630488,
+                                 "FreeMemoryKiB":  7909860,
+                                 "DiskC":  {
+                                               "Size":  1023498833920,
+                                               "FreeSpace":  283406327808
+                                           }
+                             },
+                    "VhdPhysicalBytes":  8124366848,
+                    "VhdMeasurementStatus":  "PASS: native evidence supplied by PO, capture timestamp not provided",
+                    "GuestSource":  "guest-after-apt-raw.txt",
+                    "HostSource":  "host-network-resources.json"
+                },
+    "ProposedMeasurements":  [
+                                 "Baseline1: Ubuntu+Docker",
+                                 "Baseline2: Ubuntu+Docker+Coolify",
+                                 "Baseline3: platform+Traefik",
+                                 "Baseline4: disposable app"
+                             ],
+    "ProposedThresholds":  {
+                               "HostAvailableMemoryMinGiB":  4,
+                               "HostDiskReserveGiB":  40,
+                               "GuestAvailableMemoryWarningGiB":  2,
+                               "GuestAvailableMemoryStopGiB":  1,
+                               "GuestDiskWarningFreePercent":  25,
+                               "GuestDiskStopFreeGiB":  20,
+                               "HostCpuWarningSustainedPercent":  80,
+                               "GuestLoadWarningSustained":  4,
+                               "SwapWarning":  "sustained growth or swap I/O; capacity is not free RAM",
+                               "BuildTemporaryReserveGiB":  15
+                           },
+    "Policy":  "Proposals, not official requirements or capacity certification. Existing VM allocation is not subtracted a second time.",
+    "ResumeSample":  {
+                         "GuestCapturedUtc":  "2026-11-27T18:53:17Z",
+                         "GuestMemoryTotalBytes":  8326254592,
+                         "GuestMemoryUsedBytes":  486408192,
+                         "GuestMemoryAvailableBytes":  7839846400,
+                         "SwapBytes":  4294963200,
+                         "SwapUsedBytes":  0,
+                         "RootTotalBytes":  82843230208,
+                         "RootUsedBytes":  7314960384,
+                         "RootAvailableBytes":  71272992768,
+                         "LoadAverage":  [
+                                             0,
+                                             0,
+                                             0
+                                         ],
+                         "FailedUnits":  0,
+                         "HostCapturedUtc":  "2026-11-27T18:52:29.6005221Z",
+                         "Host":  {
+                                      "TotalMemoryKiB":  32630488,
+                                      "FreeMemoryKiB":  5736564,
+                                      "DiskC":  {
+                                                    "Size":  1023498833920,
+                                                    "FreeSpace":  283081797632
+                                                }
+                                  },
+                         "VhdPhysicalBytes":  8124366848,
+                         "GuestSource":  "guest-resume-raw.txt",
+                         "HostSource":  "host-resource-resume.json",
+                         "VhdSource":  "hyperv-po-output.txt",
+                         "Sampling":  "Non-atomic passive samples; no load generated"
+                     },
+    "ReserveAssessment":  {
+                              "HostAvailableMemoryBytes":  5874241536,
+                              "HostMemoryMinimumBytes":  4294967296,
+                              "HostMemoryStatus":  "PASS",
+                              "HostFreeDiskBytes":  283081797632,
+                              "RemainingVhdGrowthBytes":  77774979072,
+                              "ProjectedHostFreeDiskBytes":  205306818560,
+                              "HostDiskMinimumBytes":  42949672960,
+                              "HostDiskStatus":  "PASS",
+                              "GuestFreeBytes":  71272992768,
+                              "GuestTemporaryBuildBudgetBytes":  16106127360,
+                              "GuestFreeAfterBudgetBytes":  55166865408,
+                              "GuestFreeMinimumBytes":  21474836480,
+                              "GuestDiskStatus":  "PASS",
+                              "DoubleSubtractExistingVmMemory":  false,
+                              "Caveat":  "Capacity budget only; additional VHDX metadata/checkpoints/exports need their own margin and authorization; remeasure before B"
+                          }
+}

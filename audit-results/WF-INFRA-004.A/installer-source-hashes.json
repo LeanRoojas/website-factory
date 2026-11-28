@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Url":  "https://raw.githubusercontent.com/coollabsio/coolify/fb4bf6a3671e423e02e93591cd339b80f008d4f3/scripts/install.sh",
+        "Path":  "C:\\Users\\Leandro\\AppData\\Local\\Temp\\WF-INFRA-004.A-analysis-3725f962d0534bfaa33296fb827ace21\\scripts_install.sh",
+        "SHA256":  "E882A112D2273794FC25672737CCC1EE8A52079E6A864B503593CA7214324B3A",
+        "Status":  200
+    },
+    {
+        "Url":  "https://raw.githubusercontent.com/coollabsio/coolify/fb4bf6a3671e423e02e93591cd339b80f008d4f3/scripts/upgrade.sh",
+        "Path":  "C:\\Users\\Leandro\\AppData\\Local\\Temp\\WF-INFRA-004.A-analysis-3725f962d0534bfaa33296fb827ace21\\scripts_upgrade.sh",
+        "SHA256":  "D99CC100CE9E706D691980591AAB6DEE238EEA59710EC8ABACC84AEDB79973D7",
+        "Status":  200
+    },
+    {
+        "Url":  "https://raw.githubusercontent.com/coollabsio/coolify/fb4bf6a3671e423e02e93591cd339b80f008d4f3/docker-compose.yml",
+        "Path":  "C:\\Users\\Leandro\\AppData\\Local\\Temp\\WF-INFRA-004.A-analysis-3725f962d0534bfaa33296fb827ace21\\docker-compose.yml",
+        "SHA256":  "2532EE9258E10AD4E86CB3C2B46C29FE9329F5A0DACE0F7DA410744FEEC279BD",
+        "Status":  200
+    },
+    {
+        "Url":  "https://raw.githubusercontent.com/coollabsio/coolify/fb4bf6a3671e423e02e93591cd339b80f008d4f3/docker-compose.prod.yml",
+        "Path":  "C:\\Users\\Leandro\\AppData\\Local\\Temp\\WF-INFRA-004.A-analysis-3725f962d0534bfaa33296fb827ace21\\docker-compose.prod.yml",
+        "SHA256":  "96C2CDAC4146AB8F62A607FB4902A764AA95392EEF6079B896530CEC955919D9",
+        "Status":  200
+    },
+    {
+        "Url":  "https://raw.githubusercontent.com/coollabsio/coolify/fb4bf6a3671e423e02e93591cd339b80f008d4f3/.env.production",
+        "Path":  "C:\\Users\\Leandro\\AppData\\Local\\Temp\\WF-INFRA-004.A-analysis-3725f962d0534bfaa33296fb827ace21\\.env.production",
+        "SHA256":  "7895E54F7C9D40063E76AFEC9B35839048D91E5C3B5107D64EA49EF6987C304A",
+        "Status":  200
+    }
+]

@@ -1,0 +1,13 @@
+dpkg-query: no packages found matching docker-ce
+dpkg-query: no packages found matching docker-ce-cli
+dpkg-query: no packages found matching docker.io
+dpkg-query: no packages found matching containerd
+dpkg-query: no packages found matching containerd.io
+dpkg-query: no packages found matching podman
+dpkg-query: no packages found matching docker-compose-plugin
+dpkg-query: no packages found matching docker-buildx-plugin
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+sudo: a password is required
+sudo: a password is required

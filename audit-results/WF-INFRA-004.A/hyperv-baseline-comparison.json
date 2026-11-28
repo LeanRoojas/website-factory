@@ -1,0 +1,91 @@
+﻿{
+    "EvidenceOrigin":  "PO supplied native PowerShell output in chat; exact capture time and exit codes not provided",
+    "HistoricalSource":  "audit-results/WF-INFRA-003.D/hyperv-after.json and approved ticket path contract",
+    "Checks":  [
+                   {
+                       "Property":  "Name",
+                       "Expected":  "WF-SERVER-01",
+                       "Observed":  "WF-SERVER-01",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "VmId",
+                       "Expected":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                       "Observed":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "State",
+                       "Expected":  "Running",
+                       "Observed":  "Running",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "Generation",
+                       "Expected":  2,
+                       "Observed":  2,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "ProcessorCount",
+                       "Expected":  4,
+                       "Observed":  4,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "MemoryStartupBytes",
+                       "Expected":  8589934592,
+                       "Observed":  8589934592,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "ConfigurationPath",
+                       "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                       "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "ConfigurationLocation",
+                       "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                       "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "VhdPath",
+                       "Expected":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                       "Observed":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "DiskIdentifier",
+                       "Expected":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+                       "Observed":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "VhdType",
+                       "Expected":  "Dynamic",
+                       "Observed":  "Dynamic",
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "VhdCapacityBytes",
+                       "Expected":  85899345920,
+                       "Observed":  85899345920,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Property":  "DefaultSwitchInventory",
+                       "Expected":  "Default Switch / Internal",
+                       "Observed":  "Default Switch / Internal",
+                       "Status":  "PASS"
+                   }
+               ],
+    "HistoricalVhdPhysicalBytes":  7889485824,
+    "CurrentVhdPhysicalBytes":  8124366848,
+    "PhysicalDeltaBytes":  234881024,
+    "PhysicalDeltaStatus":  "EXPECTED VARIABLE METRIC, not an identity mismatch",
+    "SwitchIdHistoricalComparison":  "NOT RUN: historical source has SwitchName, not SwitchId",
+    "VmAdapterAssociation":  "Not directly requeried; historical adapter MAC matches current eth0 and Default Switch routes",
+    "AllComparedProperties":  "PASS"
+}

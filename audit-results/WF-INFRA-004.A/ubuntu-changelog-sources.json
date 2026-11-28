@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Package":  "systemd",
+        "Url":  "https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/systemd_255.4-1ubuntu8.19/changelog",
+        "Status":  200,
+        "SHA256":  "19D3392B2C3E3D4FD9457CCE643ED0C3ECE90EBFE11DEA58A1415769729D1DE7"
+    },
+    {
+        "Package":  "apparmor",
+        "Url":  "https://changelogs.ubuntu.com/changelogs/pool/main/a/apparmor/apparmor_4.0.1really4.0.1-0ubuntu0.24.04.9/changelog",
+        "Status":  200,
+        "SHA256":  "58E49D958727AE574904469817BB70CF421D29E09B42E630650501786F9DB7C9"
+    },
+    {
+        "Package":  "sqlite3",
+        "Url":  "https://changelogs.ubuntu.com/changelogs/pool/main/s/sqlite3/sqlite3_3.45.1-1ubuntu2.11/changelog",
+        "Status":  200,
+        "SHA256":  "71EEDD6AD22BA293502DEC765A1C256C1B2CA38F4E1EE781ACE374531021FA35"
+    },
+    {
+        "Package":  "netplan.io",
+        "Url":  "https://changelogs.ubuntu.com/changelogs/pool/main/n/netplan.io/netplan.io_1.1.2-8ubuntu1~24.04.3/changelog",
+        "Status":  200,
+        "SHA256":  "AFEBF50B178336602D9B580429BB2C052BD6D9D62313F8FFD8573072D1A2125F"
+    },
+    {
+        "Package":  "glib2.0",
+        "Url":  "https://changelogs.ubuntu.com/changelogs/pool/main/g/glib2.0/glib2.0_2.80.0-6ubuntu3.10/changelog",
+        "Status":  200,
+        "SHA256":  "93E1BEEF865470DCB7CCF7F8989F818D15A8E9A39436225998D27A1D88670AFB"
+    }
+]

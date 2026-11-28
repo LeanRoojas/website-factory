@@ -1,0 +1,60 @@
+
+COMMAND=date --utc --iso-8601=seconds
+2026-11-27T18:53:17+00:00
+EXIT=0
+
+COMMAND=hostname
+wf-server-01
+EXIT=0
+
+COMMAND=ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg root@wf-server-01 (ED25519)
+EXIT=0
+
+COMMAND=nproc
+4
+EXIT=0
+
+COMMAND=free -b
+               total        used        free      shared  buff/cache   available
+Mem:      8326254592   486408192  7461748736     4087808   625025024  7839846400
+Swap:     4294963200           0  4294963200
+EXIT=0
+
+COMMAND=df -B1 -T /
+Filesystem     Type   1B-blocks       Used   Available Use% Mounted on
+/dev/sda2      ext4 82843230208 7314960384 71272992768  10% /
+EXIT=0
+
+COMMAND=uptime
+ 15:53:17 up  1:21,  3 users,  load average: 0.00, 0.00, 0.00
+EXIT=0
+
+COMMAND=systemctl is-system-running
+running
+EXIT=0
+
+COMMAND=systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+EXIT=0
+
+COMMAND=sha256sum /var/lib/dpkg/status /etc/ssh/sshd_config.d/00-website-factory-lab.conf
+667e72334b6a5ab5926d77e2c098bb538ae127312e751e0b5653da4e7d427651  /var/lib/dpkg/status
+6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584  /etc/ssh/sshd_config.d/00-website-factory-lab.conf
+EXIT=0
+
+COMMAND=ip -j address
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP","LOWER_UP"],"mtu":65536,"qdisc":"noqueue","operstate":"UNKNOWN","group":"default","txqlen":1000,"link_type":"loopback","address":"00:00:00:00:00:00","broadcast":"00:00:00:00:00:00","addr_info":[{"family":"inet","local":"127.0.0.1","prefixlen":8,"scope":"host","label":"lo","valid_life_time":4294967295,"preferred_life_time":4294967295},{"family":"inet6","local":"::1","prefixlen":128,"scope":"host","noprefixroute":true,"valid_life_time":4294967295,"preferred_life_time":4294967295}]},{"ifindex":2,"ifname":"eth0","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"mq","operstate":"UP","group":"default","txqlen":1000,"link_type":"ether","address":"00:15:5d:01:68:01","broadcast":"ff:ff:ff:ff:ff:ff","addr_info":[{"family":"inet","local":"172.19.118.37","prefixlen":20,"metric":100,"broadcast":"172.19.127.255","scope":"global","dynamic":true,"label":"eth0","valid_life_time":81508,"preferred_life_time":81508},{"family":"inet6","local":"fe80::215:5dff:fe01:6801","prefixlen":64,"scope":"link","valid_life_time":4294967295,"preferred_life_time":4294967295}]}]
+EXIT=0
+
+COMMAND=ip -j route
+[{"dst":"default","gateway":"172.19.112.1","dev":"eth0","protocol":"dhcp","prefsrc":"172.19.118.37","metric":100,"flags":[]},{"dst":"172.19.112.0/20","dev":"eth0","protocol":"kernel","scope":"link","prefsrc":"172.19.118.37","metric":100,"flags":[]},{"dst":"172.19.112.1","dev":"eth0","protocol":"dhcp","scope":"link","prefsrc":"172.19.118.37","metric":100,"flags":[]}]
+EXIT=0
+ABSENT=/etc/docker
+ABSENT=/var/lib/docker
+ABSENT=/var/lib/containerd
+ABSENT=/data/coolify
+
+READONLY_RESUME_COMPLETE

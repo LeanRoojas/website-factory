@@ -1,0 +1,13 @@
+﻿{
+    "CapturedUtc":  "2026-11-27T18:52:31.3999958Z",
+    "LsRemote":  "1ad7b58cc7abdc4ea658f09312ad536f94e665ef\trefs/heads/main",
+    "LsRemoteExit":  0,
+    "Repository":  {
+                       "defaultBranchRef":  {
+                                                "name":  "main"
+                                            },
+                       "isPrivate":  true,
+                       "nameWithOwner":  "LeanRoojas/website-factory"
+                   },
+    "RepoViewExit":  0
+}

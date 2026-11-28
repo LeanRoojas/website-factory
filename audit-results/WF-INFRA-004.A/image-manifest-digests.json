@@ -1,0 +1,82 @@
+﻿[
+    {
+        "Repository":  "coollabsio/coolify",
+        "Tag":  "4.7.9",
+        "CapturedUtc":  "2026-11-27T18:07:28.1105961Z",
+        "Digest":  "sha256:95c53df95dad3052e7ce5cdd72256f042497939706399084f4da772a378b1646",
+        "MediaType":  "application/vnd.oci.image.index.v1+json",
+        "Amd64":  [
+                      {
+                          "digest":  "sha256:007c32c9a5cad886c2b4f99a1cf2661864e2450357e4fcae0797ed25f4dfef1a",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       }
+                      }
+                  ]
+    },
+    {
+        "Repository":  "library/traefik",
+        "Tag":  "v3.8.0",
+        "CapturedUtc":  "2026-11-27T18:07:28.6003918Z",
+        "Digest":  "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17",
+        "MediaType":  "application/vnd.oci.image.index.v1+json",
+        "Amd64":  [
+                      {
+                          "digest":  "sha256:2e288bd466b23d4c62a76c89ddddb2965798b7a3f925aaa4400982b5028e7f92",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       }
+                      }
+                  ]
+    },
+    {
+        "Repository":  "library/postgres",
+        "Tag":  "15-alpine",
+        "CapturedUtc":  "2026-11-27T18:07:29.0599795Z",
+        "Digest":  "sha256:e18480a22d6e48f4d816a6696769b1ec09ac73a824c5649e49c7d8b684913f3d",
+        "MediaType":  "application/vnd.oci.image.index.v1+json",
+        "Amd64":  [
+                      {
+                          "digest":  "sha256:36dd0a523ce9ab5d4be69d79c116bbfe3af83ed1f708233d491d2884ca7d8a02",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       }
+                      }
+                  ]
+    },
+    {
+        "Repository":  "library/redis",
+        "Tag":  "7-alpine",
+        "CapturedUtc":  "2026-11-27T18:07:29.5100990Z",
+        "Digest":  "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "MediaType":  "application/vnd.oci.image.index.v1+json",
+        "Amd64":  [
+                      {
+                          "digest":  "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       }
+                      }
+                  ]
+    },
+    {
+        "Repository":  "coollabsio/coolify-helper",
+        "Tag":  "1.0.19",
+        "CapturedUtc":  "2026-11-27T18:07:29.9507911Z",
+        "Digest":  "sha256:b0cf60e6d6ecc73696811fe105d7b187b0fa387bd8ec62c647177420daf42bad",
+        "MediaType":  "application/vnd.docker.distribution.manifest.list.v2+json",
+        "Amd64":  [
+                      {
+                          "digest":  "sha256:11a52f8341ba02cafbd1e590e1e6064c9825dcced3c2338ebb70459514086aff",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       }
+                      }
+                  ]
+    }
+]

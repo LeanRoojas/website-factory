@@ -1,0 +1,478 @@
+﻿{
+    "CapturedUtc":  "2026-11-27T18:03:39.0618610Z",
+    "Host":  {
+                 "TotalMemoryKiB":  32630488,
+                 "FreeMemoryKiB":  7909860,
+                 "DiskC":  {
+                               "Size":  1023498833920,
+                               "FreeSpace":  283406327808
+                           }
+             },
+    "Addresses":  [
+                      {
+                          "InterfaceAlias":  "vEthernet (Default Switch)",
+                          "IPAddress":  "fe80::9e01:b902:240b:663%58",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "vEthernet (WSL)",
+                          "IPAddress":  "fe80::8111:c8e:1995:8451%50",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de área local* 10",
+                          "IPAddress":  "fe80::b37f:90c9:471:29dc%19",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Ethernet",
+                          "IPAddress":  "fe80::7a9c:6b20:b323:361%17",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Ethernet",
+                          "IPAddress":  "2803:9800:9449:81d8:c56c:ad71:6818:388c",
+                          "PrefixLength":  128,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Ethernet",
+                          "IPAddress":  "2803:9800:9449:81d8:b1b5:20d7:6073:a776",
+                          "PrefixLength":  128,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Ethernet",
+                          "IPAddress":  "2803:9800:9449:81d8:930e:6550:ca3d:5066",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de área local* 9",
+                          "IPAddress":  "fe80::3e85:d0b0:1121:a471%18",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de red Bluetooth",
+                          "IPAddress":  "fe80::3e61:3b9a:4e02:3b6e%11",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Wi-Fi",
+                          "IPAddress":  "fe80::9354:2683:593c:6854%21",
+                          "PrefixLength":  64,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                          "IPAddress":  "::1",
+                          "PrefixLength":  128,
+                          "AddressFamily":  23
+                      },
+                      {
+                          "InterfaceAlias":  "vEthernet (Default Switch)",
+                          "IPAddress":  "172.19.112.1",
+                          "PrefixLength":  20,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "vEthernet (WSL)",
+                          "IPAddress":  "172.21.48.1",
+                          "PrefixLength":  20,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de área local* 10",
+                          "IPAddress":  "169.254.244.61",
+                          "PrefixLength":  16,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Ethernet",
+                          "IPAddress":  "192.168.100.64",
+                          "PrefixLength":  24,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de área local* 9",
+                          "IPAddress":  "169.254.221.175",
+                          "PrefixLength":  16,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Conexión de red Bluetooth",
+                          "IPAddress":  "169.254.232.74",
+                          "PrefixLength":  16,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Wi-Fi",
+                          "IPAddress":  "169.254.154.251",
+                          "PrefixLength":  16,
+                          "AddressFamily":  2
+                      },
+                      {
+                          "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                          "IPAddress":  "127.0.0.1",
+                          "PrefixLength":  8,
+                          "AddressFamily":  2
+                      }
+                  ],
+    "Routes":  [
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de red Bluetooth",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 10",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 9",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "255.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de red Bluetooth",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 10",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 9",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "224.0.0.0/4",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "192.168.100.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "192.168.100.64/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "192.168.100.0/24",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "172.21.63.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "172.21.48.1/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "172.21.48.0/20",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "172.19.127.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "172.19.112.1/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "172.19.112.0/20",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "127.255.255.255/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "127.0.0.1/32",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "127.0.0.0/8",
+                       "NextHop":  "0.0.0.0",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "0.0.0.0/0",
+                       "NextHop":  "192.168.100.1",
+                       "RouteMetric":  0
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "0.0.0.0/0",
+                       "NextHop":  "192.168.100.1",
+                       "RouteMetric":  0
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de red Bluetooth",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 10",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 9",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "ff00::/8",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 10",
+                       "DestinationPrefix":  "fe80::b37f:90c9:471:29dc/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "fe80::9e01:b902:240b:663/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "fe80::9354:2683:593c:6854/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "fe80::8111:c8e:1995:8451/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "fe80::7a9c:6b20:b323:361/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 9",
+                       "DestinationPrefix":  "fe80::3e85:d0b0:1121:a471/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de red Bluetooth",
+                       "DestinationPrefix":  "fe80::3e61:3b9a:4e02:3b6e/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (Default Switch)",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "vEthernet (WSL)",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de red Bluetooth",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 10",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Conexión de área local* 9",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Wi-Fi",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "fe80::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "2803:9800:9449:81d8:c56c:ad71:6818:388c/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "2803:9800:9449:81d8:b1b5:20d7:6073:a776/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "2803:9800:9449:81d8:930e:6550:ca3d:5066/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "2803:9800:9449:81d8::/64",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                       "DestinationPrefix":  "::1/128",
+                       "NextHop":  "::",
+                       "RouteMetric":  256
+                   },
+                   {
+                       "InterfaceAlias":  "Ethernet",
+                       "DestinationPrefix":  "::/0",
+                       "NextHop":  "fe80::1",
+                       "RouteMetric":  256
+                   }
+               ],
+    "RecoveryConsole":  true
+}

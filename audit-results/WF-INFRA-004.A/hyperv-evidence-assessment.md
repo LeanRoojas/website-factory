@@ -1,0 +1,13 @@
+# Evidencia nativa aportada por el PO
+
+Origen: salida de PowerShell administrador compartida en la conversación al reanudar WF-INFRA-004.A. Transcripción textual en hyperv-po-output.txt; no se recibió archivo original ni timestamp de captura, por lo que no se certifican bytes de un archivo externo ni una hora exacta de ejecución. No se inventan códigos de salida: Get-* son cmdlets y el PO aportó sus propiedades, no LASTEXITCODE.
+
+Consultas solicitadas y reportadas: Get-VM -Name WF-SERVER-01; Format-List Name,Id,State,Generation,ProcessorCount,MemoryStartup,Path,ConfigurationLocation; Get-VMHardDiskDrive -VM $wfVm | Get-VHD; Format-List Path,DiskIdentifier,VhdType,Size,FileSize; Get-VMSwitch | Format-Table Name,SwitchType,Id. No se volvieron a ejecutar con cambios de permisos.
+
+Identidad, estado Running, generación2, CPU4, memoria de arranque8GiB, VHDX dinámico80GiB y rutas coinciden con el contrato postinstalación aprobado. Comparación automática en hyperv-baseline-comparison.json contra el ticket y audit-results/WF-INFRA-003.D/hyperv-after.json. La ruta de configuración anidada corresponde al modelo corregido B.1; no se espera la ruta contenedora plana.
+
+Tamaño físico actual informado: 8.124.366.848 bytes (7,56640625 GiB). Histórico D: 7.889.485.824 bytes; crecimiento234.881.024 bytes (224MiB), compatible con uso de un disco dinámico tras arranque/actividad y actualización de índices. No se exige igualdad de FileSize para identificar el disco; la identidad se contrasta mediante DiskIdentifier, ruta, tipo y capacidad. Esta diferencia no se atribuye íntegramente al refresco APT ni se presenta como prueba de ausencia de actividad autónoma.
+
+Switches reportados: Default Switch Internal y WSL Internal; los IDs exactos se conservan en el inventario. La existencia/tipo del Default Switch es conforme; los documentos históricos consultados registran nombre de conexión de VM pero no ese SwitchId, por lo que no se inventa una comparación histórica de ID. La salida del PO no incluye Get-VMNetworkAdapter: no demuestra directamente su asociación actual. Se corrobora la topología con la interfaz invitada/MAC histórica y las rutas Default Switch del host ya capturadas, sin certificar de nuevo todas las propiedades Hyper-V ni el estado interno de WSL.
+
+No se recertificaron DynamicMemoryEnabled, firmware o dispositivos ausentes de esta salida; sus últimas comprobaciones aprobadas siguen siendo históricas, sin cambios autorizados en A. La evidencia resuelve el bloqueo de identidad nativa de AC-A02 y permite calcular la reserva de crecimiento para AC-A14. No supone aprobación de instalación ni acceso administrativo nuevo para el agente.

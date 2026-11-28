@@ -1,0 +1,27 @@
+﻿{
+    "Name":  "WF-SERVER-01",
+    "VmId":  "b5e212ab-c1a1-4a1a-8e16-e47e627fd619",
+    "State":  "Running",
+    "Generation":  2,
+    "ProcessorCount":  4,
+    "MemoryStartupBytes":  8589934592,
+    "ConfigurationPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+    "ConfigurationLocation":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01",
+    "VhdPath":  "C:\\Dev\\WebsiteFactory\\lab\\virtual-machines\\WF-SERVER-01\\WF-SERVER-01.vhdx",
+    "DiskIdentifier":  "C8D34136-C112-45BC-AA9F-A43A9F1B786D",
+    "VhdType":  "Dynamic",
+    "VhdCapacityBytes":  85899345920,
+    "VhdFileSizeBytes":  8124366848,
+    "Switches":  [
+                     {
+                         "Name":  "WSL",
+                         "Id":  "baf3428f-0467-45b2-9bcd-b9bcd8e2bf6d",
+                         "SwitchType":  "Internal"
+                     },
+                     {
+                         "Name":  "Default Switch",
+                         "Id":  "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+                         "SwitchType":  "Internal"
+                     }
+                 ]
+}

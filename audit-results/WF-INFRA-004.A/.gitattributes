@@ -1,0 +1,5 @@
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+guest-after-apt-raw.txt -diff
+guest-final-raw.txt -diff
+untracked.diff -diff
+guest-after-apt-stderr.txt -diff

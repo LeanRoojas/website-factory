@@ -1,0 +1,37 @@
+﻿[
+    {
+        "Package":  "containerd.io",
+        "Version":  "2.4.2-4~ubuntu.24.04~noble",
+        "Architecture":  "amd64",
+        "SHA256":  "15cc3d6c64422ed278f60cb3c9a5df760a3de38055affc335c6ee40c12411b75",
+        "Filename":  "dists/noble/pool/stable/amd64/containerd.io_2.4.2-4~ubuntu.24.04~noble_amd64.deb"
+    },
+    {
+        "Package":  "docker-buildx-plugin",
+        "Version":  "0.39.1-1~ubuntu.24.04~noble",
+        "Architecture":  "amd64",
+        "SHA256":  "a9ecd4ab59dbd52f395d07712a840bc7d145c5f8bec4880d5531e0443aeceba5",
+        "Filename":  "dists/noble/pool/stable/amd64/docker-buildx-plugin_0.39.1-1~ubuntu.24.04~noble_amd64.deb"
+    },
+    {
+        "Package":  "docker-ce",
+        "Version":  "5:29.9.3-1~ubuntu.24.04~noble",
+        "Architecture":  "amd64",
+        "SHA256":  "c546181f0bc5f1d19085d764a3219aa86069468dbee4743fae420ee8a31809a4",
+        "Filename":  "dists/noble/pool/stable/amd64/docker-ce_29.9.3-1~ubuntu.24.04~noble_amd64.deb"
+    },
+    {
+        "Package":  "docker-ce-cli",
+        "Version":  "5:29.9.3-1~ubuntu.24.04~noble",
+        "Architecture":  "amd64",
+        "SHA256":  "24f78a893cece8d345c4e90b5163907c047b996b747265f873743e8b0b0546d4",
+        "Filename":  "dists/noble/pool/stable/amd64/docker-ce-cli_29.9.3-1~ubuntu.24.04~noble_amd64.deb"
+    },
+    {
+        "Package":  "docker-compose-plugin",
+        "Version":  "5.8.1-1~ubuntu.24.04~noble",
+        "Architecture":  "amd64",
+        "SHA256":  "9929835b00e60dadf2e8e7b843c2cd3fc3920cc3ea7148db4d1f15c9287eae10",
+        "Filename":  "dists/noble/pool/stable/amd64/docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_amd64.deb"
+    }
+]

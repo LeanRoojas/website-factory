@@ -1,0 +1,506 @@
+﻿[
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "192.168.100.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "192.168.100.64/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "192.168.100.0/24",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.21.63.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.21.48.1/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.21.48.0/20",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.19.127.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.19.112.1/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "172.19.112.0/20",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "127.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "127.0.0.1/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.240.0.0/16",
+        "ObservedRoute":  "127.0.0.0/8",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "192.168.100.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "192.168.100.64/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "192.168.100.0/24",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.21.63.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.21.48.1/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.21.48.0/20",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.19.127.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.19.112.1/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "172.19.112.0/20",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "127.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "127.0.0.1/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.241.0.0/24",
+        "ObservedRoute":  "127.0.0.0/8",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "255.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de red Bluetooth",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 10",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Conexión de área local* 9",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Wi-Fi",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "224.0.0.0/4",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "192.168.100.255/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "192.168.100.64/32",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "192.168.100.0/24",
+        "Interface":  "Ethernet",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.21.63.255/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.21.48.1/32",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.21.48.0/20",
+        "Interface":  "vEthernet (WSL)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.19.127.255/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.19.112.1/32",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "172.19.112.0/20",
+        "Interface":  "vEthernet (Default Switch)",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "127.255.255.255/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "127.0.0.1/32",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    },
+    {
+        "Candidate":  "10.242.0.0/24",
+        "ObservedRoute":  "127.0.0.0/8",
+        "Interface":  "Loopback Pseudo-Interface 1",
+        "Overlap":  false
+    }
+]

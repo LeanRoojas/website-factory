@@ -1,0 +1,22 @@
+﻿{
+    "CapturedUtc":  "2026-11-27T18:58:15.8209014Z",
+    "UntrackedFiles":  57,
+    "JsonParsed":  22,
+    "MarkdownChecked":  20,
+    "LocalLinksChecked":  7,
+    "Utf8":  "PASS strict",
+    "ProseWhitespace":  "PASS",
+    "HistoricalByteHashesChecked":  289,
+    "PartialPackageContentCompared":  47,
+    "UnexpectedChanges":  "NONE",
+    "TrackedDiffExit":  0,
+    "StagingDiffExit":  0,
+    "TrackedWhitespaceExit":  0,
+    "Scope":  "PASS",
+    "SecretPatternScan":  "PASS heuristic",
+    "ForbiddenArtifactScan":  "PASS",
+    "RawTranscripts":  "Preserved, not normalized",
+    "HyperVIdentity":  "PASS: PO native inventory, 13 checks",
+    "AcceptancePass":  15,
+    "AcceptanceBlocked":  0
+}

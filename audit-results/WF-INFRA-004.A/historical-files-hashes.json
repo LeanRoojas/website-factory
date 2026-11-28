@@ -1,0 +1,1158 @@
+﻿[
+    {
+        "Path":  ".gitignore",
+        "SHA256":  "463CEC5D213A6A5D09804A9D1E8935DEAA2F64B7BB22B06654060887AFBC9F0F"
+    },
+    {
+        "Path":  "AGENTS.md",
+        "SHA256":  "A06D2F79B501AC7083D9FD74D9A1DE94E42B6512B7B137D9CAE56268D46DB641"
+    },
+    {
+        "Path":  "ARCHITECTURE.md",
+        "SHA256":  "52B0BD6368A9BB32F6C16BDBCD031AD516E5E7B2A00863CF7895734CB43CA4FB"
+    },
+    {
+        "Path":  "BACKLOG.md",
+        "SHA256":  "4C761417BAD9531B4D656DD28F6F40212ACEF28DB6F2B0CF3F3E71ECC404F451"
+    },
+    {
+        "Path":  "README.md",
+        "SHA256":  "C607A5209EC3E4D44122A87659E80B04AC5F51A93CC40B22DC794269E71FE0D7"
+    },
+    {
+        "Path":  "ROADMAP.md",
+        "SHA256":  "14230DDB769CF479F205AED9088D8751A565540FA24012C41DB9FADAAD83C707"
+    },
+    {
+        "Path":  "SETUP_STATUS.md",
+        "SHA256":  "F03A798FD5C6962B662DFD2BF02046810BA78F6F9FECDD2B302413EA6AA6B953"
+    },
+    {
+        "Path":  "agent-workflows/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001.1/correction.diff",
+        "SHA256":  "713D946FDCC8884A571F99DBD257E8BCD582438839B145628C899C4D899AF620"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001.1/git-status.txt",
+        "SHA256":  "9CB5BD40FC6D2C7D2E5437E6E3631799BC1C2CFFCB0292CDE4724B03226704C6"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001.1/implementation-report.md",
+        "SHA256":  "015B8ECB28F6870B8AC59F0AA7CFBA162B7D9737EF3E1DDC41CD7FD6E7428695"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001.1/validation-report.md",
+        "SHA256":  "EF25FD810246CD2D0894BF89D72FB4C95682BF873AB88644F52C5F02B5B58005"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/acceptance-checklist.md",
+        "SHA256":  "DDE0601ED87B6953A8C9E4D77F109CC47B873156B8C2F361A2493854FEE13EE0"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/delivery-contents.txt",
+        "SHA256":  "19068792FD9407B5A44ED9EC3E61B5A269AB213625FCA05FD152D0A09A212845"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/files-manifest.txt",
+        "SHA256":  "67F007CE6A5699DF0DC61A7DBE10086DCF8FDAAACA5C239E96E5EDFF867991FD"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/git-status.txt",
+        "SHA256":  "2C7CC07B5AEAEF9EE7AEB77BD2227A192B1F585458990791535A294DE2F3324A"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/implementation-report.md",
+        "SHA256":  "49EF2B763432A0EE7546AB5A14F306F3CD874502910F716E5A9FAEBFC59C4637"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/validate-workflow.ps1",
+        "SHA256":  "C4642BFBC250C8327B4AE7591FEFFC9F1800E4611DF87BA6FC240948AC186765"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/validate.ps1",
+        "SHA256":  "A89F72BEB58CE54EE70C8817D0A6F946CD2717516FF10A80B9C928BE5244BF1B"
+    },
+    {
+        "Path":  "audit-results/WF-CORE-001/validation-report.md",
+        "SHA256":  "4F43CF9305A2A143223744F38A15F77450C6B38E902DFDA7801E74D9DE42E246"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/SHA256SUMS.txt",
+        "SHA256":  "637DEB7B72C638ADED761EBE2F14B320654841F8D39D641D63F52E72C5932656"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/acceptance-checklist.md",
+        "SHA256":  "7A2D5ED9BA6715A26D70AE784B279447E709FDA4A762EB5FA89795AF1957F384"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/commands-results.md",
+        "SHA256":  "9ADFA97D9C1260755510C417EF3A7E6C4BF792EDB6515DAC915898206CB0A267"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/existing-resources-comparison.json",
+        "SHA256":  "8703A764EABB1F1537CAE06DB380D889820E2D2E5C6695C7AF1E8F443A0E5F82"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/files-manifest.txt",
+        "SHA256":  "4EA20953FB4CDD2DD67F67EEB5857FBD6CC32ABB5248A5C975A36BFD79AED4DF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/hyperv-after-whatif.json",
+        "SHA256":  "3F6F50265547B5E452B4F4BF9AEDCCBA31B0217C8A9B0719F22AEA15E9764F2F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/hyperv-after.json",
+        "SHA256":  "3A2C0D227935200BB398F5F3E56D4A7CE2DCC1C8F54EEC960F9DB942B6067502"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/hyperv-before.json",
+        "SHA256":  "0642DA5E795A575810B0FF2C3DEFE6A797E0AC9B4AA30F8B68903EE629A5760E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/idempotency-attempted.txt",
+        "SHA256":  "892851D7E3AADBAA78789D34B84C6B76B69FB84B28A2C6E4F10A517009EA503C"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/idempotency-console.txt",
+        "SHA256":  "396658AB63BD52FBD033136DA4996AD47C8580A875167106F08D296EA17B894B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/idempotency-exit-code.txt",
+        "SHA256":  "13A2BF1B78B4B08EBC1432B8794C212365F5EA4BAD762C5CB7D5ACE0AFC37E9F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/idempotency-output.json",
+        "SHA256":  "C101DB48EB5545D7E2731CF84C0030D05E197FF69F675F8C4BB32EA2D33053AD"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/identity-comparison.json",
+        "SHA256":  "377EE1B671D8235081D9E087F5CEA3A45119C921D9BD10AC98688BD46B12D5A1"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/identity-immediate-before.json",
+        "SHA256":  "C4EFFF035E380A58A32167F3A9C2358A37A4CC7E80F86600D28488BD34565F15"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/implementation-report.md",
+        "SHA256":  "3C725DF95EC901E064018F3F7386037F53EBB48025EEE9394BCBB28FD98C9687"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/integration-remediation-report.md",
+        "SHA256":  "B7695B8C9BD193169EE96C6AE426B7D61EFA6B274B09970525F30FB6DD3AA68A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/metadata-differences.json",
+        "SHA256":  "AE37E01518A000A1EB33D82F75BB0D38E13CE3DB0FCB22A93A285F553AE8D971"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/plan-existing.json",
+        "SHA256":  "EC4223EB4553EF085D7E99D16E498AA1AC159412CE723772D4D4128A4FCD3A8F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/preapply-validation.txt",
+        "SHA256":  "7A6AA023AD6051086AA06EC94222DCB45FD272FA7A3699702BC6E172F990BF0A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/preflight-report.md",
+        "SHA256":  "B1D6FFAFA88BAC2ED5E9DBA8F2BBEC1D867FADD7F9B51F7DC089B4721F592D92"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/verify-after.json",
+        "SHA256":  "19617439EDF80E38FAC0B8455FB5CE56206DFDF078D1EB3F5BE0CAA402545DC0"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/verify-before.json",
+        "SHA256":  "3EFE378AE8DA79AC239091489AD0B3215CF7AAA33C49223F044202225F8C9825"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/verify-immediate-before.json",
+        "SHA256":  "94EA1F64651E35BC03B9357D7E9DA4B4D0019BF63C007C0D4783E669A06409DC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002-closeout/whatif-existing.json",
+        "SHA256":  "E17DC3D7406847DA90AFA44B5DD429153D0814F22C94EE3D4B87A89078DF62B6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/SHA256SUMS.txt",
+        "SHA256":  "E580B237AD0F0E087A41A628DC0934F70F0D92A3330569493FFBAB6575596A52"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/acceptance-checklist.md",
+        "SHA256":  "344E5A3329C1CB0F230CC999FE1FC319B54DFB75803BF8050DFA2ECC4745E0F7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/apply-whatif-output.json",
+        "SHA256":  "A7945F19C9879A953E2026B6131AFF35D1594174D9224DFE84D8C574F896E8C5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/cli-exit-codes.txt",
+        "SHA256":  "547B203CB6570C32375451791C04FCBBEE751357E9F3921DCC6776CE1D1CC2C9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/cmdlet-compatibility.json",
+        "SHA256":  "917E6FA8393E91C40CDC4DA381285288F20F9DE62F88CA7C65AE4DB75413DE26"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/commands-summary.txt",
+        "SHA256":  "A17A86CAFEE6500DE243A47A2835F757CAB00493C7CF692C96D9FDC280BEBEC1"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/executor-policy-readonly.json",
+        "SHA256":  "8A534E7EFE28F3F00463AB6CC27507DFA2B1535E831C4BE1ADBF01FD5ECF53F7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/files-manifest.txt",
+        "SHA256":  "F05F5B96B001046C3BEA9F8BDA08E8E1D05E077CBA16F7519C9D19BAD3549C13"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/filesystem-final.json",
+        "SHA256":  "B040B0300CBF42E4FA7BFBB850EE15B65FAA28D61310D1A249F5C1FF6D3CF67D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/git-status.txt",
+        "SHA256":  "9A2A0F09E9307C903C2885D5C224ECAFCBAB405A905DDBB216C3F54575B7A5DC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/host-nonmutation.json",
+        "SHA256":  "5C09756FF122EF1F8F5BA56FFD604D6097A6DE52527FE2652D40E95D0D7EC03A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/hyperv-after.json",
+        "SHA256":  "0181257FFDC2234BDE42F26C2EFBEAB502FE8676430A1A371A9C33EC8B96EAE2"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/hyperv-before.json",
+        "SHA256":  "7BF55F585999B1AA3AD2D5AFE13372329CA3BB10DCE5CD9B9F56769CD8B6B823"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/implementation-report.md",
+        "SHA256":  "8BA244EA8B5A8EE6E88CBAD97D64FC289C0C76C6F5CD739C62B49B3336073CA7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/package-integrity.txt",
+        "SHA256":  "F3C598CC7163DD637002BF626038A022795019793406FE1BD467356535E03E8A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/packaging-validation.txt",
+        "SHA256":  "CA78A1D7FA3BB893F7AA68F0570B22D9E20957D4FA92B0153C6BDA34CB7B1EF9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/parser-results.json",
+        "SHA256":  "BD347698B406B3817439432F69FB021408F0B89A54D5F1E98F0C78C735E60200"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/plan-cli-console.txt",
+        "SHA256":  "FA01202C1EC556820245DB8F81FF64C2E97160362FA2E6F3294342DDE472D54F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/plan-output.txt",
+        "SHA256":  "84737C6F4FB5E02A1E221E991350EB33BBF774D917F1A5BCA93C8770B392D4CB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/preflight-report.md",
+        "SHA256":  "44F4ACAAAC9BEB2CE3264F4D4D3B81DA898A0E1CAFABA155E5BE095BA2694C52"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/real-missing-iso.json",
+        "SHA256":  "1661B4BAD0006360CCBE7E1CB1F99789896740F002EE14F1255A7406FD4C584D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/real-missing-switch.json",
+        "SHA256":  "8853C39FFB44170D541B559BA551C026E8BA7310B5EC98B0C78645B69B930FA4"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/real-plan-error.txt",
+        "SHA256":  "1214F39F0559BCA484ABFF3AF0DF26ED9B8B381BFBC3D9FD092A04F8E0344A3B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/simulation-console.txt",
+        "SHA256":  "B94762D693F2493FFF5AD05CD223BB27821DAF72F1E62DD313D6840F47291C4C"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/simulation-results.json",
+        "SHA256":  "5D19763B561D7EE7F22E666C237E60E0BB16E39A041C8B95E8B5C1602C807795"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/tracked-changes.diff",
+        "SHA256":  "B53495E598E471B5DB1EEBE8AE02FDBCB52E23D951823069C9EF3EBDF843EA0C"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/untracked-changes.diff",
+        "SHA256":  "921F814FFEBAFAC9542F0642A5999B4846A3747C79E396194B03286714B8D8A6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/user-validation.md",
+        "SHA256":  "DEFE13D03E8978BDE3C4C27CA2D5265142C5B3243916ED465CD743775CC61D24"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/validation-report.md",
+        "SHA256":  "79DFED68618FDC135F8493491A3B9D5AFAC35FC44875B4EAD9F0A756F52BA35F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/verify-cli-console.txt",
+        "SHA256":  "9BA64D9D0ED9604F9D4D7DE328243B67F48E31292DF71FEF8CB82A6E8C058F26"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/verify-output.json",
+        "SHA256":  "CA059B56F829409D7B350D35E981584542CE703D22164CC1D2D484AF6BFE85C7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.A/whatif-cli-console.txt",
+        "SHA256":  "AA699E4C9133EA06DAEBD440F43E60F4464919E2339F9D001420AA5A5CC0240A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/SHA256SUMS.txt",
+        "SHA256":  "682AE65C663FCC5A6F39A92FD4AAAC407C6290F96735E667572A5A91BBAEEF82"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/acceptance-checklist.md",
+        "SHA256":  "335AE9975EBD65A9CDE649FF0ACC7A7FCDE99D3FC82688FE9821A7F848918570"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/correction.diff",
+        "SHA256":  "E134EB39896BD8D18AF830755EF658C3F9AFA5FE8C79E836F35124F969766A48"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/git-status.txt",
+        "SHA256":  "B2FDCA3603474B28B4D8DAEE3F8DCD6B4A9EFFEAFBBD16939567528A1A2F565A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/historical-B-before-SHA256.txt",
+        "SHA256":  "9E50BAA7C767206EDACF1E58AB42CE9677D12DEB4BD42EAF9A2EADC8A61C066F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/identity-comparison.json",
+        "SHA256":  "7EF010B67C73E480BC904B1DC7B8DAF42390DCB6349A43F1C394A4E57C5CF7B8"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/implementation-report.md",
+        "SHA256":  "5C8E95A1A30F4B9110CC6A459CD73D23243CA1D8D2F5B535F6FF1907B2F54EC7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/isolated-test-directories.json",
+        "SHA256":  "06682CF7A6519F262A91C70CB24D4FDF436BD712AAD24D9A89863BBDD233253B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/native-after.json",
+        "SHA256":  "614E4B2DD5E6674A5C33DA7F0A18F54A070A94BE5988F03B2E48E6751EAEF73F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/native-before.json",
+        "SHA256":  "614E4B2DD5E6674A5C33DA7F0A18F54A070A94BE5988F03B2E48E6751EAEF73F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/native-verification.json",
+        "SHA256":  "A6D611BDB5FA4C5F420905AC9A7E884785140B982F66298A5743750D68016AEB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/old-defect-reproduction.json",
+        "SHA256":  "225384973FC4E2BB30337CDBB1FEEF46807F390FA42362954CA3D4C1F1F212A8"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/packaging-validation.txt",
+        "SHA256":  "9FA561101EF6C6112CB54869566D124B6BA34353C3C91CC07AE960C372BEB05F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/simulation-console.txt",
+        "SHA256":  "44EA68D04E1AE60C2B344998395944AF5FC11192724C39A37F0F10CB33ADE0AE"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/simulation-results.json",
+        "SHA256":  "8315B53E126FA3069338E84485D15685D774CA2D35D9C39541B239AA69BA8962"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/test-summary.txt",
+        "SHA256":  "6FEA2402254C8A80A218C8653C383E1AC2638D75A722AD27CBD34799C38DF0E7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/validation-report.md",
+        "SHA256":  "A7A2EE141A9B784935DF2FE8EE40CBE8C9EE9EEB5418C68546599E1817AABA34"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B.1/verify-output.json",
+        "SHA256":  "DE0A011B7616DCFE71E2FB034EC63BBDDFDE067A835C0CE422E900076BBCB4EA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/SHA256SUMS.txt",
+        "SHA256":  "D228AFE49B528CC814F7F1E248495736D4EC14A765A110ED5D106BAE800DDE5A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/acceptance-checklist.md",
+        "SHA256":  "2173A9BC0B4DA77A166A25672452B191AAA6F8DADF88461A628319EB69D5C177"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/apply-attempted.txt",
+        "SHA256":  "77B69EB2A0B3F433EC37C12FA5A96A8085FB57E6C66C6F64A70B7953343FBA13"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/apply-failure.txt",
+        "SHA256":  "149684D3100E36EE5E3ADBFB6B94A6FB944560C7D1E4B3849593FA5C3BC98EA6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/apply-output.json",
+        "SHA256":  "61504CC5C9D6739C039AC3C3C119E8BA0625952846F87BC27E4A47515576F8FB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/apply-whatif-output.json",
+        "SHA256":  "CD6859FE457274E8FE271D55AA041C6AFA67BAD328F57414E422E5BE870608EA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/existing-resources-after.json",
+        "SHA256":  "C67B8A10DD51E74D4B51E1C148CDBF945341DBEB77ABCFE21DBC98921BD99ABB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/existing-resources-before.json",
+        "SHA256":  "C67B8A10DD51E74D4B51E1C148CDBF945341DBEB77ABCFE21DBC98921BD99ABB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/existing-resources-comparison.json",
+        "SHA256":  "1C4B66005C4BF241AC9F039A9A99D7001854CE4B33DA5D3E9402FEEB9F60DC4B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/failure-files-inventory.json",
+        "SHA256":  "2F0211BA5323BF227B7494AAC9015C31FCFA53025546D76E83074FFEFAB9FFF3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/failure-vm-inventory.json",
+        "SHA256":  "81B65CC4C2622E2A1CE5BF3C22120B49DC8824A20B478C93F6456168EEA44C15"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/final-stop-record.txt",
+        "SHA256":  "6BE9A8980EA720425B200CC9D3B8D8ABF1888EBF17AAAEF9BAA298D2038762C5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/git-status.txt",
+        "SHA256":  "C43622AB6CEEE17897E26F1DD60F35D1B5E76900EEE7BCBD84BB7565CF71B9C4"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/hyperv-after.json",
+        "SHA256":  "1238D315035B9AB2C1914FA10C79D1591CDC2FDF81A1D687854D641A8455433A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/hyperv-before.json",
+        "SHA256":  "8434C8C66447CE0F188E2AB886D25D2DEF561429A05F367CD1A8FC64BDCF44AA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/idempotency-output.json",
+        "SHA256":  "93EDB103BB9CE32A95EAE2EA050F99E17D135CFC0661AAE49EE71BAEE2ECB319"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/implementation-report.md",
+        "SHA256":  "F52A0C4A32070E461A7CD1F3D37449A85979ED50090DE32434CEFF6681263F60"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/integration-A-report.md",
+        "SHA256":  "D34CD42E68BF2760F8E83D495EF428856F633B38F4733C0858BFDCC0003B5B7E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/native-verification.json",
+        "SHA256":  "E7254A5F610315AE1CD0CF4D073A6D8929B08CC2E007C8F28F68A8791F914BE8"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/plan-output.json",
+        "SHA256":  "592935B839877693E36EF8E0C683BAC947EF8CEF1CC2309808F1D9291D52697F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/preapply-nonmutation.json",
+        "SHA256":  "23E5BEF7C9A17D20CD6F38FBD4C831C34414479AAEE4C26119B4412C30A532B1"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/preflight-report.md",
+        "SHA256":  "022E1293348CBDD872FD1097D466693DC363F64D53839EA3CE2CA7D5323A393F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/validation-report.md",
+        "SHA256":  "33D07676E6D11A499545FB84FD0C9705AB2F8D5805DF2753646A923F240FA515"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-002.B/verify-output.json",
+        "SHA256":  "C63ED61A8A2A3F1A8A72CE9462667F2BE601326EEE2A9CE4A25A380B2B282376"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/.gitattributes",
+        "SHA256":  "47179BCCC44AB64EEB5BF2FC438FD28CA0F6D14C67BAAEA6A6EC189D0C53523A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/SHA256SUMS.manifest",
+        "SHA256":  "8B1AACDA651CB09EEF5107E855B1D00EF03BF6A67952B9D22F0E04611668A151"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/acceptance-checklist.md",
+        "SHA256":  "7E1F41A4936A690BFA17C714DD872799035020D07060574C86C41E51EDD06219"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/commands.md",
+        "SHA256":  "91EFA2D4E7AB8420635653E1DC761D686A5AEB4E80E72CD0570C061DFDCCE15F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/files-manifest.txt",
+        "SHA256":  "60A3468647285B968B45043853B09C4FD309E21D93BEC3219295B01B24430FD7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/final-environment.json",
+        "SHA256":  "AB306B0DB63FCB6A203B46E0DB1402E4DD035C2060FA64D88D3126F8644C87E5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/focused.diff",
+        "SHA256":  "BA51DA928F697CADCD38F8C339DAD66A294CD40AA0DBA763C5787BD57531EF7E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/git-status.txt",
+        "SHA256":  "32C7A3D5BDCD4058FED0F7A3A717A52E299CA1235CCBCEBAF78F2D9A7937FC94"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/gpg-home/pubring.kbx",
+        "SHA256":  "97816E6ACD66E9CB03CDA78A429527DAEF9B9012AA33520992C8BA0872626FBD"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/gpg-home/trustdb.gpg",
+        "SHA256":  "46E958B86F526606CFFA9AB40B1412E5B49DFE2C953064842C062F88751184A2"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/gpg-inspection.log",
+        "SHA256":  "7648CC8BAFB2B837112BDC2D994C62D0BE0E98B9F480E0378613FB2A36898351"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/host-identity-capacity.json",
+        "SHA256":  "CC610C026CF9E835C02C7B3667AAC3450361163E82989AE1B1664204EB568356"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/implementation-report.md",
+        "SHA256":  "724098D90C83D8EE06C0F4586902A788421FC1E84C1E5A9E0CEC3DFA56964FF7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/iso-verification-report.md",
+        "SHA256":  "F73A351AB34E14724882D9590FCF18A8838DB08A8369A7C390838DE7567D97BE"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/key-fingerprint.txt",
+        "SHA256":  "47C53B0EF09F926906A9BE9916A1BE0884A3523026DC6A951FBCDF53C4585766"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/official/SHA256SUMS",
+        "SHA256":  "728064ECF411F4AB702D9C3CA0A938CE672771424C028A1B52B2449F7EB5A068"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/official/SHA256SUMS.gpg",
+        "SHA256":  "F9BE4B4A527B63F14DDE0387EDCB7A02BA3AC43D537B1674A5AEAE19C6F23827"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/official/ubuntu-cdimage-2012.asc",
+        "SHA256":  "337FA0013BB263AEBCEF98FA7B7AF18E186D89565A5019F7295BEB42EBEE5290"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/official/ubuntu-cdimage-2012.gpg",
+        "SHA256":  "F365EB230EB6BAE48F92371CC48EC5F32F4EC7BFC2148223ACF13F5B0B909308"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/package-validation.json",
+        "SHA256":  "D84E4A473EF35D56D7596E8523D805E2FE01560595D1C1F9A3644C2874BC94F7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/preflight-report.md",
+        "SHA256":  "62EA915367FCD1A6FA69338BE358C94E104F034B07BEF211D11D9432AD7A1088"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/signature-status.txt",
+        "SHA256":  "7650F1893EAAAFA0B4E72D322660C5EBE4D4306EB0CD749266E4CD15BFB86830"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/signature-verification.log",
+        "SHA256":  "CDDE3D696D93F0DE19367D6017EF4AD1810F9D3FCB982DEC5BA2C6376D0F6B70"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/verify-initial-blocked.json",
+        "SHA256":  "2B48F53FDD172DC528E6982920005B371443263214D29AAD64DD5FC8FE9B4BBF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.A/verify-output.json",
+        "SHA256":  "D34233792BED293D5ABF1C7450332AB901D4CA09A268AF9823F9770A4A5AF316"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/.gitattributes",
+        "SHA256":  "380ACDEB535375B53FDD5DE216DAB14ABFB848D762548B0670CA9B2E16959F85"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/SHA256SUMS.txt",
+        "SHA256":  "3074408DAEE9DCBB470AD92FB8FC2C0755FCEC1FFD4687935DF739BB12CF34AE"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/acceptance-checklist.md",
+        "SHA256":  "28FB3E90AE715E503B8C4E5A2F6EA3AC6F1518D527396E72E6D182912CCF4FFC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/boot-order-adjustment.json",
+        "SHA256":  "DFA8C7E70074AD19D297AC9D99F759B595AEC7F50C23E0ED2B5FE94E5A790DAF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/files-manifest.txt",
+        "SHA256":  "25D9AF07E7662DF7B9BCC855E5B9F6C6E153ACD2844C3EC24117918C57CB07C6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/focused.diff",
+        "SHA256":  "FC8725EDFAFB585D2E7AA7305598B743CC53D7ABE83E690CBB0723306008F3F9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/git-status.txt",
+        "SHA256":  "0CA63F7770B0FFD5B4430242FCCB48AB75E95E1EB757125133DB221EDB477FDE"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/guest-network-verification.txt",
+        "SHA256":  "D25D2BF01D2D5043FA780A545DB75A8808C5B29A555EEB13BD5CA02A5583B907"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/guest-storage-verification.txt",
+        "SHA256":  "AD42D960B1AD41D503E8C3535CBAE800CDAD9EF4EEE4E84D8F11F233E7D057B6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/guest-system-verification.txt",
+        "SHA256":  "2CA2771853E7971A7C22F13D75B84456FE78453F66D41A35F25D090357345079"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/hyperv-after.json",
+        "SHA256":  "7DFB8F86BCCCC91A7AC0177BD5395BF23ABDFF4C44D906ABFEA72F23A9DE5594"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/hyperv-before.json",
+        "SHA256":  "33B59DF27647501BC9D8C44446F49457A6B9AE3460F96130A54858620086EE04"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/hyperv-started.json",
+        "SHA256":  "CF508E7EDB6FA6257E404C873D8985A867B17C0405C81155A17701B5358FCF06"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/hyperv-uefi-stop-observation.json",
+        "SHA256":  "506ED4C83D332F5681DB21916A3F7E87A328557F6BD870E60F9AB32A469EF379"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/implementation-report.md",
+        "SHA256":  "4BBD4237DAC89FA8D80964951F76CADC0F4A3EE53F1933FBBAAA6F4D80C53411"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/installation-decisions.md",
+        "SHA256":  "3EF37F14D502293657E8FD865BEC8620A9E2CDC28CF182020E2D83F319698508"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/iso-hash-verification.txt",
+        "SHA256":  "54C8187B2C4FF67D0670531CA849C1E7035A4BBD6528D5DBC8A2F9DA577C02AA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/package-validation.json",
+        "SHA256":  "CA7B9C26DB6A5A7C3B5069A4C015BF2497B010B1AFD48BA3CCDA8AC39B4CDCCF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/preflight-report.md",
+        "SHA256":  "BECCA670C7DD3A259154E8F9E82FD969020E3B70014C525AF23DCB3CD57C4E43"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/preflight-verify.json",
+        "SHA256":  "70E441E73E704AD58D624FF754E9CE85DFDDF239F20EEC879BF2342EDD9242D9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/01-storage-plan.png",
+        "SHA256":  "7D8BD9EC5EFE7651292957C978A2AA22E4B875042A0FE306EEB46648250EDD40"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/02-installation-complete.png",
+        "SHA256":  "B4E49E1BAF2FEA8E1314986955D4A17A4BD9EDEBE0C360FB4EB4424EAEC97C1B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/03-installed-login.png",
+        "SHA256":  "F4522A6D042F2E6662D9C5423FF9F05498B7BA671FF6BA801C4AF3E419FE5F4A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/04-guest-system.png",
+        "SHA256":  "2B2A46FBB7A5A49E61FD578DA08602D19A0750A9EBFF9DAECD90212E913C5DDF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/05-guest-storage-swap.png",
+        "SHA256":  "6768F8074E7E13A36BCE3130FB6BA944BB048C4A857D6B21C42096F63A28923B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/06-guest-timezone-network-ssh.png",
+        "SHA256":  "B47FF07FE6F8997023301178EBDC7DA568042DA270B64D12243DA7D148CBDC61"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/07-clean-shutdown.png",
+        "SHA256":  "5FC3391E9BD4715819EC00B4361C096B13ACAA864F1B243B823B94BED927C77E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/screenshots/08-final-gpt-after-disk-boot.png",
+        "SHA256":  "54CA3487BC61E22119CD2B16026FEEBFDFB0CBB758400629D2CAC7FC2683D686"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.B/validation-report.md",
+        "SHA256":  "F648FB55E80894FAAC2946D2971FE4D860C4816B6DE753408BF59FD023BD795A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/.gitattributes",
+        "SHA256":  "E11785255AC65E24631615046EFED47E1F58AD3CF496710F5311672F0FCFC32D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/SHA256SUMS.txt",
+        "SHA256":  "98ADF026656274988DAB78F7859D5BCA44D1F29D748F32D9277B84870AE306E6"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/acceptance-checklist.md",
+        "SHA256":  "395A8376CF563F60474366A6C079F8DBD8D65B82072C4A6E1310ACB468D416FA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/authentication-tests.md",
+        "SHA256":  "1A236CC6DD9C4CE1973C5FAE92C45069DF59ECBD517450A74A10F84A575F31D3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/files-manifest.txt",
+        "SHA256":  "72A4C56A7813175311E0AE66617713348C1A3430D17687403C4B8AB268B2529B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/focused.diff",
+        "SHA256":  "85E5C3BA5CD0CFF844E016DE618622561E3B5DB1713B016F3D90B8E6FDA5D0A5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/git-status.txt",
+        "SHA256":  "D55249B979D144941D40A574DF727BD44F5F887B504C4E517F03A7AAC830E45B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/guest-network-verification.txt",
+        "SHA256":  "33D196848C294E83DF69FE1581A3BE9432EDBE57CA077A85043D128B52403B94"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/host-fingerprint-verification.txt",
+        "SHA256":  "4393CB84AD56155FC73F9B76920631E8610AF878AAA05FDF97A61D0E53101FC0"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/host-identity-client-probe.txt",
+        "SHA256":  "089BA5490E02B81CE5D2850B526D810D957F1620E09FFAAD63476DF7A9594CA9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/host-scan-diagnostic.json",
+        "SHA256":  "3C8C95528C1159B71DF4F6E50F52D093C43ED0AB744008374A80C2B6EFA61334"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/hyperv-after.json",
+        "SHA256":  "298F5D75095D0A62D4A50CB11147B6B5BDCEA469F7C30137BD1D80E1E1E2BF79"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/hyperv-before.json",
+        "SHA256":  "34BCC813CF6FB81D6517F39B7FB8286473074D9A629C18F9C03A66DC34A1F646"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/implementation-report.md",
+        "SHA256":  "8D557CE4BA0953102DF86829413CFDFBC5B571D7D48A6BBA4EE8A7B24B5157CC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/integration-B-report.md",
+        "SHA256":  "A58CEE28CD90E9160C754168D9CABD210DDE893F9769E2839E5EC45EE3C42F6B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/key-fingerprint-verification.txt",
+        "SHA256":  "8FE5DE630D6512C4B8A6E71EAD630737760A929C197F266489CE6C5167E8DE52"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/known-host-verification.txt",
+        "SHA256":  "046F37057D676708975025D8016C0B4CD731550101DC1F1F5DE230978B2EFD0A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/package-validation.json",
+        "SHA256":  "3FDE655E00A6C0502C6B8F1B5406AC11D7D28B9C3659BC894CB39DD1F5D84940"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/preflight-report.md",
+        "SHA256":  "F7533E617B60F5F421A0823FCDE5B3ED5C9C01E9B7D9582C4D97117F76D13047"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/01-guest-preflight-apt-firewall.png",
+        "SHA256":  "90C2D652D8F1E9A75F75E59F06EA123DA057F0493E00F7EE9DBD41AD6989A176"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/02-systemd-paths-absent.png",
+        "SHA256":  "B88A1ED10CBB5C779B96A2DB11C188AB564C72218169BAE7B86852F9238E8DD3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/03-masks-confirmed.png",
+        "SHA256":  "94D9D76E9810D9C09673D815C907461991F29C5B0ADBFA69F4E01CF5EB3FA7BC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/04-apt-update-exit-zero.png",
+        "SHA256":  "A9D356DE8FC54CF381454D09FBB9AB4267972F761FBB608D2FBFED8C9787FFE0"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/05-install-plan-no-recommends.png",
+        "SHA256":  "C59C7366DC3B60BEEDAF818DA2BCB40232EA7168073220D63A5CBBDBBE8F2E3C"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/06-install-exit-zero-masked-no-listener.png",
+        "SHA256":  "EF4B707F12673F9FE36C4667E2386F07C599086E6687C634D6F2C4D88E62C9A9"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/07-authorized-key-fingerprint.png",
+        "SHA256":  "EA16A3B2EC0BE2CD0CF9D7026E626B0ACB6806437131FD17C07436046F7E7EAA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/08-include-no-snippets-masked.png",
+        "SHA256":  "F705A780EA8F7615252D541A7FF1C9946F4DEDB1C59A7C99BF2B822D86B9D138"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/09-runtime-directory-and-syntax-pass.png",
+        "SHA256":  "217522BADEA09D54346F51A772243C79C4FB5AFB6542857F9CA5F8000FFF5616"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/10-effective-config-host-fingerprint.png",
+        "SHA256":  "07630A367CDAAC9CDD0AA4482072A510A6142AA83E05B705AE17334B95637D1E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/11-unmask-enable-socket-listener.png",
+        "SHA256":  "B30306B45A0C29EFAA4EDD9A4EF61D7B2E9526FFD2BDF31086FBEDE14F3C985A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/screenshots/12-remote-sudo-and-context-config.png",
+        "SHA256":  "5DCB554371E6B93723DC580F8D96AE8B14B6B4DDE9982A247DB6E04295AAF496"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-client-alias.json",
+        "SHA256":  "9988DD0B8FF3EB653E41BB2BEBE16ACA1D05D259073FA2685F3AC24FC85937CA"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-client-config-preflight.json",
+        "SHA256":  "118EDD920FF0211F12602A70366E2EFEB29E271597CD4722A97306709D0E09C5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-client-verification.txt",
+        "SHA256":  "1B4EE53A00335E0B8342C91BEE163A5E2C52F1E3D721E1C4BBB41F66451408D0"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-effective-config.txt",
+        "SHA256":  "86EECC3D758663D89D94A7B9DC981AAD342214A95B2A191EDE52C77C05579273"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-final-positive.txt",
+        "SHA256":  "6D25C54E91A1C7BC1D92BF5DBDE3E64E1D93508CAA5517F9C19B013A6B890C7A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-negative-no-key.txt",
+        "SHA256":  "DF7A70D3546DBB7EF422C41769B68DFE24012EE87D16E56172DAE145B57C117F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-negative-root.txt",
+        "SHA256":  "900F582C8FF0B70BE67C18C92B5551A0913E9C4AE8AFC0BECC479748199CC861"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-positive-second-session.txt",
+        "SHA256":  "3B03EFBB0895C15B289355B0D4987DE61B4AB16A7D34DFAA6AFF4DF01CEF47F8"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-readonly-server-state.txt",
+        "SHA256":  "EB465ECD8020BE38195C53F4B92091496C525FC66AFD72C4AED233F2AC394BB3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/ssh-server-verification.txt",
+        "SHA256":  "87A88A5D484DAD10C1B88E24F233A6314DE6D27CA521918892C3509C922841A1"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/validation-report.md",
+        "SHA256":  "13144655CB730D713F501ACD32EEBB5EDF5CB69B3D4009AFF8C047F8D1F22E6A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.C/windows-preflight.json",
+        "SHA256":  "F8D90ADCC6A42C3C577623C0F6B83E45F7CB28B35A2DED35E854707DD4496FD5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/.gitattributes",
+        "SHA256":  "96D19832FBB9719315BCD4ED432376CFE1147E353D247989E4188721C8E60EC8"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/SHA256SUMS.txt",
+        "SHA256":  "7F500EC2808BA0A5C84FED21A7D49664F97834ADC62D130461F8D78D84E5AA96"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/acceptance-checklist.md",
+        "SHA256":  "9123DF766B669F9AA344D887121391BAAB16021C45BCD52D77C2970A877CA11B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/authentication-regressions.md",
+        "SHA256":  "D8EC3856AADD28F05CC3DDC8428FF31BF517A0808BC6675D2B2DAD50AFDC5250"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/boot-id-comparison.json",
+        "SHA256":  "B0046BCE7319C3E56B30E0B94BDE4B80E42549D1EF07A788B2A74A9EA66C7F0B"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/dhcp-alias-update.json",
+        "SHA256":  "6E9C103284502A29D66DD0824808715A8C7C97AC79E850B428AE50686AB97151"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/external-resources-after.json",
+        "SHA256":  "42B9AC2CDE592E9CB523DC4DBDA92344A91733768FB04DEAB23E96AD8FC07262"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/external-resources-before.json",
+        "SHA256":  "BE004D1AB27D37D9D493431C2D9CC5A640865468C358B1CD6BEBBD182607E9BC"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/files-manifest.txt",
+        "SHA256":  "0708FEF7B52FF3C5ED05E38A4C6688A94CA8D01C5BCC4714F5351798748A5C1E"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/focused.diff",
+        "SHA256":  "2BE93E102B13D37AA955D952DEC4E4E53BB07E4D778089F0386D9FCB27D32756"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/git-status.txt",
+        "SHA256":  "204E5B69AD40913B9E51ED003B7A9C9DD7B505CF9FF146CC2F7C5FEE0B924DC3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/guest-after.txt",
+        "SHA256":  "DC5A73AFA7B4C9B9171026F5F2A99D07EC7C2EB860DAB1E4484455FBE5E71019"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/guest-before.txt",
+        "SHA256":  "ACDC7A3FC7F4035D81BB01B0AF50BF654DE2FBAFD12B59BA171F8F55A6BD0232"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/guest-network-verification.txt",
+        "SHA256":  "7CE6EE8774BE7E29191D254487F071CFA5F2E115CB7C3859639C6CF786A8BF79"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/guest-storage-verification.txt",
+        "SHA256":  "09A009ACA9B9E953B39E073E0D98DD288A9019FD8DB03C40D4294DDE6AA95028"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/host-resource-sample-1.json",
+        "SHA256":  "882339C75FA28D816A4B6EA72B0D50C4700AD2F695FA7A77FE10E82399A433B7"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/host-resource-sample-2.json",
+        "SHA256":  "3F3A545E38E9888D3C7BB1778CE2333EFCA68D46E66E0F4BCB27DD37DB6E9A7D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/hyperv-after.json",
+        "SHA256":  "93B82B8CE4DC25E27EB003F9640CC25ACC9543EF18F9CA880C9788EB7A2F7B2F"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/hyperv-before.json",
+        "SHA256":  "68F57682FA156A8F5596707E744227352F258B4B303D3EA7229D3F71CEE5B015"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/identity-comparison.json",
+        "SHA256":  "9594F47FB351D965919A0CD54F90A0F3F09AA5DC061393DCE4FC011AE602CF15"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/implementation-report.md",
+        "SHA256":  "87634B8199C624966D5A8529A165B51E26CCD5037AD5E1BC9DD59A58F68C10DB"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/integration-C-report.md",
+        "SHA256":  "8B1A074699364875279488709833753568CE3A17AE5083C5E35E87C0A3D233DF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/negative-no-key.txt",
+        "SHA256":  "DA6AB0A7D33C7FFF2B1E4A0D2F1F5B73235F9F2128C18C57014C1814472C8908"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/negative-root.txt",
+        "SHA256":  "8E157B8A0B23A1618CFEB8EE1538D08264110F32AED64F71C12F0557C2CC13FF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/new-ip-host-identity-probe.txt",
+        "SHA256":  "AC1ECD37BA0257A85CEB712D5D1516C14B7897A5CAF575B799BAAA1DBD865CA3"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/package-activity-preflight.txt",
+        "SHA256":  "94BF25EE732359518C1CF50546A724C9025C140F3951486FDC9886198A4A900D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/package-validation.json",
+        "SHA256":  "298F358EA90B264E5114EE0BC8C50C826FA9FDF54F8BEB80592F696315EDBC12"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/persisted-file-hashes.json",
+        "SHA256":  "E564C3C642B082733D74F5E13A068B630669CE9BBB1F866FD4DC1A64D33C8478"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/preflight-report.md",
+        "SHA256":  "53556AEDE7E77097B9DB2E93CC137B5D04CF8A5E40A312707D8B86686491ED21"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/reboot-report.md",
+        "SHA256":  "67BD435458C07C587C099556888FBC28AE9049467CAFA094C3939F3ED6AD5D38"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/reconnection-attempt-01.json",
+        "SHA256":  "5B62D4A9B14E2A65D23FC2737016090A6311C171C7B006C20778EDB9E08860AF"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/resource-baseline.json",
+        "SHA256":  "2472D8D4B1DD5ED6AFB0FDFDE656F849563D8744706B6B437B0A0F38AFA7F2BD"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/resource-baseline.md",
+        "SHA256":  "1C29A1C4A78A14B84283E24C6D20939F875CB72693FEC106F06F735CA508964A"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/resource-sample-1.json",
+        "SHA256":  "985FDEEB842391CB40832CE54A63D49A7CC4AB87A4752B8629594F6193296B94"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/resource-sample-2.json",
+        "SHA256":  "2E92AE80CE80C288C01810B12B61594964281FEECB9B74538EBD5B26914E099D"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/resource-sample-command.txt",
+        "SHA256":  "BE9A059D564BFC28F70E7517F333F571DA669E312D81EBC04E69AB70F9D1C58C"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/screenshots/01-postboot-console.png",
+        "SHA256":  "327F7FFA30E4978DF77073609CCA7B4B4CA0488B438D4DE5CE8ABAE120DEC6E5"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/screenshots/02-new-ip-and-independent-host-key.png",
+        "SHA256":  "9EB849D55A88F00BF42EA6B1F6F4F40C8EE1A2DC5FFBFF1150E8C84DF071CF36"
+    },
+    {
+        "Path":  "audit-results/WF-INFRA-003.D/ssh-persistence-verification.txt",
+        "SHA256":  "6E028ACCC15916C71F639CB1CF1935D498F75AF0C5CD9F963EBA1756FA57674F"
+    },
+    {
+        "Path":  "docs/WORKFLOW.md",
+        "SHA256":  "FE9653500F5C45279CD5039DAE9D7BA92661EB03396645AE560AABCA1F94D861"
+    },
+    {
+        "Path":  "docs/adr/ADR-001.md",
+        "SHA256":  "8720E25CE0DF10DED99BBCE91A0E0E29994F104AB4A486FCCE5F31E644848248"
+    },
+    {
+        "Path":  "docs/adr/ADR-002.md",
+        "SHA256":  "AED93D518B97AC8AB20B072FA43DB3653E6C2F39613ADB51AEA7F134200C65E9"
+    },
+    {
+        "Path":  "docs/adr/ADR-003.md",
+        "SHA256":  "0DCF16930C74977C4BBB8A7E9BC7E02E018C04A315B0DD8AC6D1CD03B19DFEC5"
+    },
+    {
+        "Path":  "docs/adr/ADR-004.md",
+        "SHA256":  "F4129019A5E9722E51138BC87AB9E6C4F2075E274BF2A720DCC9936D2ADA1D31"
+    },
+    {
+        "Path":  "docs/adr/ADR-005.md",
+        "SHA256":  "55B3786D99FC247D0917CBC73A33DF52F7EC28704312168F18F965869A05543D"
+    },
+    {
+        "Path":  "docs/adr/ADR-006.md",
+        "SHA256":  "B428CEC2ABC56BF9189DABFA1B84CCB1A9C1BBAEE5403ED1922BCE08EBEA9BF6"
+    },
+    {
+        "Path":  "docs/architecture/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "docs/audits/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "docs/audits/WF-CORE-001-final-audit.md",
+        "SHA256":  "F76895C595DD311B8114D276A79311DE347FEFDB70D55AAE10516005B96953EC"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-002.A-final-audit.md",
+        "SHA256":  "772307496567E5C52BCD17552504290693625FDCEFA59E80BC7A26C302B114B4"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-002.B.1-final-audit.md",
+        "SHA256":  "43F4C6E44B44FDC9968B4E9037F755FCC94A68A46BC164F0B54ED635624A508E"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-003.A-final-audit.md",
+        "SHA256":  "30186226DDE72523F432971D1368F856BE756FD6DC71BB630F80EA901ABDB059"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-003.B-final-audit.md",
+        "SHA256":  "4659E6238728C8A39E833814E23D2B3E8F06BB7D304C3D32C777E4CCF1674226"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-003.C-final-audit.md",
+        "SHA256":  "94AE898135E3BFBEBD47DFE946C646F5566ECAC2A850FCFC1466969940BA8492"
+    },
+    {
+        "Path":  "docs/audits/WF-INFRA-003.D-final-audit.md",
+        "SHA256":  "C080E64042E8295A5F40155659DEF49A4C6E04F5ADDF9937C5E7E0992A5DFAA0"
+    },
+    {
+        "Path":  "docs/business/Prospecto_Website_Factory_v0.1.md",
+        "SHA256":  "27B7ED62561647EB4AEA96F947117135F7C2C0F0C587E195ACAF9037AC2AF8B1"
+    },
+    {
+        "Path":  "docs/business/hypotheses.md",
+        "SHA256":  "5512834F4C563390F0EE92BED5AFAB8DA13ADE0C2850E15A0912399FE3F35F51"
+    },
+    {
+        "Path":  "docs/runbooks/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "docs/runbooks/hyperv-vm-provisioning.md",
+        "SHA256":  "575363CC927853CB802AAB3667512D2742B2826ABBC8D5C4595C7EA1EFB55971"
+    },
+    {
+        "Path":  "docs/runbooks/server-validation.md",
+        "SHA256":  "42D9DB67628371DF89D8BD29DC977D6291D289B8FFB261E7789C2D8F507B32BB"
+    },
+    {
+        "Path":  "docs/runbooks/ssh-access.md",
+        "SHA256":  "7B57BB7B740580A8D8EA4EBDE04BD3EA9AB1A0FE42ACC562688BC145A600057E"
+    },
+    {
+        "Path":  "docs/runbooks/ubuntu-server-installation.md",
+        "SHA256":  "512C0CAD09A149A32B098A3CCC80C8F59D96F85E8148508B5BF1E5A6D14432A1"
+    },
+    {
+        "Path":  "factory/components/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "factory/generator/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "factory/templates/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "infrastructure/backups/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "infrastructure/lab/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "infrastructure/lab/wf-server-01.psd1",
+        "SHA256":  "3B2F14EC98352DD63B958992EFED6992B871EB581A48FABB65B987F15A6250C8"
+    },
+    {
+        "Path":  "infrastructure/monitoring/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "infrastructure/provisioning/.gitkeep",
+        "SHA256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+    },
+    {
+        "Path":  "infrastructure/provisioning/WF.HyperV.psm1",
+        "SHA256":  "B832888300AF1898F7DFD907A1D398FA9CE22765226026620E958AFAF9852A83"
+    },
+    {
+        "Path":  "infrastructure/provisioning/provision-hyperv-vm.ps1",
+        "SHA256":  "DA2A5CAC183DEBB6027D668F70474F981BF810CB415D23956A39D37CC708B65F"
+    },
+    {
+        "Path":  "registry/projects.json",
+        "SHA256":  "41CE9E19C7D4DB757F6EF5556DA44389780E39935FD6A4C493E5CB73DD6BD1B6"
+    },
+    {
+        "Path":  "tests/infrastructure/Test-ProvisionHyperV.ps1",
+        "SHA256":  "E99C01D6A5629D765FECA61250F16C813AC1444C963FE1CFF829BE1CADF9EE85"
+    }
+]

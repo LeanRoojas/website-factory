@@ -1,0 +1,12 @@
+﻿{
+    "CapturedUtc":  "2026-11-27T18:52:29.6005221Z",
+    "Host":  {
+                 "TotalMemoryKiB":  32630488,
+                 "FreeMemoryKiB":  5736564,
+                 "DiskC":  {
+                               "Size":  1023498833920,
+                               "FreeSpace":  283081797632
+                           }
+             },
+    "RecoveryConsole":  true
+}

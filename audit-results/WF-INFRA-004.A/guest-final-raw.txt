@@ -1,0 +1,87 @@
+
+COMMAND=date --utc --iso-8601=seconds
+2026-11-27T18:31:12+00:00
+EXIT=0
+
+COMMAND=hostname
+wf-server-01
+EXIT=0
+
+COMMAND=ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg root@wf-server-01 (ED25519)
+EXIT=0
+
+COMMAND=sha256sum /var/lib/dpkg/status /etc/ssh/sshd_config.d/00-website-factory-lab.conf
+667e72334b6a5ab5926d77e2c098bb538ae127312e751e0b5653da4e7d427651  /var/lib/dpkg/status
+6e060d927fad1535929ca81fc2e4126f361042d490bf61898fecc5fadf57f584  /etc/ssh/sshd_config.d/00-website-factory-lab.conf
+EXIT=0
+
+COMMAND=systemctl is-system-running
+running
+EXIT=0
+
+COMMAND=systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+EXIT=0
+
+COMMAND=systemctl is-active ssh.socket ssh.service unattended-upgrades
+active
+active
+active
+EXIT=0
+
+COMMAND=ss -lntu
+Netid State  Recv-Q Send-Q      Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0              127.0.0.54:53        0.0.0.0:*          
+udp   UNCONN 0      0           127.0.0.53%lo:53        0.0.0.0:*          
+udp   UNCONN 0      0      172.19.118.37%eth0:68        0.0.0.0:*          
+tcp   LISTEN 0      4096              0.0.0.0:22        0.0.0.0:*          
+tcp   LISTEN 0      4096           127.0.0.54:53        0.0.0.0:*          
+tcp   LISTEN 0      4096        127.0.0.53%lo:53        0.0.0.0:*          
+tcp   LISTEN 0      4096                 [::]:22           [::]:*          
+EXIT=0
+
+COMMAND=ip -j route
+[{"dst":"default","gateway":"172.19.112.1","dev":"eth0","protocol":"dhcp","prefsrc":"172.19.118.37","metric":100,"flags":[]},{"dst":"172.19.112.0/20","dev":"eth0","protocol":"kernel","scope":"link","prefsrc":"172.19.118.37","metric":100,"flags":[]},{"dst":"172.19.112.1","dev":"eth0","protocol":"dhcp","scope":"link","prefsrc":"172.19.118.37","metric":100,"flags":[]}]
+EXIT=0
+
+COMMAND=curl -4 --head --silent --show-error --max-time 15 https://download.docker.com/linux/ubuntu/dists/noble/InRelease
+HTTP/2 200 
+content-type: application/octet-stream
+content-length: 48475
+server: AmazonS3
+date: Fri, 27 Nov 2026 14:24:31 GMT
+x-amz-meta-mtime: 1795788724.77372863
+last-modified: Fri, 27 Nov 2026 14:14:50 GMT
+etag: "0b05e7eacda0a532114042cdf1a64599"
+x-cache: Hit from cloudfront
+via: 1.1 45d58b08b5f7843f71726df892b93d14.cloudfront.net (CloudFront)
+x-amz-cf-pop: EZE50-P3
+x-amz-cf-id: ezdoMgcrY1TExPm2tO3ZX7P8pl_KeLKFJtfKcsUgZTf2xGZ2XMf3Yw==
+age: 14802
+
+EXIT=0
+
+COMMAND=curl -4 --head --silent --show-error --max-time 15 https://coolify.io
+HTTP/2 200 
+date: Fri, 27 Nov 2026 18:31:12 GMT
+content-type: text/html
+accept-ranges: bytes
+cache-control: no-cache
+last-modified: Mon, 23 Nov 2026 10:41:23 GMT
+server: cloudflare
+cf-cache-status: DYNAMIC
+cf-ray: a613355dfdbad841-EZE
+
+EXIT=0
+ABSENT=/etc/docker
+ABSENT=/var/lib/docker
+ABSENT=/var/lib/containerd
+ABSENT=/data/coolify
+
+COMMAND=test -e /var/run/reboot-required
+EXIT=1
+
+READONLY_FINAL_COMPLETE

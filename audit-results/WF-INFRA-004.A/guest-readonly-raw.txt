@@ -1,0 +1,200 @@
+
+COMMAND=date --utc --iso-8601=seconds
+2026-11-27T17:59:59+00:00
+EXIT=0
+
+COMMAND=hostname
+wf-server-01
+EXIT=0
+
+COMMAND=id
+uid=1000(wfadmin) gid=1000(wfadmin) groups=1000(wfadmin),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+EXIT=0
+
+COMMAND=ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+256 SHA256:zd8k794T21MW3j68ScnLaUEajdhQMTssf2kuMe29Rdg root@wf-server-01 (ED25519)
+EXIT=0
+
+COMMAND=dpkg-query -W -f=${binary:Package}|${Version}|${db:Status-Abbrev}\n docker-ce docker-ce-cli docker.io containerd containerd.io podman docker-compose-plugin docker-buildx-plugin
+EXIT=1
+
+COMMAND=apt list --upgradable
+Listing...
+apparmor/noble-updates 4.0.1really4.0.1-0ubuntu0.24.04.9 amd64 [upgradable from: 4.0.1really4.0.1-0ubuntu0.24.04.7]
+cloud-init/noble-updates 26.2-0ubuntu1~24.04.2 all [upgradable from: 26.1-0ubuntu1~24.04.1]
+distro-info/noble-updates 1.7ubuntu0.1 amd64 [upgradable from: 1.7build1]
+dmidecode/noble-updates 3.5-3ubuntu0.2 amd64 [upgradable from: 3.5-3ubuntu0.1]
+gir1.2-glib-2.0/noble-updates 2.80.0-6ubuntu3.10 amd64 [upgradable from: 2.80.0-6ubuntu3.9]
+libapparmor1/noble-updates 4.0.1really4.0.1-0ubuntu0.24.04.9 amd64 [upgradable from: 4.0.1really4.0.1-0ubuntu0.24.04.7]
+libaudit-common/noble-updates 1:3.1.2-2.1ubuntu0.1 all [upgradable from: 1:3.1.2-2.1build1.1]
+libaudit1/noble-updates 1:3.1.2-2.1ubuntu0.1 amd64 [upgradable from: 1:3.1.2-2.1build1.1]
+libglib2.0-0t64/noble-updates 2.80.0-6ubuntu3.10 amd64 [upgradable from: 2.80.0-6ubuntu3.9]
+libglib2.0-bin/noble-updates 2.80.0-6ubuntu3.10 amd64 [upgradable from: 2.80.0-6ubuntu3.9]
+libglib2.0-data/noble-updates 2.80.0-6ubuntu3.10 all [upgradable from: 2.80.0-6ubuntu3.9]
+libnetplan1/noble-updates 1.1.2-8ubuntu1~24.04.3 amd64 [upgradable from: 1.1.2-8ubuntu1~24.04.2]
+libnss-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libopeniscsiusr/noble-updates 2.1.9-3ubuntu5.5 amd64 [upgradable from: 2.1.9-3ubuntu5.4]
+libpam-systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsqlite3-0/noble-updates 3.45.1-1ubuntu2.11 amd64 [upgradable from: 3.45.1-1ubuntu2.8]
+libsystemd-shared/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libsystemd0/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+libudev1/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+netplan-generator/noble-updates 1.1.2-8ubuntu1~24.04.3 amd64 [upgradable from: 1.1.2-8ubuntu1~24.04.2]
+netplan.io/noble-updates 1.1.2-8ubuntu1~24.04.3 amd64 [upgradable from: 1.1.2-8ubuntu1~24.04.2]
+open-iscsi/noble-updates 2.1.9-3ubuntu5.5 amd64 [upgradable from: 2.1.9-3ubuntu5.4]
+open-vm-tools/noble-updates 2:13.0.10-0ubuntu0.24.04.2 amd64 [upgradable from: 2:13.0.10-0ubuntu0.24.04.1]
+python3-distro-info/noble-updates 1.7ubuntu0.1 all [upgradable from: 1.7build1]
+python3-netplan/noble-updates 1.1.2-8ubuntu1~24.04.3 amd64 [upgradable from: 1.1.2-8ubuntu1~24.04.2]
+snapd/noble-updates 2.78+ubuntu24.04 amd64 [upgradable from: 2.76.3+ubuntu24.04]
+systemd-dev/noble-updates 255.4-1ubuntu8.19 all [upgradable from: 255.4-1ubuntu8.18]
+systemd-resolved/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-sysv/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd-timesyncd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+systemd/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+tmux/noble-updates 3.4-1ubuntu0.2 amd64 [upgradable from: 3.4-1ubuntu0.1]
+ubuntu-pro-client-l10n/noble-updates 38ubuntu0~24.04 amd64 [upgradable from: 37.2ubuntu~24.04.1]
+ubuntu-pro-client/noble-updates 38ubuntu0~24.04 amd64 [upgradable from: 37.2ubuntu~24.04.1]
+udev/noble-updates 255.4-1ubuntu8.19 amd64 [upgradable from: 255.4-1ubuntu8.18]
+EXIT=0
+
+COMMAND=apt-mark showhold
+EXIT=0
+
+COMMAND=systemctl is-active unattended-upgrades
+active
+EXIT=0
+
+COMMAND=systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager
+NEXT                         LEFT LAST                        PASSED UNIT                    ACTIVATES
+Fri 2026-11-27 15:16:10 -03 16min Thu 2026-11-26 22:12:57 -03      - apt-daily-upgrade.timer apt-daily-upgrade.service
+Sat 2026-11-28 00:58:14 -03    9h Thu 2026-11-26 22:12:57 -03      - apt-daily.timer         apt-daily.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+EXIT=0
+
+COMMAND=stat /var/lib/apt/periodic/update-success-stamp
+  File: /var/lib/apt/periodic/update-success-stamp
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 8,2	Inode: 2228550     Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-11-26 23:57:54.949978380 -0300
+Modify: 2026-11-26 23:57:54.949978380 -0300
+Change: 2026-11-26 23:57:54.949978380 -0300
+ Birth: 2026-11-26 22:04:05.675161226 -0300
+EXIT=0
+
+COMMAND=test -e /var/run/reboot-required
+EXIT=1
+
+COMMAND=cat /etc/ssh/sshd_config.d/00-website-factory-lab.conf
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+AllowUsers wfadmin
+EXIT=0
+
+COMMAND=sudo -n ufw status verbose
+EXIT=1
+
+COMMAND=sudo -n /usr/sbin/sshd -T
+EXIT=1
+ABSENT=/etc/docker
+ABSENT=/var/lib/docker
+ABSENT=/var/lib/containerd
+ABSENT=/data/coolify
+
+COMMAND=apt-get --simulate dist-upgrade
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following packages will be upgraded:
+  apparmor cloud-init distro-info dmidecode gir1.2-glib-2.0 libapparmor1
+  libaudit-common libaudit1 libglib2.0-0t64 libglib2.0-bin libglib2.0-data
+  libnetplan1 libnss-systemd libopeniscsiusr libpam-systemd libsqlite3-0
+  libsystemd-shared libsystemd0 libudev1 netplan-generator netplan.io
+  open-iscsi open-vm-tools python3-distro-info python3-netplan snapd systemd
+  systemd-dev systemd-resolved systemd-sysv systemd-timesyncd tmux
+  ubuntu-pro-client ubuntu-pro-client-l10n udev
+35 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Inst libnss-systemd [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) []
+Inst systemd-dev [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [all]) []
+Inst systemd-timesyncd [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) []
+Inst systemd-resolved [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libsystemd-shared [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) [systemd:amd64 ]
+Inst libsystemd0 [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) [systemd:amd64 ]
+Conf libsystemd0 (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) [systemd:amd64 ]
+Inst systemd-sysv [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) [systemd:amd64 ]
+Inst libpam-systemd [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) [systemd:amd64 ]
+Inst systemd [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Inst udev [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libudev1 [255.4-1ubuntu8.18] (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf libudev1 (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Inst libapparmor1 [4.0.1really4.0.1-0ubuntu0.24.04.7] (4.0.1really4.0.1-0ubuntu0.24.04.9 Ubuntu:24.04/noble-updates [amd64])
+Inst libaudit-common [1:3.1.2-2.1build1.1] (1:3.1.2-2.1ubuntu0.1 Ubuntu:24.04/noble-updates [all])
+Conf libaudit-common (1:3.1.2-2.1ubuntu0.1 Ubuntu:24.04/noble-updates [all])
+Inst libaudit1 [1:3.1.2-2.1build1.1] (1:3.1.2-2.1ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Conf libaudit1 (1:3.1.2-2.1ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Inst libopeniscsiusr [2.1.9-3ubuntu5.4] (2.1.9-3ubuntu5.5 Ubuntu:24.04/noble-updates [amd64])
+Inst open-iscsi [2.1.9-3ubuntu5.4] (2.1.9-3ubuntu5.5 Ubuntu:24.04/noble-updates [amd64])
+Inst gir1.2-glib-2.0 [2.80.0-6ubuntu3.9] (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libglib2.0-data [2.80.0-6ubuntu3.9] (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [all]) []
+Inst libglib2.0-bin [2.80.0-6ubuntu3.9] (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libglib2.0-0t64 [2.80.0-6ubuntu3.9] (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64])
+Inst open-vm-tools [2:13.0.10-0ubuntu0.24.04.1] (2:13.0.10-0ubuntu0.24.04.2 Ubuntu:24.04/noble-updates [amd64])
+Inst distro-info [1.7build1] (1.7ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Inst netplan-generator [1.1.2-8ubuntu1~24.04.2] (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64]) []
+Inst python3-netplan [1.1.2-8ubuntu1~24.04.2] (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64]) []
+Inst netplan.io [1.1.2-8ubuntu1~24.04.2] (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libnetplan1 [1.1.2-8ubuntu1~24.04.2] (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64])
+Inst libsqlite3-0 [3.45.1-1ubuntu2.8] (3.45.1-1ubuntu2.11 Ubuntu:24.04/noble-updates [amd64])
+Inst ubuntu-pro-client-l10n [37.2ubuntu~24.04.1] (38ubuntu0~24.04 Ubuntu:24.04/noble-updates [amd64]) []
+Inst ubuntu-pro-client [37.2ubuntu~24.04.1] (38ubuntu0~24.04 Ubuntu:24.04/noble-updates [amd64])
+Inst apparmor [4.0.1really4.0.1-0ubuntu0.24.04.7] (4.0.1really4.0.1-0ubuntu0.24.04.9 Ubuntu:24.04/noble-updates [amd64])
+Inst dmidecode [3.5-3ubuntu0.1] (3.5-3ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
+Inst python3-distro-info [1.7build1] (1.7ubuntu0.1 Ubuntu:24.04/noble-updates [all])
+Inst snapd [2.76.3+ubuntu24.04] (2.78+ubuntu24.04 Ubuntu:24.04/noble-updates [amd64])
+Inst tmux [3.4-1ubuntu0.1] (3.4-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
+Inst cloud-init [26.1-0ubuntu1~24.04.1] (26.2-0ubuntu1~24.04.2 Ubuntu:24.04/noble-updates [all])
+Conf libnss-systemd (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf systemd-dev (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [all])
+Conf systemd-timesyncd (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf systemd-resolved (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf libsystemd-shared (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf systemd-sysv (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf libpam-systemd (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf systemd (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf udev (255.4-1ubuntu8.19 Ubuntu:24.04/noble-updates [amd64])
+Conf libapparmor1 (4.0.1really4.0.1-0ubuntu0.24.04.9 Ubuntu:24.04/noble-updates [amd64])
+Conf libopeniscsiusr (2.1.9-3ubuntu5.5 Ubuntu:24.04/noble-updates [amd64])
+Conf open-iscsi (2.1.9-3ubuntu5.5 Ubuntu:24.04/noble-updates [amd64])
+Conf gir1.2-glib-2.0 (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64])
+Conf libglib2.0-data (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [all])
+Conf libglib2.0-bin (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64])
+Conf libglib2.0-0t64 (2.80.0-6ubuntu3.10 Ubuntu:24.04/noble-updates [amd64])
+Conf open-vm-tools (2:13.0.10-0ubuntu0.24.04.2 Ubuntu:24.04/noble-updates [amd64])
+Conf distro-info (1.7ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Conf netplan-generator (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64])
+Conf python3-netplan (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64])
+Conf netplan.io (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64])
+Conf libnetplan1 (1.1.2-8ubuntu1~24.04.3 Ubuntu:24.04/noble-updates [amd64])
+Conf libsqlite3-0 (3.45.1-1ubuntu2.11 Ubuntu:24.04/noble-updates [amd64])
+Conf ubuntu-pro-client-l10n (38ubuntu0~24.04 Ubuntu:24.04/noble-updates [amd64])
+Conf ubuntu-pro-client (38ubuntu0~24.04 Ubuntu:24.04/noble-updates [amd64])
+Conf apparmor (4.0.1really4.0.1-0ubuntu0.24.04.9 Ubuntu:24.04/noble-updates [amd64])
+Conf dmidecode (3.5-3ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
+Conf python3-distro-info (1.7ubuntu0.1 Ubuntu:24.04/noble-updates [all])
+Conf snapd (2.78+ubuntu24.04 Ubuntu:24.04/noble-updates [amd64])
+Conf tmux (3.4-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
+Conf cloud-init (26.2-0ubuntu1~24.04.2 Ubuntu:24.04/noble-updates [all])
+EXIT=0
+
+READONLY_PROBE_COMPLETE

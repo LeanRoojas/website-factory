@@ -1,0 +1,35 @@
+COMMAND=git rev-parse --show-toplevel
+C:/Dev/WebsiteFactory/website-factory
+EXIT=0
+COMMAND=git branch --show-current
+main
+EXIT=0
+COMMAND=git rev-parse HEAD
+1ad7b58cc7abdc4ea658f09312ad536f94e665ef
+EXIT=0
+COMMAND=git remote -v
+origin	https://github.com/LeanRoojas/website-factory.git (fetch)
+origin	https://github.com/LeanRoojas/website-factory.git (push)
+EXIT=0
+COMMAND=git rev-parse --abbrev-ref main@{upstream}
+origin/main
+EXIT=0
+COMMAND=git diff --cached --name-only
+
+EXIT=0
+COMMAND=git diff --name-only
+
+EXIT=0
+COMMAND=git status --short --untracked-files=all
+?? audit-results/WF-INFRA-004.A/coolify-release.json
+?? audit-results/WF-INFRA-004.A/coolify-versions.json
+?? audit-results/WF-INFRA-004.A/docker-apt-candidates.json
+?? audit-results/WF-INFRA-004.A/guest-after-apt-raw.txt
+?? audit-results/WF-INFRA-004.A/guest-after-apt-stderr.txt
+?? audit-results/WF-INFRA-004.A/guest-readonly-raw.txt
+?? audit-results/WF-INFRA-004.A/guest-readonly-stderr.txt
+?? audit-results/WF-INFRA-004.A/host-network-resources.json
+?? audit-results/WF-INFRA-004.A/image-manifest-digests.json
+?? audit-results/WF-INFRA-004.A/installer-source-hashes.json
+?? audit-results/WF-INFRA-004.A/traefik-release.json
+EXIT=0
