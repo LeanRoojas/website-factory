@@ -1,3 +1,20 @@
+# Roadmap — prioridad vigente
+
+Actualización del 2026-11-28 aprobada por PO. [Cierre de WF-INFRA-004/005](docs/audits/WF-INFRA-004-005-closeout.md) y [backlog](BACKLOG.md) contienen el detalle.
+
+1. WF-INFRA-004 y WF-INFRA-005: CERRADOS FUNCIONALMENTE. Integración documental autorizada mediante el commit de cierre y push normal; efectiva después de verificar publicación e igualdad HEAD local/remoto. A integrada previamente en c2bbca6.
+2. Siguiente tarea priorizada: WF-P002-001, portfolio personal estático, PENDIENTE de autorización y sin iniciar. Preparar contenido, diseño y criterios antes de implementar.
+3. WF-P002-002: despliegue privado después del desarrollo aprobado y preparación del despliegue. Nombre reservado: portfolio.websitefactory.test. Check Connection de Coolify: PASS revalidado por PO; no es una dependencia pendiente.
+4. Continuidad: carpintería y segundo despliegue; backups y restore en WF-INFRA-006 antes de Karmica; auditoría y despliegue de Karmica conservando su stack; capacidad y fábrica después de medir usos reales. Sin cambios automáticos a las dependencias históricas.
+
+Pendientes no bloqueantes del cierre: versiones y digests reproducibles, healthcheck de prueba, revisión de seguridad para producción, backups y restauración, HTTPS y dominios públicos posteriores. La disponibilidad del laboratorio no autoriza nuevos despliegues, contrataciones o publicación pública.
+
+La revisión es documental y focalizada, sin repetir pruebas ni generar ZIP. La autorización actual permite staging explícito de los seis documentos, commit y push de cierre; no cambia globalmente WORKFLOW ni autoriza iniciar WF-P002.
+
+## Roadmap histórico
+
+El texto siguiente se preserva sin cambios. Sus estados y permisos pertenecen a momentos anteriores y no sustituyen la prioridad vigente de arriba.
+
 # Roadmap
 El detalle autoritativo de objetivo, alcance, dependencias, estado y criterios de cada ticket está en [BACKLOG.md](BACKLOG.md). No hay fechas comprometidas.
 

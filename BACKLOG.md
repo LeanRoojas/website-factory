@@ -1,3 +1,32 @@
+# Backlog — estado vigente y próxima tarea
+
+Actualización del 2026-11-28 aprobada por el Product Owner para integración. Esta sección prevalece para el estado actual; los registros anteriores se conservan como historia. No se alteran criterios o dependencias históricos de otros trabajos.
+
+| Ticket | Estado vigente |
+|---|---|
+| WF-INFRA-004.A | CERRADO E INTEGRADO en c2bbca6a216f73a0a40697858c8dc2f216581b61 |
+| WF-INFRA-004, incluyendo la implementación manual de B/C/D/E | CERRADO FUNCIONALMENTE por aprobación del PO; integración del cierre efectiva tras publicar y verificar el commit autorizado |
+| WF-INFRA-005 | CERRADO FUNCIONALMENTE por aprobación del PO; integración del cierre efectiva tras publicar y verificar el commit autorizado |
+| WF-P002-001 | PENDIENTE de autorización; siguiente tarea priorizada, no iniciada |
+| WF-P002-002 | PENDIENTE; después del desarrollo aprobado y la preparación del despliegue |
+| WF-INFRA-006 | PENDIENTE; backups y restauración antes del despliegue de Karmica |
+
+Registro y límites: [cierre WF-INFRA-004/005](docs/audits/WF-INFRA-004-005-closeout.md). Referencia de uso: [runbook operativo](docs/runbooks/hosting-platform-operations.md). Check Connection de Coolify revalidado por PO: PASS, eliminado de los pendientes. Permanecen como pendientes no bloqueantes: fijación reproducible de versiones y digests, healthcheck de wf-smoke-test, revisión de seguridad para producción, backups y restore en WF-INFRA-006, HTTPS y dominios públicos posteriores. No se dan por ejecutados checkpoints o mantenimiento APT no acreditados.
+
+## Preparación de WF-P002 — Portfolio personal
+
+WF-P002-001: landing profesional estática. Astro + Tailwind continúan como propuesta para confirmar en el ticket de implementación. Repositorio independiente, sin inventar URL remota. Este cierre no crea proyecto, archivos de aplicación, repositorio, build o despliegue.
+
+Antes de autorizar: acordar perfil profesional, público, secciones, textos, proyectos mostrables, imágenes y licencias, contacto y diseño. Definir criterios de accesibilidad, respuesta móvil/escritorio, SEO y métricas de rendimiento razonables. Mantener secretos y datos personales no aprobados fuera del contenido.
+
+Criterios propuestos: contenido aprobado, navegación por teclado, estructura semántica, diseño responsive, metadatos coherentes y build estático reproducible. Medir rendimiento sin presentar resultados no ejecutados o umbrales ficticios. Desarrollo y despliegue son tareas separadas; la URL privada del laboratorio no constituye publicación pública.
+
+WF-P002-002 usará portfolio.websitefactory.test cuando se autorice. Preparar versiones y digests, healthcheck, imagen o artefacto, puerto interno, ruta de proxy, prueba HTTP y recuperación del artefacto anterior. Check Connection ya está validado por PO. HTTPS y dominios públicos pertenecen a otra etapa y no están autorizados por este cierre.
+
+## Registro histórico anterior
+
+El contenido siguiente se preserva literalmente. Estados PENDIENTE/EN CURSO y restricciones de tickets previos describen su fecha; el resumen vigente anterior registra la implementación posterior comunicada por PO, sin reescribir evidencias ni decisiones.
+
 # Backlog
 
 Cada ejecución requiere alcance autorizado y revisión; las dependencias no autorizan ejecución automática. Estados al 2026-11-25. Criterios futuros son condiciones de cierre, no pruebas ya ejecutadas.

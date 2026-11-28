@@ -1,3 +1,23 @@
+# Estado de preparación — consolidación vigente
+
+Fecha: 2026-11-28. WF-INFRA-004 y WF-INFRA-005 CERRADOS FUNCIONALMENTE por aprobación del Product Owner. Integración autorizada y efectiva después de verificar el commit publicado. Esta entrega no consulta ni modifica infraestructura ni repite pruebas. [Arquitectura](ARCHITECTURE.md), [operación](docs/runbooks/hosting-platform-operations.md) y [cierre consolidado](docs/audits/WF-INFRA-004-005-closeout.md).
+
+- Git al inicio: main, HEAD c2bbca6a216f73a0a40697858c8dc2f216581b61, staging vacío. El PO autorizó archivar las cuatro evidencias históricas sin rastrear de B fuera del repositorio en C:\Dev\WebsiteFactory\lab\exports\WF-INFRA-004.B-preflight-historical\, conservando su contenido. No forman parte de los seis documentos integrados ni acreditan la instalación manual posterior.
+- Host/VM: Windows 10 Pro con Hyper-V, WF-SERVER-01, 4 vCPU, 8 GiB de RAM fija y VHDX dinámico de 80 GiB. Ubuntu Server 24.04 LTS, usuario wfadmin.
+- Plataforma informada: Docker Engine/CLI 29.10.1, Containerd 2.4.2, Compose 5.8.1 y Buildx 0.39.1; Coolify con tag efectivo coolify:latest y versión informada 4.7.9; Sentinel 1.1.5. Traefik tag v3.8, PostgreSQL 15-alpine y Redis 7-alpine. Fijación reproducible de versiones y digests pendiente.
+- Red: eth0 por Default Switch con DHCP e Internet; eth1 en WF-LAB-SWITCH, 10.50.0.10/24, sin gateway adicional, MAC 00:15:5d:01:68:03. Windows: 10.50.0.1/24. Netplan persistente en /etc/netplan/60-website-factory.yaml según PO, sin NAT adicional. Docker: pool 10.240.0.0/16, Coolify 10.241.0.0/24 y bridge 10.242.0.1/24.
+- Acceso: ssh wf-server-01 por IP fija, clave humana, StrictHostKeyChecking y sudo interactivo. Panel http://localhost:8000 y auxiliares 6001/6002 en loopback mediante túnel. Hosts de Windows resuelve la prueba y los nombres reservados de portfolio, carpintería y Karmica.
+- Seguridad: clave ED25519 propia de Coolify con root completo, origen 10.241.0.0/24 y destino local 10.242.0.1; AuthorizedKeysFile /root/.ssh/authorized_keys_coolify. Red compartida aceptada para laboratorio. Traefik publica 80/TCP, 443/TCP y 443/UDP en 0.0.0.0 y [::]; puerto 8080 retirado y comprobado por PO. PostgreSQL/Redis sin publicación directa y router sin exposición pública configurada según PO.
+- SSH: sintaxis y política de bloqueo root desde Windows informadas por PO. sshd -T comprueba configuración efectiva, no un intento de autenticación; no se certifica una nueva prueba real de login root rechazado en esta entrega.
+- Validaciones PO: hello-world, Docker/containerd activos y habilitados, daemon.json válido, Compose manual, Traefik y wf-smoke-test con rolling update y HTTP 200; reboot con siete contenedores e IP fija; GitHub HTTP 200; retirada de 8080. Check Connection de Coolify revalidado: PASS. Sin repetición del agente.
+- Recursos PO: Ubuntu + SSH, 457 MiB; con Docker, 546 MiB; plataforma en reposo, aproximadamente 1,2 GiB; después de reinicio, aproximadamente 1 GiB. RAM disponible: 6,8 GiB; swap: 0; disco: 9,6 GiB ocupado y 64 GiB libre. Muestras pasivas, no capacidad máxima certificada.
+- Pendientes no bloqueantes: versiones y digests fijos, healthcheck de prueba, revisión de seguridad productiva, backups y restore en WF-INFRA-006 antes de Karmica, HTTPS y dominios públicos posteriores. Checkpoint y mantenimiento APT efectivos no acreditados; no se afirman ejecutados.
+- WF-P002-001 sigue como próxima tarea priorizada, PENDIENTE de autorización y sin iniciar. Este commit cierra documentación e integración funcional de WF-INFRA-004/005 cuando su publicación quede verificada.
+
+## Historial de preparación
+
+El contenido siguiente se conserva sin modificaciones. Las afirmaciones anteriores de servicios no instalados, IP DHCP y permisos pendientes son históricas; el estado actual está resumido arriba y en el cierre consolidado.
+
 # Estado de preparación
 Fecha: 2026-11-25. WF-CORE-001 y subticket histórico WF-CORE-001.1: CERRADOS E INTEGRADOS tras aprobación expresa del Product Owner y verificación del primer commit local en main: f166b57305e30bcd5d103e886dc1e5a3bc4c2ce1. Auditoría independiente favorable: 14/14 criterios, 18/18 regresiones PASS, F01 resuelto y F02/F03 no bloqueantes DIFERIDOS; su contenido detallado no fue aportado y no se corrige aquí. El registro definitivo se integra mediante segundo commit documental autorizado, con validación de su propio delta sin excepción.
 
